@@ -1,6 +1,6 @@
 {
-  "version": "2026.11.27.194906",
-  "count": 1000,
+  "version": "2026.12.01.121155",
+  "count": 1039,
   "books": [
     {
       "chapters": [
@@ -47878,6 +47878,1871 @@
       "storePages": {
         "kyobo": "https://product.kyobobook.co.kr/detail/S000001950952",
         "yes24": "https://www.yes24.com/product/goods/102094131",
+        "kyoboLinked": true,
+        "yes24Linked": true
+      }
+    },
+    {
+      "chapters": [
+        "창업 준비"
+      ],
+      "moods": [
+        "다정한 위로",
+        "조용히 몰입"
+      ],
+      "vibes": [
+        "담백한 에세이",
+        "생각의 전환"
+      ],
+      "tags": [
+        "#기획",
+        "#일의기준",
+        "#에세이"
+      ],
+      "effort": 1,
+      "formats": [
+        "에세이·수필"
+      ],
+      "id": "v9-001",
+      "pop": "“기획이 막힐 때 꺼내 읽을 스물다섯 개의 말과 차분한 답을 건넵니다.”",
+      "summary": "기획하며 붙잡아 온 날것의 말 위에 저자의 생각을 엮은 25편의 글을 담았습니다. 동시대 기획자들의 질문에 정성껏 답하며, 자기 일을 선명하게 기획해 나가려는 사람에게 든든한 응원을 건넵니다.",
+      "moments": [
+        "사업 아이디어를 정리하다 생각이 자꾸 흩어질 때",
+        "기획하는 일이 외롭고 막막하게 느껴질 때"
+      ],
+      "readingTags": [
+        "기획 에세이",
+        "질문과 답"
+      ],
+      "title": "기획의 말들",
+      "author": "김도영",
+      "publisher": "위즈덤하우스",
+      "isbn13": "9791171713974",
+      "priceSales": 17820,
+      "coverUrl": "https://search1.kakaocdn.net/thumb/R120x174.q85/?fname=http%3A%2F%2Ft1.daumcdn.net%2Flbook%2Fimage%2F6907385%3Ftimestamp%3D20250521222450",
+      "kyoboUrl": "https://bitl.bz/api@4WrWlqnI",
+      "yes24Url": "https://bitl.bz/api@XjlXidot",
+      "addedAt": "2026-12-01",
+      "storePages": {
+        "kyobo": "https://product.kyobobook.co.kr/detail/S000216446611",
+        "yes24": "https://www.yes24.com/product/goods/146274801",
+        "kyoboLinked": true,
+        "yes24Linked": true
+      }
+    },
+    {
+      "chapters": [
+        "창업 준비"
+      ],
+      "moods": [
+        "다정한 위로",
+        "머리가 복잡"
+      ],
+      "vibes": [
+        "실제 사례",
+        "현실적 해법"
+      ],
+      "tags": [
+        "#전략",
+        "#기획",
+        "#사례집"
+      ],
+      "effort": 1,
+      "formats": [
+        "실화·사례"
+      ],
+      "id": "v9-002",
+      "pop": "“작은 규모를 지키며 좋아하는 일을 이어 가는 디저트 가게의 경영법입니다.”",
+      "summary": "홋카이도 작은 마을 골목의 10평 디저트 가게 안젤리크 보야지를 꾸리는 파티시에의 경영 철학을 담았습니다. 직장인 파티시에로 일하다 독립한 저자가 사장과 직원 한 명, 아르바이트생과 함께 좋아하는 일을 지켜 가는 방식을 들려줍니다.",
+      "moments": [
+        "가게를 크게 키워야만 할 것 같은 압박이 들 때",
+        "작은 규모로 오래 버티는 방법이 궁금할 때"
+      ],
+      "readingTags": [
+        "작은 가게 경영",
+        "디저트 가게"
+      ],
+      "title": "작은 가게에서 경영을 배우고 있습니다",
+      "author": "오하마 후미오",
+      "publisher": "더퀘스트",
+      "isbn13": "9791160508857",
+      "priceSales": 13320,
+      "coverUrl": "https://search1.kakaocdn.net/thumb/R120x174.q85/?fname=http%3A%2F%2Ft1.daumcdn.net%2Flbook%2Fimage%2F5063087%3Ftimestamp%3D20230906171401",
+      "kyoboUrl": "https://bitl.bz/api@3n0pFiRl",
+      "yes24Url": "https://bitl.bz/api@15r2KTzI",
+      "addedAt": "2026-12-01",
+      "storePages": {
+        "kyobo": "https://product.kyobobook.co.kr/detail/S000001792886",
+        "yes24": "https://www.yes24.com/product/goods/78569193",
+        "kyoboLinked": true,
+        "yes24Linked": true
+      }
+    },
+    {
+      "chapters": [
+        "창업 준비"
+      ],
+      "moods": [
+        "다정한 위로",
+        "자극이 필요"
+      ],
+      "vibes": [
+        "생각의 전환",
+        "현실적 해법"
+      ],
+      "tags": [
+        "#기획",
+        "#실험",
+        "#자존감"
+      ],
+      "effort": 2,
+      "formats": [
+        "실전·가이드"
+      ],
+      "id": "v9-003",
+      "pop": "“움츠러든 창조적 자신감을 되찾고 아이디어를 행동으로 옮기게 돕습니다.”",
+      "summary": "디자인 기업 IDEO의 창업자 데이비드 켈리와 톰 켈리가 우리 안의 창조적 자신감을 되찾는 방법을 소개합니다. IDEO와 스탠퍼드대학 d스쿨의 혁신 사례와 연구를 바탕으로 창조성을 키우는 실전 행동 계획을 제시합니다.",
+      "moments": [
+        "아이디어는 있는데 내가 해낼 수 있을지 자신이 없을 때",
+        "기획을 머릿속에만 두고 첫 시도를 미루고 있을 때"
+      ],
+      "readingTags": [
+        "창조적 자신감",
+        "IDEO"
+      ],
+      "title": "유쾌한 크리에이티브",
+      "author": "톰 켈리, 데이비드 켈리",
+      "publisher": "청림출판",
+      "isbn13": "9788935209941",
+      "priceSales": 15300,
+      "coverUrl": "https://search1.kakaocdn.net/thumb/R120x174.q85/?fname=http%3A%2F%2Ft1.daumcdn.net%2Flbook%2Fimage%2F522816%3Ftimestamp%3D20230608180128",
+      "kyoboUrl": "https://bitl.bz/api@7Kso86sU",
+      "yes24Url": "https://bitl.bz/api@9Z4RjQQB",
+      "addedAt": "2026-12-01",
+      "storePages": {
+        "kyobo": "https://product.kyobobook.co.kr/detail/S000000600393",
+        "yes24": "https://www.yes24.com/product/goods/11840398",
+        "kyoboLinked": true,
+        "yes24Linked": true
+      }
+    },
+    {
+      "chapters": [
+        "창업 준비"
+      ],
+      "moods": [
+        "다정한 위로",
+        "머리가 복잡"
+      ],
+      "vibes": [
+        "실제 사례",
+        "담백한 에세이"
+      ],
+      "tags": [
+        "#기획",
+        "#불안",
+        "#사례집"
+      ],
+      "effort": 1,
+      "formats": [
+        "실화·사례",
+        "에세이·수필"
+      ],
+      "id": "v9-004",
+      "pop": "“첫 창업 준비의 시행착오를 꾸밈없이 나눠 주는 동료 같은 기록입니다.”",
+      "summary": "스타트업을 나와 스타트업을 차린 33살 여성 창업가가 극초기 회사를 세우며 겪은 좌충우돌 준비 과정을 담았습니다. 성공하는 법 대신 아무에게도 말하지 못했던 냉혹한 현실까지 진솔하게 털어놓습니다.",
+      "moments": [
+        "창업 준비가 처음이라 무엇부터 해야 할지 모를 때",
+        "나만 헤매는 것 같아 불안할 때"
+      ],
+      "readingTags": [
+        "첫 창업",
+        "스타트업 설립"
+      ],
+      "title": "33살, 창업은 처음이라서",
+      "author": "이혜승",
+      "publisher": "퍼스트클래스",
+      "isbn13": "9791188497843",
+      "priceSales": 0,
+      "coverUrl": "https://search1.kakaocdn.net/thumb/R120x174.q85/?fname=http%3A%2F%2Ft1.daumcdn.net%2Flbook%2Fimage%2F6247905",
+      "kyoboUrl": "https://click.linkprice.com/click.php?m=kbbook&a=A100709233&l=9999&l_cd1=3&l_cd2=0&tu=https%3A%2F%2Fsearch.kyobobook.co.kr%2Fsearch%3Fkeyword%3D9791188497843",
+      "yes24Url": "https://click.linkprice.com/click.php?m=yes24&a=A100709233&l=9999&l_cd1=3&l_cd2=0&tu=https%3A%2F%2Fwww.yes24.com%2FProduct%2FSearch%3Fdomain%3DBOOK%26query%3D9791188497843",
+      "addedAt": "2026-12-01",
+      "storePages": {}
+    },
+    {
+      "chapters": [
+        "창업 준비"
+      ],
+      "moods": [
+        "다정한 위로",
+        "조용히 몰입"
+      ],
+      "vibes": [
+        "담백한 에세이",
+        "실제 사례"
+      ],
+      "tags": [
+        "#실험",
+        "#1인메이커",
+        "#에세이"
+      ],
+      "effort": 1,
+      "formats": [
+        "에세이·수필"
+      ],
+      "id": "v9-005",
+      "pop": "“작은 가게의 시작과 끝을 모두 겪은 사람의 솔직한 마음을 들려줍니다.”",
+      "summary": "여행책방 ‘일단멈춤’을 열고 닫기까지, 1인 자영업자로 지낸 책방 주인의 일상을 진솔하게 담았습니다. 설렘과 매출의 좌절, 마지막까지의 안간힘을 통해 자립을 택한 사람이 마주하는 기쁨과 슬픔을 보여 줍니다.",
+      "moments": [
+        "작은 가게를 열고 싶은데 현실이 궁금할 때",
+        "시작한 일을 접어야 할지 고민될 때"
+      ],
+      "readingTags": [
+        "책방 운영",
+        "1인 자영업"
+      ],
+      "title": "오늘, 책방을 닫았습니다",
+      "author": "송은정",
+      "publisher": "효형출판",
+      "isbn13": "9788958721581",
+      "priceSales": 11250,
+      "coverUrl": "https://search1.kakaocdn.net/thumb/R120x174.q85/?fname=http%3A%2F%2Ft1.daumcdn.net%2Flbook%2Fimage%2F787479%3Ftimestamp%3D20250723110606",
+      "kyoboUrl": "https://bitl.bz/api@I3YhgEDQ",
+      "yes24Url": "https://bitl.bz/api@5Lc6TuAu",
+      "addedAt": "2026-12-01",
+      "storePages": {
+        "kyobo": "https://product.kyobobook.co.kr/detail/S000000880901",
+        "yes24": "https://www.yes24.com/product/goods/58039869",
+        "kyoboLinked": true,
+        "yes24Linked": true
+      }
+    },
+    {
+      "chapters": [
+        "창업 준비"
+      ],
+      "moods": [
+        "다정한 위로",
+        "조용히 몰입"
+      ],
+      "vibes": [
+        "생각의 전환",
+        "실제 사례"
+      ],
+      "tags": [
+        "#전략",
+        "#일의기준",
+        "#에세이"
+      ],
+      "effort": 2,
+      "formats": [
+        "실화·사례",
+        "인문·통찰"
+      ],
+      "id": "v9-006",
+      "pop": "“돈의 논리보다 삶의 균형을 먼저 둔 시골 빵집의 운영 원칙을 들려줍니다.”",
+      "summary": "일본 오카야마 현 시골 마을 가쓰야마에서 빵집 ‘다루마리’를 꾸리는 저자가 자신의 생활을 지키며 삶의 균형을 찾아가는 이야기입니다. 자본의 논리와 거리를 두고 일하는 방식을 통해 노동과 삶의 의미를 다시 생각하게 합니다.",
+      "moments": [
+        "더 많이 벌기보다 오래 지속하는 가게를 꿈꿀 때",
+        "내 사업이 지킬 원칙을 세우고 싶을 때"
+      ],
+      "readingTags": [
+        "시골 빵집",
+        "다루마리"
+      ],
+      "title": "시골빵집에서 자본론을 굽다",
+      "author": "와타나베 이타루",
+      "publisher": "더숲",
+      "isbn13": "9788994418735",
+      "priceSales": 12600,
+      "coverUrl": "https://search1.kakaocdn.net/thumb/R120x174.q85/?fname=http%3A%2F%2Ft1.daumcdn.net%2Flbook%2Fimage%2F1417672%3Ftimestamp%3D20250320113655",
+      "kyoboUrl": "https://bitl.bz/api@kuoxwfoB",
+      "yes24Url": "https://bitl.bz/api@OjRhBBU8",
+      "addedAt": "2026-12-01",
+      "storePages": {
+        "kyobo": "https://product.kyobobook.co.kr/detail/S000001548931",
+        "yes24": "https://www.yes24.com/product/goods/13272439",
+        "kyoboLinked": true,
+        "yes24Linked": true
+      }
+    },
+    {
+      "chapters": [
+        "창업 준비"
+      ],
+      "moods": [
+        "다정한 위로",
+        "머리가 복잡"
+      ],
+      "vibes": [
+        "현실적 해법"
+      ],
+      "tags": [
+        "#기획",
+        "#전략",
+        "#실전"
+      ],
+      "effort": 1,
+      "formats": [
+        "실전·가이드"
+      ],
+      "id": "v9-007",
+      "pop": "“작은 공간 창업을 꿈에서 계획으로 바꾸도록 단계마다 짚어 줍니다.”",
+      "summary": "작은 서점이나 카페처럼 나만의 공간을 창업하려는 사람을 위한 안내서입니다. 준비 없이 공간부터 임대했다가 실패하지 않도록, 창업 준비의 각 단계에서 고민할 것들을 차례로 짚어 줍니다.",
+      "moments": [
+        "카페나 작은 서점을 열고 싶은 마음만 앞설 때",
+        "공간을 계약하기 전에 준비할 것을 점검하고 싶을 때"
+      ],
+      "readingTags": [
+        "공간 창업",
+        "창업 준비"
+      ],
+      "title": "나만의 공간을 만드는 창업 가이드",
+      "author": "김란",
+      "publisher": "book by PUBLY(북바이퍼블리)",
+      "isbn13": "9791164134311",
+      "priceSales": 14220,
+      "coverUrl": "https://search1.kakaocdn.net/thumb/R120x174.q85/?fname=http%3A%2F%2Ft1.daumcdn.net%2Flbook%2Fimage%2F5219685%3Ftimestamp%3D20251126132552",
+      "kyoboUrl": "https://bitl.bz/api@PG9M4dt9",
+      "yes24Url": "https://bitl.bz/api@L7M8xbbj",
+      "addedAt": "2026-12-01",
+      "storePages": {
+        "kyobo": "https://product.kyobobook.co.kr/detail/S000001825976",
+        "yes24": "https://www.yes24.com/product/goods/86365469",
+        "kyoboLinked": true,
+        "yes24Linked": true
+      }
+    },
+    {
+      "chapters": [
+        "창업 준비"
+      ],
+      "moods": [
+        "다정한 위로",
+        "머리가 복잡"
+      ],
+      "vibes": [
+        "현실적 해법",
+        "실제 사례"
+      ],
+      "tags": [
+        "#기획",
+        "#1인메이커",
+        "#실전"
+      ],
+      "effort": 1,
+      "formats": [
+        "실전·가이드"
+      ],
+      "id": "v9-008",
+      "pop": "“좋아하는 일을 오래 하려는 1인 출판의 준비와 현실을 함께 알려 줍니다.”",
+      "summary": "5년째 1인 출판사를 운영하는 저자가 1인 출판사 준비 방법과 실전 노하우를 알려 줍니다. 매일 생존을 고민하면서도 좋아하는 일을 오래 하고 싶은 마음으로 이어 온 경험을 솔직하게 나눕니다.",
+      "moments": [
+        "좋아하는 분야로 혼자 사업을 시작해 보고 싶을 때",
+        "1인 창업의 현실적인 준비 과정이 궁금할 때"
+      ],
+      "readingTags": [
+        "1인 출판",
+        "작은 사업"
+      ],
+      "title": "1인 출판사 수업",
+      "author": "최수진",
+      "publisher": "세나북스",
+      "isbn13": "9791187316558",
+      "priceSales": 3960,
+      "coverUrl": "https://search1.kakaocdn.net/thumb/R120x174.q85/?fname=http%3A%2F%2Ft1.daumcdn.net%2Flbook%2Fimage%2F5142599%3Ftimestamp%3D20260909115919",
+      "kyoboUrl": "https://bitl.bz/api@d0u5e96s",
+      "yes24Url": "https://bitl.bz/api@ZExWbNH4",
+      "addedAt": "2026-12-01",
+      "storePages": {
+        "kyobo": "https://product.kyobobook.co.kr/detail/S000001899942",
+        "yes24": "https://www.yes24.com/product/goods/84442982",
+        "kyoboLinked": true,
+        "yes24Linked": true
+      }
+    },
+    {
+      "chapters": [
+        "창업 준비"
+      ],
+      "moods": [
+        "다정한 위로",
+        "자극이 필요"
+      ],
+      "vibes": [
+        "생각의 전환"
+      ],
+      "tags": [
+        "#실험",
+        "#MVP",
+        "#기획"
+      ],
+      "effort": 2,
+      "formats": [
+        "인문·통찰",
+        "실화·사례"
+      ],
+      "id": "v9-009",
+      "pop": "“큰 결심 대신 작은 시도로 아이디어를 시험해 보는 방법을 알려 줍니다.”",
+      "summary": "아이디어를 찾고 발전시키고 테스트하기 위해 부담 없이 해 볼 수 있는 작은 시도, ‘리틀 벳’을 소개합니다. 혁신가들의 사례와 디자인적 사고, 창의성 연구를 바탕으로 여덟 가지 실험 전략을 정리했습니다.",
+      "moments": [
+        "실패가 두려워 아이디어를 시작조차 못 할 때",
+        "큰돈을 들이기 전에 가볍게 시험해 보고 싶을 때"
+      ],
+      "readingTags": [
+        "작은 실험",
+        "아이디어 검증"
+      ],
+      "title": "리틀 벳",
+      "author": "피터 심스",
+      "publisher": "에코의서재",
+      "isbn13": "9788992717250",
+      "priceSales": 13050,
+      "coverUrl": "https://search1.kakaocdn.net/thumb/R120x174.q85/?fname=http%3A%2F%2Ft1.daumcdn.net%2Flbook%2Fimage%2F1381753%3Ftimestamp%3D20220410084115",
+      "kyoboUrl": "https://bitl.bz/api@GdK18FYW",
+      "yes24Url": "https://bitl.bz/api@ramz5Pla",
+      "addedAt": "2026-12-01",
+      "storePages": {
+        "kyobo": "https://product.kyobobook.co.kr/detail/S000001509128",
+        "yes24": "https://www.yes24.com/product/goods/5529412",
+        "kyoboLinked": true,
+        "yes24Linked": true
+      }
+    },
+    {
+      "chapters": [
+        "창업 준비"
+      ],
+      "moods": [
+        "다정한 위로",
+        "자극이 필요"
+      ],
+      "vibes": [
+        "실제 사례",
+        "생각의 전환"
+      ],
+      "tags": [
+        "#기획",
+        "#전략",
+        "#사례집"
+      ],
+      "effort": 1,
+      "formats": [
+        "실화·사례"
+      ],
+      "id": "v9-010",
+      "pop": "“도쿄의 가게와 브랜드를 둘러보며 내 사업 아이디어의 실마리를 찾게 돕습니다.”",
+      "summary": "퇴사 후 독자적인 경제생활을 하려면 사업 아이디어와 인사이트를 갖추는 것이 출발점이라고 말합니다. 퇴사를 준비하는 여행의 첫 목적지로 도쿄를 골라, 그곳의 비즈니스에서 아이디어와 인사이트를 읽어 냅니다.",
+      "moments": [
+        "퇴사 뒤 무엇을 할지 아이디어가 필요할 때",
+        "남다른 가게는 어떻게 생각하는지 엿보고 싶을 때"
+      ],
+      "readingTags": [
+        "도쿄 비즈니스",
+        "퇴사 준비"
+      ],
+      "title": "퇴사준비생의 도쿄",
+      "author": "이동진, 최경희, 김주은, 민세훈",
+      "publisher": "더퀘스트",
+      "isbn13": "9791160502114",
+      "priceSales": 14220,
+      "coverUrl": "https://search1.kakaocdn.net/thumb/R120x174.q85/?fname=http%3A%2F%2Ft1.daumcdn.net%2Flbook%2Fimage%2F1597378%3Ftimestamp%3D20260228111040",
+      "kyoboUrl": "https://bitl.bz/api@ahiLfOhM",
+      "yes24Url": "https://bitl.bz/api@FDADMgpI",
+      "addedAt": "2026-12-01",
+      "storePages": {
+        "kyobo": "https://product.kyobobook.co.kr/detail/S000001792505",
+        "yes24": "https://www.yes24.com/product/goods/43718547",
+        "kyoboLinked": true,
+        "yes24Linked": true
+      }
+    },
+    {
+      "chapters": [
+        "창업 준비"
+      ],
+      "moods": [
+        "다정한 위로",
+        "조용히 몰입"
+      ],
+      "vibes": [
+        "담백한 에세이",
+        "실제 사례"
+      ],
+      "tags": [
+        "#큐레이션",
+        "#대화법",
+        "#에세이"
+      ],
+      "effort": 1,
+      "formats": [
+        "에세이·수필"
+      ],
+      "id": "v9-011",
+      "pop": "“한 사람에게 꼭 맞는 책을 처방하는 작은 서점의 운영 이야기를 들려줍니다.”",
+      "summary": "한 사람을 위해 시간과 공간을 내어 주고 그 사람에게 꼭 맞는 책을 처방하는 동네 책방 ‘사적인서점’의 이야기입니다. 손님의 이야기에 귀 기울이는, 약국 같고 상담소 같은 서점을 꾸려 온 과정을 담았습니다.",
+      "moments": [
+        "손님 한 명 한 명에게 맞춘 가게를 꿈꿀 때",
+        "내 가게만의 고르고 권하는 방식을 찾고 싶을 때"
+      ],
+      "readingTags": [
+        "책 처방",
+        "동네 책방"
+      ],
+      "title": "사적인 서점이지만 공공연하게",
+      "author": "정지혜",
+      "publisher": "유유",
+      "isbn13": "9791185152950",
+      "priceSales": 12600,
+      "coverUrl": "https://search1.kakaocdn.net/thumb/R120x174.q85/?fname=http%3A%2F%2Ft1.daumcdn.net%2Flbook%2Fimage%2F3761686%3Ftimestamp%3D20250416120418",
+      "kyoboUrl": "https://bitl.bz/api@kuCH6G6Y",
+      "yes24Url": "https://bitl.bz/api@jxh9y9us",
+      "addedAt": "2026-12-01",
+      "storePages": {
+        "kyobo": "https://product.kyobobook.co.kr/detail/S000001863189",
+        "yes24": "https://www.yes24.com/product/goods/64692375",
+        "kyoboLinked": true,
+        "yes24Linked": true
+      }
+    },
+    {
+      "chapters": [
+        "창업 준비"
+      ],
+      "moods": [
+        "다정한 위로",
+        "자극이 필요"
+      ],
+      "vibes": [
+        "실제 사례"
+      ],
+      "tags": [
+        "#큐레이션",
+        "#마케팅",
+        "#사례집"
+      ],
+      "effort": 1,
+      "formats": [
+        "실화·사례"
+      ],
+      "id": "v9-012",
+      "pop": "“작은 책방들이 저마다의 방식으로 책을 고르고 파는 이야기를 모았습니다.”",
+      "summary": "개성 있는 책방지기들의 북리스트와 새로운 시도를 시작한 동네서점들, 책 공간에서 하룻밤을 보내는 북스테이까지 소개합니다. 시골 책방을 꾸리는 초보 주인장의 좌충우돌 에피소드와 함께 작은 책방들이 책을 파는 방법을 보여 줍니다.",
+      "moments": [
+        "작은 가게만의 선별과 소개 방식을 고민할 때",
+        "시골이나 동네에서 가게를 꾸려 볼까 할 때"
+      ],
+      "readingTags": [
+        "동네서점",
+        "북스테이"
+      ],
+      "title": "작은 책방, 우리 책 쫌 팝니다!",
+      "author": "백창화, 김병록",
+      "publisher": "남해의봄날",
+      "isbn13": "9791185823140",
+      "priceSales": 14850,
+      "coverUrl": "https://search1.kakaocdn.net/thumb/R120x174.q85/?fname=http%3A%2F%2Ft1.daumcdn.net%2Flbook%2Fimage%2F1623319%3Ftimestamp%3D20221107222245",
+      "kyoboUrl": "https://bitl.bz/api@m7sXh4Su",
+      "yes24Url": "https://bitl.bz/api@N0Sxjo27",
+      "addedAt": "2026-12-01",
+      "storePages": {
+        "kyobo": "https://product.kyobobook.co.kr/detail/S000001874044",
+        "yes24": "https://www.yes24.com/product/goods/40988500",
+        "kyoboLinked": true,
+        "yes24Linked": true
+      }
+    },
+    {
+      "chapters": [
+        "창업 준비"
+      ],
+      "moods": [
+        "다정한 위로",
+        "조용히 몰입"
+      ],
+      "vibes": [
+        "생각의 전환",
+        "담백한 에세이"
+      ],
+      "tags": [
+        "#마케팅",
+        "#큐레이션",
+        "#에세이"
+      ],
+      "effort": 1,
+      "formats": [
+        "에세이·수필"
+      ],
+      "id": "v9-013",
+      "pop": "“일상에서 만나는 좋은 브랜드를 통해 내 브랜드의 태도를 생각하게 합니다.”",
+      "summary": "브랜드 경험 디자인 기획자가 올바른 브랜드란 무엇인지에 대한 생각과 자세를 담았습니다. 무인양품, 코스, 29CM처럼 주변의 좋은 브랜드를 소개하며 이들이 어떻게 알려졌고 어떤 특징이 있는지 살펴봅니다.",
+      "moments": [
+        "내 브랜드가 어떤 인상을 주어야 할지 막연할 때",
+        "좋아하는 브랜드가 왜 좋은지 말로 정리하고 싶을 때"
+      ],
+      "readingTags": [
+        "브랜드 경험",
+        "좋은 브랜드"
+      ],
+      "title": "날마다, 브랜드",
+      "author": "임태수",
+      "publisher": "안그라픽스",
+      "isbn13": "9788970598697",
+      "priceSales": 15300,
+      "coverUrl": "https://search1.kakaocdn.net/thumb/R120x174.q85/?fname=http%3A%2F%2Ft1.daumcdn.net%2Flbook%2Fimage%2F964603%3Ftimestamp%3D20260309110621",
+      "kyoboUrl": "https://bitl.bz/api@aDcW8unU",
+      "yes24Url": "https://bitl.bz/api@0I8EI1hg",
+      "addedAt": "2026-12-01",
+      "storePages": {
+        "kyobo": "https://product.kyobobook.co.kr/detail/S000001078924",
+        "yes24": "https://www.yes24.com/product/goods/33147032",
+        "kyoboLinked": true,
+        "yes24Linked": true
+      }
+    },
+    {
+      "chapters": [
+        "창업 준비"
+      ],
+      "moods": [
+        "다정한 위로",
+        "자극이 필요"
+      ],
+      "vibes": [
+        "생각의 전환",
+        "현실적 해법"
+      ],
+      "tags": [
+        "#마케팅",
+        "#관계",
+        "#에세이"
+      ],
+      "effort": 1,
+      "formats": [
+        "에세이·수필"
+      ],
+      "id": "v9-014",
+      "pop": "“손님이 내 브랜드를 좋아하게 되는 과정을 연애에 빗대어 쉽게 풀어 줍니다.”",
+      "summary": "팬심 강한 브랜드를 키워 온 전우성 디렉터가 브랜딩은 연애와 비슷하다고 말하며 그 이유를 풀어냅니다. 누군가의 마음을 움직여 팬으로 남게 하려면 브랜드의 철학과 행동, 태도와 스타일을 어떻게 만들어야 하는지 들려줍니다.",
+      "moments": [
+        "손님이 다시 찾는 브랜드를 만들고 싶을 때",
+        "브랜딩이 무엇인지 쉽게 이해하고 싶을 때"
+      ],
+      "readingTags": [
+        "브랜딩",
+        "팬 만들기"
+      ],
+      "title": "마음을 움직이는 일",
+      "author": "전우성",
+      "publisher": "북스톤",
+      "isbn13": "9791191211993",
+      "priceSales": 15300,
+      "coverUrl": "https://search1.kakaocdn.net/thumb/R120x174.q85/?fname=http%3A%2F%2Ft1.daumcdn.net%2Flbook%2Fimage%2F6316290%3Ftimestamp%3D20250101145606",
+      "kyoboUrl": "https://bitl.bz/api@x80qq7Q6",
+      "yes24Url": "https://bitl.bz/api@fi2DULyO",
+      "addedAt": "2026-12-01",
+      "storePages": {
+        "kyobo": "https://product.kyobobook.co.kr/detail/S000201351279",
+        "yes24": "https://www.yes24.com/product/goods/118083158",
+        "kyoboLinked": true,
+        "yes24Linked": true
+      }
+    },
+    {
+      "chapters": [
+        "창업 준비"
+      ],
+      "moods": [
+        "다정한 위로",
+        "머리가 복잡"
+      ],
+      "vibes": [
+        "실제 사례",
+        "생각의 전환"
+      ],
+      "tags": [
+        "#마케팅",
+        "#사례집",
+        "#자존감"
+      ],
+      "effort": 1,
+      "formats": [
+        "실화·사례"
+      ],
+      "id": "v9-015",
+      "pop": "“크지 않아도 나다움으로 사랑받는 작은 브랜드의 길을 보여 줍니다.”",
+      "summary": "작지만 매력 있는 브랜드들의 이야기를 발굴해 온 ‘브랜드 스토리 파인더’ 박요철이 쓴 스몰 브랜드 안내서입니다. 자신을 찾고, 찾은 자신을 표현하고, 결국 그 자신이 브랜드가 되는 과정을 안내합니다.",
+      "moments": [
+        "큰 브랜드 사이에서 내 가게가 작게만 느껴질 때",
+        "나다운 브랜드를 어떻게 표현할지 고민될 때"
+      ],
+      "readingTags": [
+        "스몰 브랜드",
+        "브랜드 스토리"
+      ],
+      "title": "프랜차이즈를 이기는 스몰 브랜드의 힘",
+      "author": "박요철",
+      "publisher": "팜파스",
+      "isbn13": "9791170262817",
+      "priceSales": 13950,
+      "coverUrl": "https://search1.kakaocdn.net/thumb/R120x174.q85/?fname=http%3A%2F%2Ft1.daumcdn.net%2Flbook%2Fimage%2F5132782%3Ftimestamp%3D20250814125350",
+      "kyoboUrl": "https://bitl.bz/api@bYFptu9b",
+      "yes24Url": "https://bitl.bz/api@zAOyudeu",
+      "addedAt": "2026-12-01",
+      "storePages": {
+        "kyobo": "https://product.kyobobook.co.kr/detail/S000001858332",
+        "yes24": "https://www.yes24.com/product/goods/82776944",
+        "kyoboLinked": true,
+        "yes24Linked": true
+      }
+    },
+    {
+      "chapters": [
+        "창업 준비"
+      ],
+      "moods": [
+        "다정한 위로",
+        "조용히 몰입"
+      ],
+      "vibes": [
+        "실제 사례"
+      ],
+      "tags": [
+        "#마케팅",
+        "#협업",
+        "#사례집"
+      ],
+      "effort": 2,
+      "formats": [
+        "실화·사례"
+      ],
+      "id": "v9-016",
+      "pop": "“가치를 지키며 건강하게 자라는 브랜드의 사례를 차분히 보여 줍니다.”",
+      "summary": "16년 차 브랜딩 기획자이자 디자이너가 세상과 손잡고 건강하게 살아남기를 고민한 네 개의 브랜드와 브랜딩 프로젝트를 소개합니다. 농부시장 마르쉐처럼 지키고 싶은 가치를 품고 성장한 사례를 통해 건강하게 자라는 브랜딩을 이야기합니다.",
+      "moments": [
+        "좋은 가치를 지키면서도 팔 수 있을지 고민될 때",
+        "함께하는 사람들과 브랜드를 키우고 싶을 때"
+      ],
+      "readingTags": [
+        "마르쉐",
+        "건강한 브랜딩"
+      ],
+      "title": "손을 잡는 브랜딩",
+      "author": "한지인",
+      "publisher": "한겨레출판",
+      "isbn13": "9791160403978",
+      "priceSales": 13320,
+      "coverUrl": "https://search1.kakaocdn.net/thumb/R120x174.q85/?fname=http%3A%2F%2Ft1.daumcdn.net%2Flbook%2Fimage%2F5416841%3Ftimestamp%3D20260515120205",
+      "kyoboUrl": "https://bitl.bz/api@k4UzuyhY",
+      "yes24Url": "https://bitl.bz/api@gtrZyZTJ",
+      "addedAt": "2026-12-01",
+      "storePages": {
+        "kyobo": "https://product.kyobobook.co.kr/detail/S000001790440",
+        "yes24": "https://www.yes24.com/product/goods/91070663",
+        "kyoboLinked": true,
+        "yes24Linked": true
+      }
+    },
+    {
+      "chapters": [
+        "창업 준비"
+      ],
+      "moods": [
+        "다정한 위로",
+        "머리가 복잡"
+      ],
+      "vibes": [
+        "현실적 해법"
+      ],
+      "tags": [
+        "#마케팅",
+        "#전략",
+        "#실전"
+      ],
+      "effort": 2,
+      "formats": [
+        "실전·가이드"
+      ],
+      "id": "v9-017",
+      "pop": "“출발선에 선 창업가가 자기만의 색깔을 브랜드로 만드는 길을 안내합니다.”",
+      "summary": "브랜드 컨설턴트와 브랜드 매니저로 일해 온 저자들이 출발점에 선 창업가를 위한 브랜드 전략과 구체적인 방법론을 제시합니다. 작은 기업이나 개인도 자기만의 색깔을 내는 브랜드와 문화를 만들 수 있도록 안내합니다.",
+      "moments": [
+        "창업 초기에 브랜딩을 어디서부터 시작할지 모를 때",
+        "작은 회사에도 브랜드가 필요한지 궁금할 때"
+      ],
+      "readingTags": [
+        "창업 브랜딩",
+        "브랜드 전략"
+      ],
+      "title": "창업가의 브랜딩",
+      "author": "우승우, 차상우",
+      "publisher": "북스톤",
+      "isbn13": "9791187289265",
+      "priceSales": 13500,
+      "coverUrl": "https://search1.kakaocdn.net/thumb/R120x174.q85/?fname=http%3A%2F%2Ft1.daumcdn.net%2Flbook%2Fimage%2F1641491%3Ftimestamp%3D20250408113559",
+      "kyoboUrl": "https://bitl.bz/api@E82cABe2",
+      "yes24Url": "https://bitl.bz/api@qI0hUlJq",
+      "addedAt": "2026-12-01",
+      "storePages": {
+        "kyobo": "https://product.kyobobook.co.kr/detail/S000001899583",
+        "yes24": "https://www.yes24.com/product/goods/57237955",
+        "kyoboLinked": true,
+        "yes24Linked": true
+      }
+    },
+    {
+      "chapters": [
+        "창업 준비"
+      ],
+      "moods": [
+        "다정한 위로",
+        "머리가 복잡"
+      ],
+      "vibes": [
+        "실제 사례",
+        "현실적 해법"
+      ],
+      "tags": [
+        "#마케팅",
+        "#사례집",
+        "#실전"
+      ],
+      "effort": 2,
+      "formats": [
+        "실전·가이드",
+        "실화·사례"
+      ],
+      "id": "v9-018",
+      "pop": "“처음 브랜드를 꾸리는 사람에게 단계마다 쓸 전략을 차근차근 건넵니다.”",
+      "summary": "작은 브랜드의 탄생부터 성장까지를 시작, 빌드업, 차별화, 성장의 네 단계로 나누어 차례로 밟아 나갑니다. 저자가 동행한 브랜드들의 이야기와 함께 스토리텔링, 페르소나, 시그니처와 원메시지 같은 단계별 전략을 정리했습니다.",
+      "moments": [
+        "브랜드를 막 시작해 모든 게 낯설 때",
+        "매출이 막혀 다음 단계를 고민할 때"
+      ],
+      "readingTags": [
+        "스몰 브랜드",
+        "브랜드 성장"
+      ],
+      "title": "모든 게 처음인 브랜드의 무기들",
+      "author": "윤진호",
+      "publisher": "갈매나무",
+      "isbn13": "9791191842852",
+      "priceSales": 17100,
+      "coverUrl": "https://search1.kakaocdn.net/thumb/R120x174.q85/?fname=http%3A%2F%2Ft1.daumcdn.net%2Flbook%2Fimage%2F6873484%3Ftimestamp%3D20260331123148",
+      "kyoboUrl": "https://bitl.bz/api@twJFsDnu",
+      "yes24Url": "https://bitl.bz/api@azKiI2mv",
+      "addedAt": "2026-12-01",
+      "storePages": {
+        "kyobo": "https://product.kyobobook.co.kr/detail/S000216111639",
+        "yes24": "https://www.yes24.com/product/goods/143911573",
+        "kyoboLinked": true,
+        "yes24Linked": true
+      }
+    },
+    {
+      "chapters": [
+        "창업 준비"
+      ],
+      "moods": [
+        "다정한 위로",
+        "조용히 몰입"
+      ],
+      "vibes": [
+        "담백한 에세이"
+      ],
+      "tags": [
+        "#큐레이션",
+        "#관계",
+        "#에세이"
+      ],
+      "effort": 1,
+      "formats": [
+        "에세이·수필"
+      ],
+      "id": "v9-019",
+      "pop": "“손님 한 사람 한 사람을 따스하게 바라보는 작은 옷 가게의 일상입니다.”",
+      "summary": "우리 주변에서 흔히 볼 수 있는 작은 옷 가게와 그곳에 들르는 손님들의 이야기를 담은 에세이입니다. 흔한 이야기 속에 옷 가게 사장님 특유의 따스한 시선이 가득 담겨 있습니다.",
+      "moments": [
+        "가게에서 손님과 어떻게 마음을 나눌지 생각할 때",
+        "작은 가게의 하루가 어떤지 들여다보고 싶을 때"
+      ],
+      "readingTags": [
+        "옷 가게",
+        "손님 이야기"
+      ],
+      "title": "나는 작은 옷 가게 사장님입니다",
+      "author": "강은미",
+      "publisher": "씽크스마트",
+      "isbn13": "9788965292494",
+      "priceSales": 12420,
+      "coverUrl": "https://search1.kakaocdn.net/thumb/R120x174.q85/?fname=http%3A%2F%2Ft1.daumcdn.net%2Flbook%2Fimage%2F5502022%3Ftimestamp%3D20251119143127",
+      "kyoboUrl": "https://bitl.bz/api@pqr2Goox",
+      "yes24Url": "https://bitl.bz/api@H4OiCRvK",
+      "addedAt": "2026-12-01",
+      "storePages": {
+        "kyobo": "https://product.kyobobook.co.kr/detail/S000001018310",
+        "yes24": "https://www.yes24.com/product/goods/94061588",
+        "kyoboLinked": true,
+        "yes24Linked": true
+      }
+    },
+    {
+      "chapters": [
+        "창업 준비"
+      ],
+      "moods": [
+        "다정한 위로",
+        "자극이 필요"
+      ],
+      "vibes": [
+        "실제 사례",
+        "담백한 에세이"
+      ],
+      "tags": [
+        "#마케팅",
+        "#일의기준",
+        "#사례집"
+      ],
+      "effort": 1,
+      "formats": [
+        "실화·사례",
+        "에세이·수필"
+      ],
+      "id": "v9-020",
+      "pop": "“지키고 싶은 원칙을 손님에게 전하며 자란 작은 카페의 기록입니다.”",
+      "summary": "2017년 연남동에서 ‘포장이 되지 않는 이상한 카페’로 문을 연 제로 웨이스트 카페 얼스어스의 탄생과 성장을 담았습니다. 좋아하는 일이 더 나은 세상에 도움이 되는 직업이 되기까지, 세상에 없던 스몰브랜드의 과정을 진솔하게 기록했습니다.",
+      "moments": [
+        "내 가게의 원칙이 손님에게 통할지 걱정될 때",
+        "가치를 담은 작은 브랜드를 시작하고 싶을 때"
+      ],
+      "readingTags": [
+        "제로 웨이스트",
+        "스몰브랜드"
+      ],
+      "title": "용기 있게 얼스어스",
+      "author": "길현희",
+      "publisher": "유유히",
+      "isbn13": "9791193739112",
+      "priceSales": 16200,
+      "coverUrl": "https://search1.kakaocdn.net/thumb/R120x174.q85/?fname=http%3A%2F%2Ft1.daumcdn.net%2Flbook%2Fimage%2F6772453%3Ftimestamp%3D20250318152109",
+      "kyoboUrl": "https://bitl.bz/api@dl28VFID",
+      "yes24Url": "https://bitl.bz/api@PZZiZRPM",
+      "addedAt": "2026-12-01",
+      "storePages": {
+        "kyobo": "https://product.kyobobook.co.kr/detail/S000214763367",
+        "yes24": "https://www.yes24.com/product/goods/138542449",
+        "kyoboLinked": true,
+        "yes24Linked": true
+      }
+    },
+    {
+      "chapters": [
+        "경제·자산"
+      ],
+      "moods": [
+        "다정한 위로",
+        "머리가 복잡"
+      ],
+      "vibes": [
+        "현실적 해법"
+      ],
+      "tags": [
+        "#전략",
+        "#실험",
+        "#실전"
+      ],
+      "effort": 2,
+      "formats": [
+        "실전·가이드"
+      ],
+      "id": "v9-021",
+      "pop": "“바쁜 직장인도 따라 할 수 있는 자산배분 모델을 데이터로 보여 줍니다.”",
+      "summary": "초보 투자자를 위해 왜 투자를 해야 하는지, 실패하지 않으려면 어떤 위험 관리가 필요한지를 여러 사례와 데이터로 풀어낸 투자 안내서입니다. 바쁜 직장인도 쉽게 따라 해 볼 수 있는 자산배분 모델을 제시해, 머리로만 생각하던 투자를 차분히 시작하도록 돕습니다.",
+      "moments": [
+        "투자를 시작하고 싶은데 잃을까 봐 겁이 날 때",
+        "종목 고를 시간 없이 꾸준히 굴릴 방법을 찾을 때"
+      ],
+      "readingTags": [
+        "자산배분",
+        "초보 투자"
+      ],
+      "title": "마법의 돈 굴리기",
+      "author": "김성일",
+      "publisher": "에이지21",
+      "isbn13": "9788998342296",
+      "priceSales": 14400,
+      "coverUrl": "https://search1.kakaocdn.net/thumb/R120x174.q85/?fname=http%3A%2F%2Ft1.daumcdn.net%2Flbook%2Fimage%2F1496245%3Ftimestamp%3D20261014111052",
+      "kyoboUrl": "https://bitl.bz/api@QhtM4vct",
+      "yes24Url": "https://bitl.bz/api@ptCQGR1h",
+      "addedAt": "2026-12-01",
+      "storePages": {
+        "kyobo": "https://product.kyobobook.co.kr/detail/S000001631018",
+        "yes24": "https://www.yes24.com/product/goods/37525733",
+        "kyoboLinked": true,
+        "yes24Linked": true
+      }
+    },
+    {
+      "chapters": [
+        "경제·자산"
+      ],
+      "moods": [
+        "다정한 위로",
+        "자극이 필요"
+      ],
+      "vibes": [
+        "실제 사례",
+        "현실적 해법"
+      ],
+      "tags": [
+        "#전략",
+        "#기획",
+        "#불안"
+      ],
+      "effort": 1,
+      "formats": [
+        "에세이·수필",
+        "실전·가이드"
+      ],
+      "id": "v9-022",
+      "pop": "“재테크가 겁나는 사람에게 건네는 따뜻한 조언과 성장 이야기.”",
+      "summary": "재테크에 관한 진정성 있는 조언으로 Z세대의 공감을 얻은 유튜브 크리에이터 뿅글이가 쓴 첫 책입니다. 다양한 재테크 노하우와 저자가 힘든 시기를 지나온 성장 이야기를 함께 담아, 재테크를 해치워야 할 숙제가 아니라 행복한 삶을 위한 과정으로 시작하도록 응원합니다.",
+      "moments": [
+        "재테크를 어디서부터 해야 할지 몰라 헤맬 때",
+        "나만 뒤처지는 것 같아 불안하고 초조할 때"
+      ],
+      "readingTags": [
+        "재테크 입문",
+        "뿅글이"
+      ],
+      "title": "돈은 좋지만 재테크는 겁나는 너에게",
+      "author": "뿅글이",
+      "publisher": "황금부엉이",
+      "isbn13": "9788960306134",
+      "priceSales": 14850,
+      "coverUrl": "https://search1.kakaocdn.net/thumb/R120x174.q85/?fname=http%3A%2F%2Ft1.daumcdn.net%2Flbook%2Fimage%2F6266171%3Ftimestamp%3D20261125121047",
+      "kyoboUrl": "https://bitl.bz/api@KOM1W1Cj",
+      "yes24Url": "https://bitl.bz/api@9nkXBiDr",
+      "addedAt": "2026-12-01",
+      "storePages": {
+        "kyobo": "https://product.kyobobook.co.kr/detail/S000200738016",
+        "yes24": "https://www.yes24.com/product/goods/116992687",
+        "kyoboLinked": true,
+        "yes24Linked": true
+      }
+    },
+    {
+      "chapters": [
+        "경제·자산",
+        "일상의 전환"
+      ],
+      "moods": [
+        "다정한 위로",
+        "머리가 복잡"
+      ],
+      "vibes": [
+        "생각의 전환"
+      ],
+      "tags": [
+        "#기획",
+        "#전략",
+        "#삶의의미"
+      ],
+      "effort": 2,
+      "formats": [
+        "인문·통찰",
+        "실전·가이드"
+      ],
+      "id": "v9-023",
+      "pop": "“돈을 모으느라 미뤄 둔 경험을 언제 누릴지 함께 설계합니다.”",
+      "summary": "돈을 모으려고 원하는 것을 끝없이 미루는 대신, 인생을 경험의 총합으로 보고 돈과 시간의 가치를 함께 따져 보자고 제안하는 책입니다. 가진 자원을 바닥내지 않으면서 원하는 경험을 누리는 경험 설계의 기술을 소개합니다.",
+      "moments": [
+        "돈만 모으다 지금의 삶을 놓치는 것 같을 때",
+        "언제 얼마를 쓰고 남길지 계획을 세우고 싶을 때"
+      ],
+      "readingTags": [
+        "경험 설계",
+        "돈과 시간"
+      ],
+      "title": "역전하는 법",
+      "author": "빌 퍼킨스",
+      "publisher": "마인드빌딩",
+      "isbn13": "9791192886336",
+      "priceSales": 16830,
+      "coverUrl": "https://search1.kakaocdn.net/thumb/R120x174.q85/?fname=http%3A%2F%2Ft1.daumcdn.net%2Flbook%2Fimage%2F6498963%3Ftimestamp%3D20261120123103",
+      "kyoboUrl": "https://bitl.bz/api@eX2ACLnK",
+      "yes24Url": "https://bitl.bz/api@FAdJjuar",
+      "addedAt": "2026-12-01",
+      "storePages": {
+        "kyobo": "https://product.kyobobook.co.kr/detail/S000211507448",
+        "yes24": "https://www.yes24.com/product/goods/123802664",
+        "kyoboLinked": true,
+        "yes24Linked": true
+      }
+    },
+    {
+      "chapters": [
+        "경제·자산"
+      ],
+      "moods": [
+        "다정한 위로",
+        "조용히 몰입"
+      ],
+      "vibes": [
+        "생각의 전환",
+        "현실적 해법"
+      ],
+      "tags": [
+        "#기획",
+        "#전략",
+        "#단순함"
+      ],
+      "effort": 2,
+      "formats": [
+        "실전·가이드",
+        "인문·통찰"
+      ],
+      "id": "v9-024",
+      "pop": "“더 많이 벌기보다 내 목표를 위해 돈을 쓰는 법을 안내합니다.”",
+      "summary": "돈 버는 재테크 비법 대신 재정 문제 전반을 관리하는 구체적인 프로그램을 제시하는 책입니다. 더 많은 돈을 갖고 싶다는 태도에서 벗어나 내 목표를 위해 돈을 잘 쓰는 쪽으로 돈과의 관계를 바꾸도록 이끌며, 25년 넘게 독자들의 안내서 역할을 해 왔습니다.",
+      "moments": [
+        "벌어도 벌어도 돈이 부족하다고 느낄 때",
+        "돈과 내 삶의 관계를 처음부터 다시 짜고 싶을 때"
+      ],
+      "readingTags": [
+        "돈과의 관계",
+        "재정 프로그램"
+      ],
+      "title": "부의 주인은 누구인가",
+      "author": "비키 로빈, 조 도밍후에즈",
+      "publisher": "도솔플러스",
+      "isbn13": "9788972207498",
+      "priceSales": 16200,
+      "coverUrl": "https://search1.kakaocdn.net/thumb/R120x174.q85/?fname=http%3A%2F%2Ft1.daumcdn.net%2Flbook%2Fimage%2F4848811%3Ftimestamp%3D20241027124116",
+      "kyoboUrl": "https://bitl.bz/api@bRtwIsAQ",
+      "yes24Url": "https://bitl.bz/api@6Lnx4rAx",
+      "addedAt": "2026-12-01",
+      "storePages": {
+        "kyobo": "https://product.kyobobook.co.kr/detail/S000001114139",
+        "yes24": "https://www.yes24.com/product/goods/67725151",
+        "kyoboLinked": true,
+        "yes24Linked": true
+      }
+    },
+    {
+      "chapters": [
+        "경제·자산"
+      ],
+      "moods": [
+        "다정한 위로",
+        "머리가 복잡"
+      ],
+      "vibes": [
+        "현실적 해법"
+      ],
+      "tags": [
+        "#전략",
+        "#불안",
+        "#실전"
+      ],
+      "effort": 2,
+      "formats": [
+        "실전·가이드"
+      ],
+      "id": "v9-025",
+      "pop": "“투자 왕초보 아내에게 들려준 8번의 강의로 자산배분을 배웁니다.”",
+      "summary": "금융·증권 강사 사경인이 코스피와 코스닥도 모르던 아내에게 직접 전한 8번의 투자 강의를 엮은 책입니다. 무조건 성공한다는 비법 대신 투자의 원리와 자산배분, 장기투자의 이유를 스스로 이해하도록 눈높이에 맞춰 차근차근 풀어 줍니다.",
+      "moments": [
+        "남의 필승 전략을 따라 하다 불안해질 때",
+        "가족에게 투자를 쉽게 설명해 주고 싶을 때"
+      ],
+      "readingTags": [
+        "자산배분",
+        "장기투자"
+      ],
+      "title": "사경인의 친절한 투자 과외",
+      "author": "사경인, 이지영",
+      "publisher": "페이지2북스",
+      "isbn13": "9791190977418",
+      "priceSales": 19800,
+      "coverUrl": "https://search1.kakaocdn.net/thumb/R120x174.q85/?fname=http%3A%2F%2Ft1.daumcdn.net%2Flbook%2Fimage%2F5877321%3Ftimestamp%3D20251011134704",
+      "kyoboUrl": "https://bitl.bz/api@dSVd4Z8P",
+      "yes24Url": "https://bitl.bz/api@VNV6cGMW",
+      "addedAt": "2026-12-01",
+      "storePages": {
+        "kyobo": "https://product.kyobobook.co.kr/detail/S000001946742",
+        "yes24": "https://www.yes24.com/product/goods/104649148",
+        "kyoboLinked": true,
+        "yes24Linked": true
+      }
+    },
+    {
+      "chapters": [
+        "경제·자산"
+      ],
+      "moods": [
+        "다정한 위로",
+        "조용히 몰입"
+      ],
+      "vibes": [
+        "생각의 전환"
+      ],
+      "tags": [
+        "#실험",
+        "#전략",
+        "#삶의의미"
+      ],
+      "effort": 1,
+      "formats": [
+        "인문·통찰"
+      ],
+      "id": "v9-027",
+      "pop": "“적게 써도 더 행복해지는 다섯 가지 지출 원칙을 연구로 짚습니다.”",
+      "summary": "심리학자 엘리자베스 던과 하버드 경영대학원 교수 마이클 노튼이 여러 사례 연구를 바탕으로 행복한 지출을 위한 5가지 원칙을 제시하는 책입니다. 돈을 두 배로 번다고 행복이 두 배가 되지는 않는다는 조사 결과에서 출발해, 체험을 구매하는 것처럼 지금과 다른 방식으로 돈을 써 보자고 제안합니다.",
+      "moments": [
+        "돈을 써도 만족이 오래가지 않을 때",
+        "같은 돈으로 더 행복해지는 쓰임새를 찾고 싶을 때"
+      ],
+      "readingTags": [
+        "행복한 소비",
+        "지출 원칙"
+      ],
+      "title": "당신이 지갑을 열기 전에 알아야 할 것들",
+      "author": "엘리자베스 던, 마이클 노튼",
+      "publisher": "알키",
+      "isbn13": "9788952770110",
+      "priceSales": 12420,
+      "coverUrl": "https://search1.kakaocdn.net/thumb/R120x174.q85/?fname=http%3A%2F%2Ft1.daumcdn.net%2Flbook%2Fimage%2F645659%3Ftimestamp%3D20251025110412",
+      "kyoboUrl": "https://bitl.bz/api@FxcDFznt",
+      "yes24Url": "https://bitl.bz/api@MSdmUuOF",
+      "addedAt": "2026-12-01",
+      "storePages": {
+        "kyobo": "https://product.kyobobook.co.kr/detail/S000000733409",
+        "yes24": "https://www.yes24.com/product/goods/11069280",
+        "kyoboLinked": true,
+        "yes24Linked": true
+      }
+    },
+    {
+      "chapters": [
+        "경제·자산",
+        "자녀 교육"
+      ],
+      "moods": [
+        "다정한 위로",
+        "머리가 복잡"
+      ],
+      "vibes": [
+        "현실적 해법"
+      ],
+      "tags": [
+        "#기획",
+        "#대화법",
+        "#교육철학"
+      ],
+      "effort": 1,
+      "formats": [
+        "실전·가이드"
+      ],
+      "id": "v9-028",
+      "pop": "“용돈과 저축, 아르바이트까지 아이와 돈 이야기를 나누는 법.”",
+      "summary": "용돈, 심부름, 자선, 저축, 휴대전화, 아르바이트, 대학 등록금처럼 돈을 둘러싼 일상의 문제를 자녀와 어떻게 이야기하고 풀어 갈지 알려 주는 책입니다. 돈을 교육 도구로 잘 쓰면 아이가 가치와 돈의 관계를 이해하고 물질에 휘둘리지 않는 사람으로 자랄 수 있다고 말합니다.",
+      "moments": [
+        "아이에게 용돈을 얼마나, 어떻게 줄지 고민될 때",
+        "가족끼리 돈 이야기를 꺼내기 어색할 때"
+      ],
+      "readingTags": [
+        "용돈 교육",
+        "가족 돈 대화"
+      ],
+      "title": "내 아이와 처음 시작하는 돈 이야기",
+      "author": "론 리버",
+      "publisher": "한스미디어",
+      "isbn13": "9788959759873",
+      "priceSales": 13500,
+      "coverUrl": "https://search1.kakaocdn.net/thumb/R120x174.q85/?fname=http%3A%2F%2Ft1.daumcdn.net%2Flbook%2Fimage%2F813677%3Ftimestamp%3D20220504170403",
+      "kyoboUrl": "https://bitl.bz/api@P0oLW6rA",
+      "yes24Url": "https://bitl.bz/api@MQwrNzkS",
+      "addedAt": "2026-12-01",
+      "storePages": {
+        "kyobo": "https://product.kyobobook.co.kr/detail/S000000909000",
+        "yes24": "https://www.yes24.com/product/goods/26227862",
+        "kyoboLinked": true,
+        "yes24Linked": true
+      }
+    },
+    {
+      "chapters": [
+        "경제·자산"
+      ],
+      "moods": [
+        "다정한 위로",
+        "머리가 복잡"
+      ],
+      "vibes": [
+        "현실적 해법"
+      ],
+      "tags": [
+        "#기획",
+        "#전략",
+        "#불안"
+      ],
+      "effort": 2,
+      "formats": [
+        "실전·가이드"
+      ],
+      "id": "v9-029",
+      "pop": "“모은 돈을 계획적으로 쓰는 은퇴 후 시기를 차근차근 준비합니다.”",
+      "summary": "경제적 생애를 돈을 벌어 모으는 첫 번째 돈의 시기와, 모은 자산을 계획적으로 쓰는 은퇴 후 두 번째 돈의 시기로 나누어 보는 책입니다. 30년 경력의 은퇴 설계 전문가 크리스틴 벤즈가 인생 2막을 앞둔 사람들이 무엇을 언제부터 어떻게 준비할지 정리해 줍니다.",
+      "moments": [
+        "은퇴 뒤 모은 돈을 어떻게 꺼내 쓸지 막막할 때",
+        "인생 후반전 준비를 언제 시작할지 고민될 때"
+      ],
+      "readingTags": [
+        "은퇴 설계",
+        "인생 2막"
+      ],
+      "title": "두 번째 돈",
+      "author": "크리스틴 벤즈",
+      "publisher": "윌북",
+      "isbn13": "9791155819791",
+      "priceSales": 22320,
+      "coverUrl": "https://search1.kakaocdn.net/thumb/R120x174.q85/?fname=http%3A%2F%2Ft1.daumcdn.net%2Flbook%2Fimage%2F7366358%3Ftimestamp%3D20261127121355",
+      "kyoboUrl": "https://bitl.bz/api@MTH6whFx",
+      "yes24Url": "https://bitl.bz/api@pDVnSPww",
+      "addedAt": "2026-12-01",
+      "storePages": {
+        "kyobo": "https://product.kyobobook.co.kr/detail/S000222071018",
+        "yes24": "https://www.yes24.com/product/goods/202450945",
+        "kyoboLinked": true,
+        "yes24Linked": true
+      }
+    },
+    {
+      "chapters": [
+        "경제·자산"
+      ],
+      "moods": [
+        "다정한 위로",
+        "머리가 복잡"
+      ],
+      "vibes": [
+        "현실적 해법"
+      ],
+      "tags": [
+        "#기획",
+        "#전략",
+        "#실전"
+      ],
+      "effort": 1,
+      "formats": [
+        "실전·가이드"
+      ],
+      "id": "v9-030",
+      "pop": "“혼자 사는 삶의 든든한 버팀목이 되어 줄 1인 가구 돈 관리 강의.”",
+      "summary": "10년 동안 2600여 명의 청년과 직장인에게 돈 관리를 조언해 온 머니 트레이너 김경필이 1인 가구에 맞춘 재테크를 강의하듯 풀어낸 책입니다. 돈 앞에서는 누구나 혼자 책임져야 한다는 점에서 출발해, 혼자인 삶을 지켜 줄 체계적인 돈 관리 방법을 안내합니다.",
+      "moments": [
+        "결혼 계획과 상관없이 내 돈을 제대로 모으고 싶을 때",
+        "혼자 사는 삶의 경제적 위기가 걱정될 때"
+      ],
+      "readingTags": [
+        "1인 가구",
+        "돈 관리"
+      ],
+      "title": "결혼은 모르겠고 돈은 모으고 싶어",
+      "author": "김경필",
+      "publisher": "다산북스",
+      "isbn13": "9791130619033",
+      "priceSales": 15300,
+      "coverUrl": "https://search1.kakaocdn.net/thumb/R120x174.q85/?fname=http%3A%2F%2Ft1.daumcdn.net%2Flbook%2Fimage%2F3755714%3Ftimestamp%3D20250626113212",
+      "kyoboUrl": "https://bitl.bz/api@Bp74h8BH",
+      "yes24Url": "https://bitl.bz/api@nxoXZMsR",
+      "addedAt": "2026-12-01",
+      "storePages": {
+        "kyobo": "https://product.kyobobook.co.kr/detail/S000001686615",
+        "yes24": "https://www.yes24.com/product/goods/64242040",
+        "kyoboLinked": true,
+        "yes24Linked": true
+      }
+    },
+    {
+      "chapters": [
+        "경제·자산"
+      ],
+      "moods": [
+        "다정한 위로",
+        "머리가 복잡"
+      ],
+      "vibes": [
+        "현실적 해법"
+      ],
+      "tags": [
+        "#기획",
+        "#전략",
+        "#삶의의미"
+      ],
+      "effort": 2,
+      "formats": [
+        "실전·가이드",
+        "인문·통찰"
+      ],
+      "id": "v9-031",
+      "pop": "“100세 시대의 다섯 가지 위험을 짚으며 후반 인생을 설계합니다.”",
+      "summary": "노후설계 전문가 강창희가 100세 시대에 무엇을 어떻게 준비해야 하는지 실질적인 해법과 진심 어린 조언을 담은 책입니다. 건강, 일, 자녀, 자산, 인플레이션이라는 다섯 가지 위험을 바탕으로 현역 시절의 자산 관리부터 직업과 인적자산에 맞춘 노후 준비까지 짚어 줍니다.",
+      "moments": [
+        "부모 세대와 다른 노후를 어떻게 준비할지 막막할 때",
+        "자녀 뒷바라지와 내 노후 사이에서 고민될 때"
+      ],
+      "readingTags": [
+        "노후 설계",
+        "100세 시대"
+      ],
+      "title": "당신의 노후는 당신의 부모와 다르다",
+      "author": "강창희",
+      "publisher": "쌤앤파커스",
+      "isbn13": "9788965701538",
+      "priceSales": 13500,
+      "coverUrl": "https://search1.kakaocdn.net/thumb/R120x174.q85/?fname=http%3A%2F%2Ft1.daumcdn.net%2Flbook%2Fimage%2F917356%3Ftimestamp%3D20251021110312",
+      "kyoboUrl": "https://bitl.bz/api@QDI15mfs",
+      "yes24Url": "https://bitl.bz/api@cQzp0AVF",
+      "addedAt": "2026-12-01",
+      "storePages": {
+        "kyobo": "https://product.kyobobook.co.kr/detail/S000001024448",
+        "yes24": "https://www.yes24.com/product/goods/8930545",
+        "kyoboLinked": true,
+        "yes24Linked": true
+      }
+    },
+    {
+      "chapters": [
+        "경제·자산"
+      ],
+      "moods": [
+        "다정한 위로",
+        "조용히 몰입"
+      ],
+      "vibes": [
+        "현실적 해법"
+      ],
+      "tags": [
+        "#전략",
+        "#단순함",
+        "#실전"
+      ],
+      "effort": 2,
+      "formats": [
+        "실전·가이드"
+      ],
+      "id": "v9-032",
+      "pop": "“투자는 단순해도 된다는 보글헤드의 원칙을 일상에서 실천합니다.”",
+      "summary": "존 보글의 투자 지혜를 일상에서 실천하도록 돕는 개인투자자 커뮤니티 보글헤드의 공식 투자 입문서입니다. 투자는 복잡할 필요가 없지만 가볍게 봐서도 안 된다는 관점에서, 월스트리트가 부추기는 가짜 상식에 휘둘리지 않는 개인투자자의 기본을 정리합니다.",
+      "moments": [
+        "복잡한 투자 정보에 지쳐 단순한 방법을 찾을 때",
+        "시장 소음에 흔들리지 않고 오래 투자하고 싶을 때"
+      ],
+      "readingTags": [
+        "보글헤드",
+        "장기투자"
+      ],
+      "title": "보글헤드 투자 가이드",
+      "author": "테일러 래리모어, 멜 린다우어, 마이클 르뵈프",
+      "publisher": "빈티지하우스",
+      "isbn13": "9791199302181",
+      "priceSales": 20700,
+      "coverUrl": "https://search1.kakaocdn.net/thumb/R120x174.q85/?fname=http%3A%2F%2Ft1.daumcdn.net%2Flbook%2Fimage%2F7135218%3Ftimestamp%3D20260128151448",
+      "kyoboUrl": "https://bitl.bz/api@ebISrDQZ",
+      "yes24Url": "https://bitl.bz/api@jPo2lzOC",
+      "addedAt": "2026-12-01",
+      "storePages": {
+        "kyobo": "https://product.kyobobook.co.kr/detail/S000219018542",
+        "yes24": "https://www.yes24.com/product/goods/174292961",
+        "kyoboLinked": true,
+        "yes24Linked": true
+      }
+    },
+    {
+      "chapters": [
+        "취업·이직"
+      ],
+      "moods": [
+        "다정한 위로",
+        "머리가 복잡"
+      ],
+      "vibes": [
+        "현실적 해법"
+      ],
+      "tags": [
+        "#실행",
+        "#기획",
+        "#협업"
+      ],
+      "effort": 1,
+      "formats": [
+        "실전·가이드"
+      ],
+      "id": "v9-033",
+      "pop": "“안 가르쳐 준 일센스를 옆자리 선배의 마음으로 나눠 줍니다.”",
+      "summary": "16만 직장인의 랜선 선배 공여사들이 회사에서 일 잘하는 사람으로 인정받기까지 직접 체득한 일센스를 담은 책입니다. 가르쳐 주지 않아도 눈치껏 잘하길 바라는 회사에서 어디서 무엇을 배워야 할지 막막한 이들에게 옆자리 친절한 선배처럼 차근차근 알려 줍니다.",
+      "moments": [
+        "아무도 안 가르쳐 줬는데 알아서 잘하라는 말을 들을 때",
+        "일을 잘하고 싶은데 무엇부터 배워야 할지 모를 때"
+      ],
+      "readingTags": [
+        "일센스",
+        "직장 기본기"
+      ],
+      "title": "눈치껏 못 배웁니다, 일센스",
+      "author": "공여사들",
+      "publisher": "21세기북스",
+      "isbn13": "9788950994877",
+      "priceSales": 16920,
+      "coverUrl": "https://search1.kakaocdn.net/thumb/R120x174.q85/?fname=http%3A%2F%2Ft1.daumcdn.net%2Flbook%2Fimage%2F5640777%3Ftimestamp%3D20260129142356",
+      "kyoboUrl": "https://bitl.bz/api@i9OR40lW",
+      "yes24Url": "https://bitl.bz/api@uCZ94ZWZ",
+      "addedAt": "2026-12-01",
+      "storePages": {
+        "kyobo": "https://product.kyobobook.co.kr/detail/S000000711343",
+        "yes24": "https://www.yes24.com/product/goods/99145937",
+        "kyoboLinked": true,
+        "yes24Linked": true
+      }
+    },
+    {
+      "chapters": [
+        "취업·이직",
+        "관계·마음"
+      ],
+      "moods": [
+        "다정한 위로",
+        "머리가 복잡"
+      ],
+      "vibes": [
+        "현실적 해법",
+        "생각의 전환"
+      ],
+      "tags": [
+        "#리더십",
+        "#협업",
+        "#대화법"
+      ],
+      "effort": 1,
+      "formats": [
+        "실전·가이드"
+      ],
+      "id": "v9-034",
+      "pop": "“사람을 키우고 성과를 내는 리더의 말을 코칭 경험으로 풀어냅니다.”",
+      "summary": "『말 그릇』의 김윤나가 수많은 리더를 교육하고 1:1 코칭한 경험을 바탕으로 쓴 책입니다. 말에 대한 근본적인 성찰에서 출발해 사람을 성장시키고 성과를 만드는 리더의 말 그릇을 구체적으로 알려 줍니다.",
+      "moments": [
+        "팀원에게 한 말이 자꾸 엇나가게 전해질 때",
+        "피드백을 어떻게 건네야 할지 망설여질 때"
+      ],
+      "readingTags": [
+        "리더의 말",
+        "코칭"
+      ],
+      "title": "리더의 말 그릇",
+      "author": "김윤나",
+      "publisher": "카시오페아",
+      "isbn13": "9791190776615",
+      "priceSales": 19800,
+      "coverUrl": "https://search1.kakaocdn.net/thumb/R120x174.q85/?fname=http%3A%2F%2Ft1.daumcdn.net%2Flbook%2Fimage%2F5630518%3Ftimestamp%3D20261103120120",
+      "kyoboUrl": "https://bitl.bz/api@p9KJP9as",
+      "yes24Url": "https://bitl.bz/api@ZkuBiDTe",
+      "addedAt": "2026-12-01",
+      "storePages": {
+        "kyobo": "https://product.kyobobook.co.kr/detail/S000001943648",
+        "yes24": "https://www.yes24.com/product/goods/98897587",
+        "kyoboLinked": true,
+        "yes24Linked": true
+      }
+    },
+    {
+      "chapters": [
+        "취업·이직"
+      ],
+      "moods": [
+        "다정한 위로",
+        "머리가 복잡"
+      ],
+      "vibes": [
+        "실제 사례",
+        "현실적 해법"
+      ],
+      "tags": [
+        "#리더십",
+        "#협업",
+        "#위로"
+      ],
+      "effort": 1,
+      "formats": [
+        "에세이·수필",
+        "실전·가이드"
+      ],
+      "id": "v9-035",
+      "pop": "“처음 팀장이 된 당황스러움부터 외로움까지 현직 팀장이 함께 고민합니다.”",
+      "summary": "현직 팀장 김진영이 연재글을 다듬고 깨달음을 이끄는 질문을 더해 대한민국 팀장들을 위해 펴낸 책입니다. 처음 팀장이 되었을 때의 당황스러움부터 사람과 성과 문제, 팀장의 외로움과 그 이후에 대한 고민까지 다룹니다.",
+      "moments": [
+        "갑자기 팀장이 되어 무엇부터 해야 할지 모를 때",
+        "팀과 성과 사이에서 혼자라는 느낌이 들 때"
+      ],
+      "readingTags": [
+        "팀장의 고민",
+        "첫 리더"
+      ],
+      "title": "팀장으로 산다는 건",
+      "author": "김진영",
+      "publisher": "플랜비디자인",
+      "isbn13": "9791189580841",
+      "priceSales": 15300,
+      "coverUrl": "https://search1.kakaocdn.net/thumb/R120x174.q85/?fname=http%3A%2F%2Ft1.daumcdn.net%2Flbook%2Fimage%2F5650286%3Ftimestamp%3D20240522144500",
+      "kyoboUrl": "https://bitl.bz/api@4JFzOHKH",
+      "yes24Url": "https://bitl.bz/api@BMOCdxso",
+      "addedAt": "2026-12-01",
+      "storePages": {
+        "kyobo": "https://product.kyobobook.co.kr/detail/S000001928339",
+        "yes24": "https://www.yes24.com/product/goods/99633283",
+        "kyoboLinked": true,
+        "yes24Linked": true
+      }
+    },
+    {
+      "chapters": [
+        "취업·이직"
+      ],
+      "moods": [
+        "다정한 위로",
+        "머리가 복잡"
+      ],
+      "vibes": [
+        "현실적 해법"
+      ],
+      "tags": [
+        "#리더십",
+        "#협업",
+        "#실전"
+      ],
+      "effort": 2,
+      "formats": [
+        "실전·가이드"
+      ],
+      "id": "v9-036",
+      "pop": "“첫 팀장에게 필요한 팀 운영과 원온원 미팅을 차근차근 안내합니다.”",
+      "summary": "조직개발 전문가 박태현이 20여 년 경험을 담아 쓴 책으로, 90년대생과 일하는 법과 원온원 미팅 등 달라진 시대의 내용을 더해 2020년 전면 개정했습니다. 팀 운영부터 성과 관리까지 이제 막 승진한 팀장과 새 팀을 맡은 팀장에게 필요한 실용적인 방법을 담았습니다.",
+      "moments": [
+        "승진해 처음으로 팀을 맡게 되었을 때",
+        "젊은 팀원과 어떻게 대화해야 할지 고민될 때"
+      ],
+      "readingTags": [
+        "첫 팀장",
+        "원온원"
+      ],
+      "title": "처음 리더가 된 당신에게",
+      "author": "박태현",
+      "publisher": "중앙북스",
+      "isbn13": "9788927810872",
+      "priceSales": 16200,
+      "coverUrl": "https://search1.kakaocdn.net/thumb/R120x174.q85/?fname=http%3A%2F%2Ft1.daumcdn.net%2Flbook%2Fimage%2F5222550%3Ftimestamp%3D20260228114849",
+      "kyoboUrl": "https://bitl.bz/api@lzq87qFF",
+      "yes24Url": "https://bitl.bz/api@wFxPhIIi",
+      "addedAt": "2026-12-01",
+      "storePages": {
+        "kyobo": "https://product.kyobobook.co.kr/detail/S000000526954",
+        "yes24": "https://www.yes24.com/product/goods/86639921",
+        "kyoboLinked": true,
+        "yes24Linked": true
+      }
+    },
+    {
+      "chapters": [
+        "취업·이직"
+      ],
+      "moods": [
+        "다정한 위로",
+        "머리가 복잡"
+      ],
+      "vibes": [
+        "실제 사례",
+        "생각의 전환"
+      ],
+      "tags": [
+        "#리더십",
+        "#협업",
+        "#성장"
+      ],
+      "effort": 1,
+      "formats": [
+        "에세이·수필",
+        "실전·가이드"
+      ],
+      "id": "v9-037",
+      "pop": "“젊은 리더가 직장 생활에서 길어 올린 리더의 일과 역할 이야기.”",
+      "summary": "동시대를 살아가는 젊은 리더가 십여 년간 직장인으로 성장한 경험을 녹여 리더의 일과 역할을 고민한 책입니다. 맨땅에 헤딩하듯 일을 배워 온 직장인의 눈높이에서 기성세대와 다른 시선으로 리더십을 이야기합니다.",
+      "moments": [
+        "좋은 상사를 못 만나 본 채 리더가 되었을 때",
+        "내가 바라던 리더가 되고 싶을 때"
+      ],
+      "readingTags": [
+        "젊은 리더",
+        "리더의 역할"
+      ],
+      "title": "어서 와, 리더는 처음이지?",
+      "author": "장영학",
+      "publisher": "책비",
+      "isbn13": "9791187400349",
+      "priceSales": 12600,
+      "coverUrl": "https://search1.kakaocdn.net/thumb/R120x174.q85/?fname=http%3A%2F%2Ft1.daumcdn.net%2Flbook%2Fimage%2F1639875%3Ftimestamp%3D20250925110334",
+      "kyoboUrl": "https://bitl.bz/api@7PtYEfsC",
+      "yes24Url": "https://bitl.bz/api@HXRscbA6",
+      "addedAt": "2026-12-01",
+      "storePages": {
+        "kyobo": "https://product.kyobobook.co.kr/detail/S000001901189",
+        "yes24": "https://www.yes24.com/product/goods/61927978",
+        "kyoboLinked": true,
+        "yes24Linked": true
+      }
+    },
+    {
+      "chapters": [
+        "취업·이직"
+      ],
+      "moods": [
+        "다정한 위로",
+        "머리가 복잡"
+      ],
+      "vibes": [
+        "현실적 해법",
+        "실제 사례"
+      ],
+      "tags": [
+        "#협업",
+        "#리더십",
+        "#사례집"
+      ],
+      "effort": 2,
+      "formats": [
+        "실전·가이드",
+        "인문·통찰"
+      ],
+      "id": "v9-038",
+      "pop": "“어떤 의견을 내도 괜찮은 팀, 심리적 안정감을 만드는 법을 다룹니다.”",
+      "summary": "하버드 경영대학원 교수 에이미 에드먼슨이 25년 연구를 바탕으로 조직에 심리적 안정감을 만드는 법을 정리한 책입니다. 구성원이 어떤 의견을 내도 벌을 받거나 보복당하지 않으리라 믿는 환경이 지식과 혁신을 이끈다며, 리더와 팀이 이를 다져 갈 실용적인 지침을 제시합니다.",
+      "moments": [
+        "회의에서 말해도 될지 눈치만 보게 될 때",
+        "팀원들이 실수를 숨기는 것 같아 걱정될 때"
+      ],
+      "readingTags": [
+        "심리적 안정감",
+        "팀 문화"
+      ],
+      "title": "두려움 없는 조직",
+      "author": "에이미 에드먼슨",
+      "publisher": "다산북스",
+      "isbn13": "9791130625867",
+      "priceSales": 16200,
+      "coverUrl": "https://search1.kakaocdn.net/thumb/R120x174.q85/?fname=http%3A%2F%2Ft1.daumcdn.net%2Flbook%2Fimage%2F5082965%3Ftimestamp%3D20260326120457",
+      "kyoboUrl": "https://bitl.bz/api@Jo49q2Xl",
+      "yes24Url": "https://bitl.bz/api@q4y55T6B",
+      "addedAt": "2026-12-01",
+      "storePages": {
+        "kyobo": "https://product.kyobobook.co.kr/detail/S000001686775",
+        "yes24": "https://www.yes24.com/product/goods/79633189",
+        "kyoboLinked": true,
+        "yes24Linked": true
+      }
+    },
+    {
+      "chapters": [
+        "취업·이직"
+      ],
+      "moods": [
+        "다정한 위로",
+        "자극이 필요"
+      ],
+      "vibes": [
+        "생각의 전환"
+      ],
+      "tags": [
+        "#리더십",
+        "#협업",
+        "#관계"
+      ],
+      "effort": 2,
+      "formats": [
+        "인문·통찰"
+      ],
+      "id": "v9-039",
+      "pop": "“신뢰와 안전 위에서 흔들리지 않는 조직을 만드는 리더십을 묻습니다.”",
+      "summary": "『나는 왜 이 일을 하는가』의 사이먼 사이넥이 신뢰와 안전이라는 가치 위에서 어떤 위기에도 흔들리지 않고 성장하는 조직을 만드는 법을 이야기하는 책입니다. 위기를 넘기 위한 핵심으로 리더십을 꼽고, 기업의 성장에 가장 큰 영향을 주는 것은 기업문화 그 자체라고 말합니다.",
+      "moments": [
+        "팀원들이 서로를 믿지 못하는 분위기가 느껴질 때",
+        "어려운 시기에 리더로서 무엇을 지켜야 할지 고민될 때"
+      ],
+      "readingTags": [
+        "신뢰",
+        "조직 문화"
+      ],
+      "title": "리더는 마지막에 먹는다",
+      "author": "사이먼 사이넥",
+      "publisher": "36.5",
+      "isbn13": "9791157230006",
+      "priceSales": 15300,
+      "coverUrl": "https://search1.kakaocdn.net/thumb/R120x174.q85/?fname=http%3A%2F%2Ft1.daumcdn.net%2Flbook%2Fimage%2F1574067%3Ftimestamp%3D20230608151732",
+      "kyoboUrl": "https://bitl.bz/api@KWsSSDky",
+      "yes24Url": "https://bitl.bz/api@wexqEXNN",
+      "addedAt": "2026-12-01",
+      "storePages": {
+        "kyobo": "https://product.kyobobook.co.kr/detail/S000001752232",
+        "yes24": "https://www.yes24.com/product/goods/13165530",
+        "kyoboLinked": true,
+        "yes24Linked": true
+      }
+    },
+    {
+      "chapters": [
+        "취업·이직"
+      ],
+      "moods": [
+        "다정한 위로",
+        "자극이 필요"
+      ],
+      "vibes": [
+        "담백한 에세이",
+        "현실적 해법"
+      ],
+      "tags": [
+        "#협업",
+        "#대화법",
+        "#에세이"
+      ],
+      "effort": 1,
+      "formats": [
+        "에세이·수필",
+        "실전·가이드"
+      ],
+      "id": "v9-040",
+      "pop": "“일하는 여성을 위해 말하기와 글쓰기, 네트워킹을 다시 정리했습니다.”",
+      "summary": "이다혜 작가가 일터에서 바로 써먹을 수 있는 말하기, 글쓰기, 네트워킹 방법을 담아 일하는 여성들의 고민에 답한 책의 개정증보판입니다. 시간이 흘러 달라진 내용을 고치고 새 글을 더해, 사회에 막 들어선 초년생부터 후배에서 선배가 된 여성까지 함께 읽을 수 있게 구성했습니다.",
+      "moments": [
+        "회의에서 내 목소리를 내기가 어려울 때",
+        "언제까지 일할 수 있을지 막연히 불안할 때"
+      ],
+      "readingTags": [
+        "일하는 여성",
+        "말하기와 글쓰기"
+      ],
+      "title": "출근길의 주문",
+      "author": "이다혜",
+      "publisher": "한겨레출판",
+      "isbn13": "9791172134235",
+      "priceSales": 16200,
+      "coverUrl": "https://search1.kakaocdn.net/thumb/R120x174.q85/?fname=http%3A%2F%2Ft1.daumcdn.net%2Flbook%2Fimage%2F7222656%3Ftimestamp%3D20260522122137",
+      "kyoboUrl": "https://bitl.bz/api@zFGlmPdc",
+      "yes24Url": "https://bitl.bz/api@UD069zeZ",
+      "addedAt": "2026-12-01",
+      "storePages": {
+        "kyobo": "https://product.kyobobook.co.kr/detail/S000220040625",
+        "yes24": "https://www.yes24.com/product/goods/189748666",
         "kyoboLinked": true,
         "yes24Linked": true
       }
