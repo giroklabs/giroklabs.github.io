@@ -36,4 +36,7 @@
   <url>
     <loc>https://giroklabs.github.io/guides/20-dollar-exchange-rate-alert.html</loc>
   </url>
+  <url>
+    <loc>https://giroklabs.github.io/guides/21-sidecar-circuit-breaker.html</loc>
+  </url>
 </urlset>

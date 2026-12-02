@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>사이드카·서킷브레이커 발동 조건 한 장 정리 (코스피·코스닥)</title>
+  <meta name="description" content="사이드카와 서킷브레이커가 언제 발동하고, 발동하면 무엇이 멈추는지 코스피·코스닥 기준으로 표 한 장에 정리했습니다. 발동하면 바로 알림 받는 방법도 함께.">
+  <link rel="stylesheet" href="./style.css">
+  <style>th:first-child, td:first-child { white-space: nowrap; }</style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "사이드카가 발동하면 주식을 못 사고파나요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "아니요. 사이드카는 프로그램매매 호가만 5분 동안 멈춥니다. 개인이 직접 내는 주문은 그대로 거래됩니다."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "서킷브레이커가 발동하면 어떻게 되나요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "1·2단계는 주식시장 전체 거래가 20분 동안 멈춥니다. 3단계는 그날 거래가 끝납니다."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "오후 늦게도 발동하나요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "장 끝나기 40분 전부터는 사이드카와 서킷브레이커 1·2단계가 발동하지 않습니다."
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header>
+    <nav class="nav" aria-label="사이트 탐색">
+      <a class="brand" href="https://giroklabs.github.io/">GIROK labs</a>
+      <span class="badge">코스피알리미 가이드 21</span>
+    </nav>
+  </header>
+
+  <main>
+    <article>
+      <h1>사이드카·서킷브레이커 발동 조건 한 장 정리</h1>
+      <p class="lead">둘 다 시장이 너무 빨리 움직일 때 잠깐 숨을 고르게 하는 장치입니다. 차이는 <strong>무엇을 보고 발동하느냐</strong>와 <strong>무엇을 멈추느냐</strong>입니다.</p>
+
+      <div class="top-cta">
+        <div>
+          <strong>코스피알리미 — 사이드카·서킷브레이커 알림</strong><br>
+          <small>발동하면 푸시로 알림 · 사이드카 기준에 가까워지면 '임박' 표시</small>
+        </div>
+        <div class="btns">
+          <a class="btn" href="https://apps.apple.com/kr/app/id6764324251?ct=seo-guide-21" rel="noopener">App Store에서 받기</a>
+          <a class="btn btn-alt" href="https://play.google.com/store/apps/details?id=com.greego.kospialert&amp;referrer=utf8%3D1%26utm_source%3Dgiroklabs-guide%26utm_medium%3Dseo%26utm_campaign%3Dseo-guide-21" rel="noopener">Google Play에서 받기</a>
+        </div>
+      </div>
+
+      <section class="quick-steps" aria-label="한 줄 요약">
+        <h2>한 줄로 먼저</h2>
+        <ol>
+          <li><strong>사이드카</strong>: <em>선물</em>이 크게 움직이면 → <em>프로그램매매</em>만 5분 멈춤</li>
+          <li><strong>서킷브레이커</strong>: <em>지수</em>가 크게 떨어지면 → <em>시장 전체</em> 거래를 멈춤</li>
+        </ol>
+      </section>
+
+      <h2>사이드카 발동 조건</h2>
+      <div class="table-wrap" role="region" aria-label="사이드카 발동 조건" tabindex="0">
+        <table>
+          <thead>
+            <tr>
+              <th>시장</th>
+              <th>발동 조건 (1분 넘게 이어질 때)</th>
+              <th>멈추는 것</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>코스피</strong></td>
+              <td>코스피200 선물가격이 전날보다 5% 넘게 오르거나 내림</td>
+              <td rowspan="2">프로그램매매 매수(오를 때) 또는 매도(내릴 때) 호가 5분 정지</td>
+            </tr>
+            <tr>
+              <td><strong>코스닥</strong></td>
+              <td>코스닥150 선물가격이 6% 넘게, 그리고 코스닥150 지수가 같은 방향으로 3% 넘게 움직임</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <ul>
+        <li>오를 때도 내릴 때도 발동합니다. 하루에 한 번만 발동합니다.</li>
+        <li>5분이 지나면 저절로 풀립니다.</li>
+        <li>개인이 직접 내는 주문은 그대로 거래됩니다.</li>
+      </ul>
+
+      <h2>서킷브레이커 발동 조건</h2>
+      <div class="table-wrap" role="region" aria-label="서킷브레이커 단계별 발동 조건" tabindex="0">
+        <table>
+          <thead>
+            <tr>
+              <th>단계</th>
+              <th>발동 조건 (지수가 전날 종가보다, 1분 넘게)</th>
+              <th>어떻게 되나</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>1단계</strong></td>
+              <td>8% 넘게 떨어짐</td>
+              <td>20분 동안 거래 중단, 이어서 10분 동안 주문을 모아 한 가격으로 체결</td>
+            </tr>
+            <tr>
+              <td><strong>2단계</strong></td>
+              <td>15% 넘게 떨어지고, 1단계 때보다 1%p 넘게 더 떨어짐</td>
+              <td>1단계와 같음</td>
+            </tr>
+            <tr>
+              <td><strong>3단계</strong></td>
+              <td>20% 넘게 떨어짐</td>
+              <td>그날 거래 끝</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <ul>
+        <li>떨어질 때만 발동합니다. 단계마다 하루 한 번입니다.</li>
+        <li>코스피는 코스피 지수, 코스닥은 코스닥 지수를 봅니다.</li>
+        <li>장 끝나기 40분 전부터는 사이드카와 서킷브레이커 1·2단계가 발동하지 않습니다.</li>
+      </ul>
+
+      <h2>발동하면 바로 알고 싶다면</h2>
+      <p>장 중에 계속 지수를 보고 있기는 어렵습니다. 코스피알리미는 사이드카와 서킷브레이커 1·2·3단계가 발동하면 푸시로 알려 주고, 선물이 사이드카 기준(코스피 ±5%, 코스닥 ±6%)에 가까워지면 카드에 '임박'을 표시합니다. "코스피 -3% 이하"처럼 내가 정한 지수·등락률 알림도 걸 수 있습니다.</p>
+
+      <h2>자주 묻는 질문</h2>
+      <p><strong>Q. 사이드카가 발동하면 주식을 못 사고파나요?</strong><br>아니요. 사이드카는 프로그램매매 호가만 5분 동안 멈춥니다. 개인이 직접 내는 주문은 그대로 거래됩니다.</p>
+      <p><strong>Q. 서킷브레이커가 발동하면 어떻게 되나요?</strong><br>1·2단계는 주식시장 전체 거래가 20분 동안 멈추고, 3단계는 그날 거래가 끝납니다.</p>
+      <p><strong>Q. 오후 늦게도 발동하나요?</strong><br>장 끝나기 40분 전부터는 사이드카와 서킷브레이커 1·2단계가 발동하지 않습니다.</p>
+      <p class="lead"><small>근거: 한국거래소 유가증권시장업무규정(사이드카 제16조 등)과 한국거래소 공시·안내 자료. 규정이 바뀔 수 있으니 거래 판단은 한국거래소 공지로 확인하세요.</small></p>
+
+      <div class="end-card">
+        <div>
+          <strong>코스피알리미 — 사이드카·서킷브레이커 알림</strong><br>
+          <small>투자 판단에 참고하는 정보이며, 매매를 권유하지 않습니다.</small>
+        </div>
+        <div class="btns">
+          <a class="btn" href="https://apps.apple.com/kr/app/id6764324251?ct=seo-guide-21-end" rel="noopener">App Store에서 받기</a>
+          <a class="btn btn-alt" href="https://play.google.com/store/apps/details?id=com.greego.kospialert&amp;referrer=utf8%3D1%26utm_source%3Dgiroklabs-guide%26utm_medium%3Dseo%26utm_campaign%3Dseo-guide-21-end" rel="noopener">Google Play에서 받기</a>
+        </div>
+      </div>
+
+      <section class="related" aria-label="관련 가이드">
+        <h2>관련 가이드</h2>
+        <ul>
+          <li><a href="./20-dollar-exchange-rate-alert.html">달러 환율 알림 받는 법</a></li>
+        </ul>
+      </section>
+    </article>
+  </main>
+
+  <footer>
+    GIROK labs · 코스피알리미는 한국거래소와 관련이 없는 독립 앱입니다.
+  </footer>
+</body>
+</html>
