@@ -26,6 +26,8 @@
   .r span { font-size:20px; }
   div.r { opacity:.55; border-style:dashed; }
   .tag { font-size:11px; border:1px solid var(--sub); border-radius:6px; padding:2px 6px; color:var(--sub); white-space:nowrap; font-style:normal; }
+  a.more { background:var(--ink); color:#fff; }
+  a.more small { color:#cfcabd; }
   .ft { margin-top:22px; font-size:12px; color:#8a8475; }
   .ft a { color:inherit; }
 </style>
@@ -36,6 +38,7 @@
   <h1>@giroklabs</h1>
   <p class="s">1인 개발 게임 · 아이폰·안드로이드</p>
   <div id="list"></div>
+  <a class="r more" href="../apps/"><div><strong>문서·업무 앱 보기</strong><small>오픈한글 · 오픈PDF · 오픈견적 · 묘책</small></div><span>›</span></a>
   <p class="ft"><a href="https://giroklabs.github.io/">giroklabs.github.io</a></p>
 </div>
 <script>
@@ -43,7 +46,7 @@
   const GAMES = [
     { id:'com.greego.SpaceGarage',   c:'gobanjang', img:'gob.png', n:'고반장의 우주 정비소', t:'픽셀 우주 탐험', play:true, ios:'6841249779' },
     { id:'com.greego.spacevoyage',   c:'tostella',  img:'tos.png', n:'투스텔라',            t:'리얼타임 우주여행', play:true, ios:'6842824996' },
-    { id:'com.minus40.game',         c:'minus40',   img:'m40.png', n:'영하40',              t:'얼어붙은 지구, 마지막 열차', play:false, ios:'6836163989' },
+    { id:'com.minus40.game',         c:'minus40',   img:'m40.png', n:'영하40',              t:'얼어붙은 지구, 마지막 열차', play:true,  ios:'6836163989' },
     { id:'com.greego.blocksihaengsa',c:'yeonggeul', img:'yg.png',  n:'영끌개발',            t:'부동산 개발 시뮬레이터', play:true, ios:null },
   ];
   const isIOS = /iPhone|iPad|iPod/i.test(navigator.userAgent);

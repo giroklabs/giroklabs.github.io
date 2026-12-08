@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GIROK labs 앱</title>
+<meta name="description" content="GIROK labs의 문서·업무 앱 — 오픈한글, 오픈PDF, 오픈견적, 묘책.">
+<meta property="og:title" content="GIROK labs 앱">
+<meta property="og:description" content="문서·업무 앱 · 아이폰·안드로이드">
+<meta property="og:image" content="https://giroklabs.github.io/games/logo.png">
+<link rel="icon" href="../games/logo.png">
+<style>
+  :root { --bg:#f4f1ea; --ink:#1d1b16; --sub:#6b665a; --card:#fff; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font-family:-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif; }
+  .w { max-width:440px; margin:auto; padding:40px 16px 32px; text-align:center; }
+  .av { width:80px; height:80px; border-radius:50%; display:block; margin:0 auto 12px; background:var(--ink); object-fit:cover; }
+  h1 { font-size:19px; margin:0; }
+  .s { color:var(--sub); font-size:13.5px; margin:6px 0 26px; }
+  a.r { display:flex; align-items:center; gap:12px; background:var(--card); border:1.5px solid var(--ink); border-radius:14px; padding:10px 14px; margin-bottom:12px; text-decoration:none; color:inherit; text-align:left; }
+  a.r:active { transform:translateY(1px); }
+  .r img { width:48px; height:48px; border-radius:11px; flex:none; }
+  .r div { flex:1; min-width:0; }
+  .r strong { display:block; font-size:15px; }
+  .r small { color:var(--sub); font-size:12.5px; }
+  .r span { font-size:20px; }
+  a.back { display:inline-block; margin-bottom:18px; font-size:13px; color:var(--sub); text-decoration:none; }
+  .ft { margin-top:22px; font-size:12px; color:#8a8475; }
+  .ft a { color:inherit; }
+</style>
+</head>
+<body>
+<div class="w">
+  <a class="back" href="../games/">← 게임 보기</a>
+  <img class="av" src="../games/logo.png" alt="GIROK labs">
+  <h1>@giroklabs</h1>
+  <p class="s">문서·업무 앱 · 아이폰·안드로이드</p>
+  <div id="list"></div>
+  <p class="ft"><a href="https://giroklabs.github.io/">giroklabs.github.io</a></p>
+</div>
+<script>
+  const APPS = [
+    { id:'com.greego.openhangul', c:'openhangul', img:'hangul.png',   n:'오픈한글', t:'HWP 뷰어·편집·변환',      ios:'6795895589' },
+    { id:'com.greego.openpdf',    c:'openpdf',    img:'pdf.png',      n:'오픈PDF',  t:'PDF 용량 줄이기·합치기',  ios:'6836170189' },
+    { id:'com.greego.openquote',  c:'openquote',  img:'quote.png',    n:'오픈견적', t:'견적서·거래명세서·청구서', ios:'6836805933' },
+    { id:'kr.giroklabs.myochaek', c:'myochaek',   img:'myochaek.png', n:'묘책',     t:'오늘의 책 큐레이션',      ios:'6838602338' },
+  ];
+  const isIOS = /iPhone|iPad|iPod/i.test(navigator.userAgent);
+  const from = (new URLSearchParams(location.search).get('from') || 'links').replace(/[^a-z0-9_-]/gi, '').slice(0, 20) || 'links';
+  const list = document.getElementById('list');
+  for (const a of APPS) {
+    const ref = encodeURIComponent(`utm_source=${from}&utm_medium=appspage&utm_campaign=${a.c}`);
+    const href = isIOS ? `https://apps.apple.com/kr/app/id${a.ios}?pt=&ct=${a.c}-${from}` : `https://play.google.com/store/apps/details?id=${a.id}&referrer=${ref}`;
+    list.insertAdjacentHTML('beforeend', `<a class="r" href="${href}" rel="noopener"><img src="${a.img}" alt=""><div><strong>${a.n}</strong><small>${a.t}</small></div><span>›</span></a>`);
+  }
+</script>
+</body>
+</html>
