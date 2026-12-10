@@ -24,6 +24,10 @@
   .r strong { display:block; font-size:15px; }
   .r small { color:var(--sub); font-size:12.5px; }
   .r span { font-size:20px; }
+  div.r { display:flex; align-items:center; gap:12px; background:var(--card); border:1.5px dashed var(--ink); border-radius:14px; padding:10px 14px; margin-bottom:12px; text-align:left; opacity:.55; }
+  .tag { font-size:11px; border:1px solid var(--sub); border-radius:6px; padding:2px 6px; color:var(--sub); white-space:nowrap; font-style:normal; }
+  h2 { font-size:13px; color:var(--sub); font-weight:600; text-align:left; margin:22px 2px 10px; }
+  h2:first-child { margin-top:0; }
   a.back { display:inline-block; margin-bottom:18px; font-size:13px; color:var(--sub); text-decoration:none; }
   .ft { margin-top:22px; font-size:12px; color:#8a8475; }
   .ft a { color:inherit; }
@@ -31,27 +35,49 @@
 </head>
 <body>
 <div class="w">
-  <a class="back" href="../games/">← 게임 보기</a>
+  <a class="back" id="back" href="../games/">← 게임 보기</a>
   <img class="av" src="../games/logo.png" alt="GIROK labs">
   <h1>@giroklabs</h1>
-  <p class="s">문서·업무 앱 · 아이폰·안드로이드</p>
+  <p class="s">문서·업무·투자 앱 · 아이폰·안드로이드</p>
   <div id="list"></div>
   <p class="ft"><a href="https://giroklabs.github.io/">giroklabs.github.io</a></p>
 </div>
 <script>
-  const APPS = [
-    { id:'com.greego.openhangul', c:'openhangul', img:'hangul.png',   n:'오픈한글', t:'HWP 뷰어·편집·변환',      ios:'6795895589' },
-    { id:'com.greego.openpdf',    c:'openpdf',    img:'pdf.png',      n:'오픈PDF',  t:'PDF 용량 줄이기·합치기',  ios:'6836170189' },
-    { id:'com.greego.openquote',  c:'openquote',  img:'quote.png',    n:'오픈견적', t:'견적서·거래명세서·청구서', ios:'6836805933' },
-    { id:'kr.giroklabs.myochaek', c:'myochaek',   img:'myochaek.png', n:'묘책',     t:'오늘의 책 큐레이션',      ios:'6838602338' },
+  // 순서 = 사업 우선순위(오픈한글 → 오픈 묶음 → 유지 앱). play:false = 아이폰 전용(안드로이드에선 링크 없음).
+  const GROUPS = [
+    ['문서·업무', [
+      { id:'com.greego.openhangul',   c:'openhangul',  img:'hangul.png',   n:'오픈한글', t:'HWP 뷰어·편집·변환',       ios:'6795895589', play:true },
+      { id:'com.greego.openpdf',      c:'openpdf',     img:'pdf.png',      n:'오픈PDF',  t:'PDF 용량 줄이기·합치기',   ios:'6836170189', play:true },
+      { id:'com.greego.openquote',    c:'openquote',   img:'quote.png',    n:'오픈견적', t:'견적서·거래명세서·청구서', ios:'6836805933', play:true },
+      { id:'com.greego.photosheet',   c:'opengongsa',  img:'gongsa.png',   n:'오픈공사', t:'인테리어 시공 사진·사진대지', ios:'6839032149', play:true },
+    ]],
+    ['투자·금융', [
+      { id:'com.greego86.exchangealert', c:'exchangealert', img:'exchange.png', n:'환율알라미',   t:'실시간 환율·목표 환율 알림', ios:'6752878684', play:true },
+      { id:'com.greego.kospialert',      c:'kospialert',    img:'kospi.png',    n:'코스피알리미', t:'코스피 사이드카 알림',       ios:'6764324251', play:true },
+      { id:'com.greego86.investdiary',   c:'investdiary',   img:'diary.png',    n:'투자일기',     t:'매매 기록·투자 일지',        ios:'6749032183', play:true },
+      { id:'com.giroklabs.dartpro',      c:'dartpro',       img:'dart.png',     n:'공시알리미',   t:'관심종목 공시 분석 알림',    ios:'6766577471', play:true },
+      { id:'',                           c:'macroview',     img:'macro.png',    n:'매크로뷰',     t:'매크로 데이터로 보는 증시 방향', ios:'6793503135', play:false },
+      { id:'',                           c:'dividendnote',  img:'dividend.png', n:'배당노트',     t:'배당금 계산·배당 일정',      ios:'6756231876', play:false },
+    ]],
+    ['그 밖의 앱', [
+      { id:'kr.giroklabs.myochaek',   c:'myochaek',    img:'myochaek.png', n:'묘책',     t:'오늘의 책 큐레이션',       ios:'6838602338', play:true },
+    ]],
   ];
   const isIOS = /iPhone|iPad|iPod/i.test(navigator.userAgent);
   const from = (new URLSearchParams(location.search).get('from') || 'links').replace(/[^a-z0-9_-]/gi, '').slice(0, 20) || 'links';
+  if (from !== 'links') document.getElementById('back').href = `../games/?from=${from}`;
   const list = document.getElementById('list');
-  for (const a of APPS) {
-    const ref = encodeURIComponent(`utm_source=${from}&utm_medium=appspage&utm_campaign=${a.c}`);
-    const href = isIOS ? `https://apps.apple.com/kr/app/id${a.ios}?pt=&ct=${a.c}-${from}` : `https://play.google.com/store/apps/details?id=${a.id}&referrer=${ref}`;
-    list.insertAdjacentHTML('beforeend', `<a class="r" href="${href}" rel="noopener"><img src="${a.img}" alt=""><div><strong>${a.n}</strong><small>${a.t}</small></div><span>›</span></a>`);
+  for (const [title, apps] of GROUPS) {
+    list.insertAdjacentHTML('beforeend', `<h2>${title}</h2>`);
+    for (const a of apps) {
+      const inner = `<img src="${a.img}" alt=""><div><strong>${a.n}</strong><small>${a.t}</small></div>`;
+      const ref = encodeURIComponent(`utm_source=${from}&utm_medium=appspage&utm_campaign=${a.c}`);
+      let href = null;
+      if (isIOS) href = `https://apps.apple.com/kr/app/id${a.ios}?pt=&ct=${a.c}-${from}`;
+      else if (a.play) href = `https://play.google.com/store/apps/details?id=${a.id}&referrer=${ref}`;
+      if (href) list.insertAdjacentHTML('beforeend', `<a class="r" href="${href}" rel="noopener">${inner}<span>›</span></a>`);
+      else list.insertAdjacentHTML('beforeend', `<div class="r">${inner}<em class="tag">아이폰 전용</em></div>`);
+    }
   }
 </script>
 </body>

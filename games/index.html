@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>GIROK labs 게임</title>
-<meta name="description" content="1인 개발 스튜디오 GIROK labs의 게임 모음 — 고반장의 우주 정비소, 투스텔라, 영하40, 영끌개발.">
+<meta name="description" content="1인 개발 스튜디오 GIROK labs의 게임 모음 — 고반장의 우주 정비소, 투스텔라, 영하40, 영끌장사, 영끌개발.">
 <meta property="og:title" content="GIROK labs 게임">
 <meta property="og:description" content="1인 개발 게임 · 아이폰·안드로이드">
 <meta property="og:image" content="https://giroklabs.github.io/games/logo.png">
@@ -38,7 +38,7 @@
   <h1>@giroklabs</h1>
   <p class="s">1인 개발 게임 · 아이폰·안드로이드</p>
   <div id="list"></div>
-  <a class="r more" href="../apps/"><div><strong>문서·업무 앱 보기</strong><small>오픈한글 · 오픈PDF · 오픈견적 · 묘책</small></div><span>›</span></a>
+  <a class="r more" id="more" href="../apps/"><div><strong>앱 보기</strong><small>오픈한글 · 오픈PDF · 오픈견적 · 오픈공사 · 투자 알림 앱</small></div><span>›</span></a>
   <p class="ft"><a href="https://giroklabs.github.io/">giroklabs.github.io</a></p>
 </div>
 <script>
@@ -47,11 +47,13 @@
     { id:'com.greego.SpaceGarage',   c:'gobanjang', img:'gob.png', n:'고반장의 우주 정비소', t:'픽셀 우주 탐험', play:true, ios:'6841249779' },
     { id:'com.greego.spacevoyage',   c:'tostella',  img:'tos.png', n:'투스텔라',            t:'리얼타임 우주여행', play:true, ios:'6842824996' },
     { id:'com.minus40.game',         c:'minus40',   img:'m40.png', n:'영하40',              t:'얼어붙은 지구, 마지막 열차', play:true,  ios:'6836163989' },
+    { id:'com.greego.yeongkkeuljangsa',c:'yeongkkeuljangsa', img:'yjs.png', n:'영끌장사', t:'창업 시뮬레이션', play:false, ios:'6844872162' },
     { id:'com.greego.blocksihaengsa',c:'yeonggeul', img:'yg.png',  n:'영끌개발',            t:'부동산 개발 시뮬레이터', play:true, ios:null },
   ];
   const isIOS = /iPhone|iPad|iPod/i.test(navigator.userAgent);
   // ?from=instagram / youtube → Play 설치 리퍼러 utm_source로 넘김(기본 links)
   const from = (new URLSearchParams(location.search).get('from') || 'links').replace(/[^a-z0-9_-]/gi, '').slice(0, 20) || 'links';
+  if (from !== 'links') document.getElementById('more').href = `../apps/?from=${from}`;
   const list = document.getElementById('list');
   for (const g of GAMES) {
     const inner = `<img src="${g.img}" alt=""><div><strong>${g.n}</strong><small>${g.t}</small></div>`;
