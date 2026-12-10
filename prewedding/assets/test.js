@@ -21,6 +21,8 @@ function h(tag, attrs = {}, ...kids) {
 }
 const only = (id) => { for (const s of ["intro", "quiz", "solo", "pair"]) $(s).hidden = s !== id; window.scrollTo(0, 0); };
 const base = () => location.href.split("#")[0];
+// 남에게 보내는 링크엔 내가 들어온 주소의 ?ref=를 넘기지 않고, 어디서 퍼졌는지만 새로 단다.
+const shareBase = (ref) => `${location.origin}${location.pathname}?ref=${ref}`;
 
 // ---------- 시작 ----------
 function route() {
@@ -65,7 +67,7 @@ function finish() {
   const t = typeOf(mine);
   $("soloType").textContent = t.name;
   $("soloDesc").textContent = t.desc;
-  $("sendPartner").onclick = () => share(`${base()}#from=${mine}`, "결혼 전 돈 궁합 테스트, 너도 해 줘! 내 답은 끝나고 같이 보여.", "copied1");
+  $("sendPartner").onclick = () => share(`${shareBase("partner")}#from=${mine}`, "결혼 전 돈 궁합 테스트, 너도 해 줘! 내 답은 끝나고 같이 보여.", "copied1");
   only("solo");
 }
 
@@ -89,7 +91,7 @@ function showPair(a, b) {
     h("div", { class: "who" }, h("b", {}, "먼저"), h("span", {}, x.q.a[x.a - 1])),
     h("div", { class: "who" }, h("b", {}, "나중"), h("span", {}, x.q.a[x.b - 1])))) : [h("p", { class: "sub" }, "18문항 모두 같은 답이에요. 이 생각 그대로 문서로 남겨 두세요.")]));
   drawCard(score, p, diffs);
-  $("shareLink").onclick = () => share(`${base()}#pair=${a}.${b}`, `우리 돈 궁합 ${score}% · ${p.name}`, "copied2");
+  $("shareLink").onclick = () => share(`${shareBase("share")}#pair=${a}.${b}`, `우리 돈 궁합 ${score}% · ${p.name}`, "copied2");
   $("shareImg").onclick = () => shareImage(score);
   $("appIos").href = APP_STORE_URL;
   $("appAndroid").href = PLAY_URL;
