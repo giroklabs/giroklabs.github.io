@@ -151,6 +151,27 @@ export function signLine(picks) {
   return picks?.register?.opt === "B" ? "[서명란:서명]" : "[서명란]";
 }
 
+/** 전자서명 {hash, at:"2026-12-10 21:40", path:"M12 40L13 41…"}: 그림은 가로 300·세로 100 칸 좌표. 확정 문서 지문(hash)에 묶인다. */
+export const SIGN_W = 300, SIGN_H = 100;
+export function validSign(s, hash) {
+  return !!s && typeof s === "object" && s.hash === hash && /^[0-9a-f]{64}$/.test(hash || "")
+    && /^\d{4}-\d{2}-\d{2} \d{2}:\d{2}$/.test(s.at || "") && /^M[0-9 ML]{3,24000}$/.test(s.path || "");
+}
+/** 획들([[x,y],…] 300×100 칸) → 그림 길 글자 */
+export function strokesToPath(strokes) {
+  const c = (v, m) => Math.max(0, Math.min(m, Math.round(v)));
+  return strokes.filter((s) => s.length).map((s) => s.map(([x, y], i) => `${i ? "L" : "M"}${c(x, SIGN_W)} ${c(y, SIGN_H)}`).join("")).join("");
+}
+/** 서명 그림 SVG(검사한 길만 넣는다) */
+export function signSvg(path) {
+  return `<svg class="esign" viewBox="0 0 ${SIGN_W} ${SIGN_H}" width="210" height="70" xmlns="http://www.w3.org/2000/svg"><path d="${path}" fill="none" stroke="#111" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+}
+/** 지금 시각 "2026-12-10 21:40"(이 기기 시간) */
+export function signNow(d = new Date()) {
+  const p = (n) => String(n).padStart(2, "0");
+  return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}`;
+}
+
 /** "2026-12-10" → "2026년 12월 10일" */
 export function koDate(iso) {
   const [y, m, d] = iso.split("-").map(Number);
@@ -158,7 +179,7 @@ export function koDate(iso) {
 }
 
 /** 확정 문서 글 → 인쇄용 HTML 조각 (짝 웹·PDF 미리보기) */
-export function documentToHtml(text, { nameA = "", nameB = "", hash = "" } = {}) {
+export function documentToHtml(text, { nameA = "", nameB = "", hash = "", signA = null, signB = null } = {}) {
   const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
   if (!/^[0-9a-f]{64}$/.test(hash)) hash = "";
   const out = [];
@@ -174,10 +195,12 @@ export function documentToHtml(text, { nameA = "", nameB = "", hash = "" } = {})
     flush();
     if (line.startsWith("# ")) out.push(`<h1>${esc(line.slice(2))}</h1>`);
     else if (line.startsWith("## ")) out.push(`<h2>${esc(line.slice(3))}</h2>`);
-    else if (line === "[서명란]" || line === "[서명란:서명]") {
-      const seal = line === "[서명란]" ? "(인감 날인)" : "(서명)";
-      const box = (who, n) => `<div class="sign"><div><b>${who}</b> 성명 ${esc(n)}</div><div>주소 <span class="blank"></span></div><div>주민등록번호 <span class="blank short"></span></div><div class="seal">${seal}</div></div>`;
+    else if (line === "[서명란]") {
+      const box = (who, n) => `<div class="sign"><div><b>${who}</b> 성명 ${esc(n)}</div><div>주소 <span class="blank"></span></div><div>주민등록번호 <span class="blank short"></span></div><div class="seal">(인감 날인)</div></div>`;
       out.push(`<div class="signs">${box("갑", nameA)}${box("을", nameB)}</div>`);
+    } else if (line === "[서명란:서명]") {
+      const box = (who, n, s) => `<div class="sign"><div><b>${who}</b> 성명 ${esc(n)}</div>${validSign(s, hash) ? `<div class="esign-box">${signSvg(s.path)}</div><div class="esign-at">전자서명 ${s.at}</div>` : `<div class="seal">(서명)</div>`}</div>`;
+      out.push(`<div class="signs">${box("갑", nameA, signA)}${box("을", nameB, signB)}</div>`);
     } else if (line.trim() === "") continue;
     else out.push(`<p>${esc(line)}</p>`);
   }

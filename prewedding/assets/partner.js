@@ -65,7 +65,7 @@ async function unlock(pin) {
 async function refresh() {
   try {
     const room = await api.get(link.roomId, keys.readToken);
-    if (room.owner) { owner = await core.open(keys.aesKey, link.roomId, "owner", room.owner); render(); }
+    if (room.owner) { owner = await core.open(keys.aesKey, link.roomId, "owner", room.owner); if (!padOpen) render(); } // 서명 그리는 중엔 다시 그리지 않는다
   } catch (e) { if (e.status === 404) { hide("mainView"); show("gone"); } }
 }
 
@@ -182,8 +182,9 @@ function renderConfirm() {
     if (valid && !mine && !stale) kids.push(h("button", { onclick: () => { me.confirmed = f.hash; save(); render(); } }, "이 내용으로 확정"));
     if (mine) kids.push(h("button", { class: "ghost", onclick: () => {
       if (!confirm(both ? "확정을 취소할까요? 둘 다 확정한 약정서가 풀리고, 고친 뒤 둘 다 다시 확정해야 해요." : "확정을 취소할까요?")) return;
-      me.confirmed = null; save(); render();
+      me.confirmed = null; me.sign = null; save(); render();
     } }, both ? "확정 취소하고 고치기" : "확정 취소"));
+    if (both && owner.picks?.register?.opt === "B") kids.push(signPanel(f.hash));
     if (both && owner.unlocked) {
       kids.push(h("button", { onclick: () => window.print() }, "약정서 인쇄·PDF로 저장"));
       kids.push(h("p", { class: "small" }, "인쇄 창에서 'PDF로 저장'을 고르면 파일로 받을 수 있어요. 주소·주민등록번호는 손으로 적어요."));
@@ -192,9 +193,53 @@ function renderConfirm() {
     }
     box.replaceChildren(...kids);
     const doc = $("doc");
-    doc.innerHTML = core.documentToHtml(f.text, { nameA: owner.name, nameB: me.name, hash: f.hash }); // documentToHtml이 글자를 이스케이프한다
+    doc.innerHTML = core.documentToHtml(f.text, { nameA: owner.name, nameB: me.name, hash: f.hash, signA: owner.sign, signB: me.sign }); // documentToHtml이 글자를 이스케이프한다
     show("printArea");
   });
+}
+
+// ---------- 전자서명 (등기하지 않기를 골랐을 때, 둘 다 확정한 뒤) ----------
+let padStrokes = [], padOpen = false;
+function signPanel(hash) {
+  const mine = core.validSign(me.sign, hash), theirs = core.validSign(owner.sign, hash);
+  const wrap = h("div", { class: "esign-panel" },
+    h("h3", {}, "전자서명"),
+    h("p", { class: "small" }, `${owner.name || "짝"}(갑): ${theirs ? `서명했어요 · ${owner.sign.at}` : "아직 안 했어요"}`),
+    h("p", { class: "small" }, `나(을): ${mine ? `서명했어요 · ${me.sign.at}` : "아직 안 했어요"}`));
+  if (!padOpen) {
+    wrap.append(h("button", { onclick: () => { padOpen = true; padStrokes = []; render(); } }, mine ? "서명 다시 하기" : "여기에 서명하기"));
+    wrap.append(h("p", { class: "small" }, "서명은 이 약정서(문서 지문)에만 붙고, 확정을 취소하면 풀려요. 서명 그림도 이 브라우저에서 잠가서 보내요."));
+    return wrap;
+  }
+  const cv = h("canvas", { class: "esign-pad", width: core.SIGN_W * 2, height: core.SIGN_H * 2 });
+  const ctx = cv.getContext("2d");
+  const draw = () => {
+    ctx.clearRect(0, 0, cv.width, cv.height);
+    ctx.lineWidth = 6; ctx.lineCap = "round"; ctx.lineJoin = "round"; ctx.strokeStyle = "#111";
+    for (const s of padStrokes) { ctx.beginPath(); s.forEach(([x, y], i) => (i ? ctx.lineTo(x * 2, y * 2) : ctx.moveTo(x * 2, y * 2))); if (s.length === 1) ctx.lineTo(s[0][0] * 2 + 0.1, s[0][1] * 2); ctx.stroke(); }
+  };
+  const at = (e) => { const r = cv.getBoundingClientRect(); return [(e.clientX - r.left) / r.width * core.SIGN_W, (e.clientY - r.top) / r.height * core.SIGN_H]; };
+  let down = false;
+  cv.addEventListener("pointerdown", (e) => { down = true; cv.setPointerCapture(e.pointerId); padStrokes.push([at(e)]); draw(); });
+  cv.addEventListener("pointermove", (e) => {
+    if (!down) return;
+    const s = padStrokes[padStrokes.length - 1], p = at(e), l = s[s.length - 1];
+    if (Math.abs(l[0] - p[0]) < 1 && Math.abs(l[1] - p[1]) < 1) return;
+    s.push(p); draw();
+  });
+  const up = () => { down = false; };
+  cv.addEventListener("pointerup", up); cv.addEventListener("pointercancel", up);
+  setTimeout(draw, 0);
+  wrap.append(h("p", { class: "small" }, `${me.name || "내"} 이름을 아래 칸에 써요.`), cv,
+    h("div", { class: "row" },
+      h("button", { class: "ghost", onclick: () => { padStrokes = []; draw(); } }, "지우기"),
+      h("button", { class: "ghost", onclick: () => { padOpen = false; render(); } }, "닫기"),
+      h("button", { onclick: () => {
+        if (padStrokes.flat().length < 5) return;
+        me.sign = { hash, at: core.signNow(), path: core.strokesToPath(padStrokes) };
+        padOpen = false; save(); render();
+      } }, "서명 저장")));
+  return wrap;
 }
 
 // ---------- 재산 편집 ----------
