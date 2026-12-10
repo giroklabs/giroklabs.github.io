@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://*.workers.dev http://localhost:8799; img-src 'self' data:; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'">
+<title>프리웨딩 · 짝 화면</title>
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<main>
+  <p class="brand"><picture><source srcset="../assets/plum-dark.png" media="(prefers-color-scheme: dark)"><img src="../assets/plum.png" alt="" width="26" height="30"></picture>프리웨딩</p>
+
+  <!-- PIN -->
+  <section id="pinView" class="hidden">
+    <h1>혼전계약서를 같이 정해요</h1>
+    <p class="sub">짝이 보낸 링크예요. 짝에게 따로 받은 PIN 6자리를 넣어 주세요. 앱을 깔지 않아도 돼요.</p>
+    <div class="card">
+      <label for="pin">PIN 6자리</label>
+      <input id="pin" class="pin" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]*" aria-describedby="pinErr">
+      <p id="pinErr" class="err hidden" role="alert"></p>
+      <div class="gap"></div>
+      <button id="pinGo" disabled>열기</button>
+    </div>
+    <p class="pill">이 브라우저에서 풀어요. 운영자도 내용을 볼 수 없어요.</p>
+  </section>
+
+  <section id="badLink" class="hidden">
+    <h1>링크가 올바르지 않아요</h1>
+    <p class="sub">짝에게 링크를 다시 보내 달라고 해 주세요. 링크 끝의 # 뒤까지 모두 있어야 열려요.</p>
+  </section>
+
+  <section id="gone" class="hidden">
+    <h1>이 링크는 지워졌어요</h1>
+    <p class="sub">공유를 끊었거나 30일 동안 고친 사람이 없어 서버에서 지워졌어요. 짝에게 새 링크를 받아 주세요.</p>
+  </section>
+
+  <!-- 본문 -->
+  <section id="mainView" class="hidden">
+    <h1 id="hello"></h1>
+    <p class="sub">조항마다 좋아요·다시 얘기해요를 눌러 주세요. 내 재산은 내가 적어요. 고친 내용은 바로 짝에게 가요.</p>
+    <p class="small" id="saveState" aria-live="polite"></p>
+
+    <h2>내 이름</h2>
+    <div class="card">
+      <label for="myName">약정서에 들어갈 이름</label>
+      <input id="myName" autocomplete="name" maxlength="20">
+    </div>
+
+    <h2>대화 메모</h2>
+    <div id="notes"></div>
+
+    <h2>조항 <span id="clauseCount" class="small"></span></h2>
+    <div id="clauses"></div>
+    <details class="card"><summary>늘 들어가는 조항 보기</summary><div id="fixed"></div></details>
+    <details class="card"><summary>넣을 수 없는 조항</summary><div id="blocked"></div></details>
+
+    <h2>내 재산 <span class="small">(을)</span></h2>
+    <div id="myAssets"></div>
+    <button class="ghost" id="addAsset">재산·빚 추가</button>
+    <p class="small mt8">금액은 대략 적어도 돼요. 약정서 뒤쪽 재산 목록에 들어가요.</p>
+
+    <h2><span id="ownerName2"></span>의 재산 <span class="small">(갑)</span></h2>
+    <div id="ownerAssets"></div>
+
+    <h2>확정</h2>
+    <div id="confirmBox" class="card"></div>
+
+    <section id="printArea" class="hidden"><div id="doc" class="doc"></div></section>
+
+    <hr>
+    <p class="small" id="legal"></p>
+    <button class="danger" id="wipe">공유 끊고 서버에서 지우기</button>
+  </section>
+
+  <!-- 재산 편집 -->
+  <dialog id="assetDlg" class="dlg">
+    <form method="dialog" id="assetForm">
+      <label for="aKind">종류</label><select id="aKind"></select>
+      <label for="aTitle">내용</label><input id="aTitle" maxlength="60" placeholder="예: ○○은행 적금">
+      <label for="aAmount">금액(대략, 원)</label><input id="aAmount" inputmode="numeric" placeholder="0">
+      <label for="aTag">구분</label><select id="aTag"></select>
+      <div class="gap"></div>
+      <div class="two"><button value="cancel" class="ghost" formnovalidate>닫기</button><button value="ok" id="aSave">저장</button></div>
+      <button value="delete" class="danger" id="aDelete">이 항목 지우기</button>
+    </form>
+  </dialog>
+
+  <footer>
+    <p>© 2026 GIROK Labs · <a href="../privacy.html">개인정보 처리방침</a> · <a href="../terms.html">이용약관</a> · <a href="../">결혼 전 돈 궁합 테스트</a></p>
+  </footer>
+</main>
+<script type="module" src="../assets/partner.js"></script>
+</body>
+</html>

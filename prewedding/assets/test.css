@@ -1,0 +1,17 @@
+[hidden] { display: none !important; }
+.facts { list-style: none; padding: 0; margin: 16px 0 0; color: var(--sub); font-size: 14px; }
+.facts li { padding: 4px 0 4px 20px; position: relative; }
+.facts li::before { content: ""; position: absolute; left: 4px; top: 13px; width: 6px; height: 6px; border-radius: 50%; background: var(--brand); }
+.progress { height: 6px; border-radius: 3px; background: var(--line); overflow: hidden; margin: 8px 0 16px; }
+.progress span { display: block; height: 100%; width: 0; background: var(--brand); transition: width .2s; }
+.qtext { font-size: 22px; line-height: 1.4; margin: 4px 0 20px; outline: none; }
+.choices { display: grid; gap: 8px; }
+.choices button { background: var(--card); color: var(--ink); text-align: left; font-weight: 600; border: 1px solid var(--line); padding: 16px; }
+.choices button[aria-checked="true"] { border-color: var(--brand); background: var(--brand-soft); color: var(--brand); }
+.score { font-size: 64px; font-weight: 800; color: var(--brand); margin: 0; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.diff { display: grid; gap: 4px; }
+.diff .who { display: grid; grid-template-columns: 40px 1fr; gap: 8px; font-size: 14px; }
+.diff .who b { color: var(--sub); font-weight: 600; }
+.cardimg { width: 100%; height: auto; border-radius: 16px; margin: 20px 0 12px; background: var(--card); display: block; }
+.center { text-align: center; }
+.cta { margin-top: 24px; border: 1px solid var(--brand-soft); }
