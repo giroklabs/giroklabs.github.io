@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>묘책 — 오늘의 책 큐레이션</title>
+<meta name="description" content="세 번만 고르면 지금 펼칠 책을 찾아 주는 고양이 컨시어지. 아이폰·안드로이드.">
+<meta property="og:title" content="묘책 — 오늘의 책 큐레이션">
+<meta property="og:description" content="세 번만 고르면 지금 펼칠 책을 찾아 줘요 · 아이폰·안드로이드">
+<meta property="og:image" content="https://giroklabs.github.io/apps/myochaek.png">
+<link rel="icon" href="../apps/myochaek.png">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@500;600&display=swap" rel="stylesheet">
+<style>
+  :root { --bg:#FAF7F2; --ink:#1F1B16; --sub:#6b6357; --card:#FDFCF9; --line:#E6CFA8; --brown:#8C6239; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font-family:-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif; }
+  .w { max-width:440px; margin:auto; padding:44px 16px 32px; text-align:center; }
+  .av { width:84px; height:84px; border-radius:20px; display:block; margin:0 auto 14px; object-fit:cover; border:1px solid var(--line); }
+  h1 { font-family:'Noto Serif KR',serif; font-weight:600; font-size:24px; margin:0; }
+  .s { color:var(--sub); font-size:14px; line-height:1.55; margin:8px 0 26px; }
+  a.r { display:flex; align-items:center; gap:12px; background:var(--card); border:1.5px solid var(--ink); border-radius:14px; padding:14px 16px; margin-bottom:12px; text-decoration:none; color:inherit; text-align:left; }
+  a.r.main { background:var(--ink); color:var(--card); }
+  a.r.main small { color:var(--line); }
+  a.r:active { transform:translateY(1px); }
+  .r div { flex:1; min-width:0; }
+  .r strong { display:block; font-size:15.5px; font-weight:600; }
+  .r small { color:var(--sub); font-size:12.5px; }
+  .r span { font-size:20px; }
+  h2 { font-size:13px; color:var(--sub); font-weight:600; text-align:left; margin:24px 2px 10px; }
+  .ft { margin-top:22px; font-size:12px; color:#8a8475; }
+  .ft a { color:inherit; }
+</style>
+</head>
+<body>
+<div class="w">
+  <img class="av" src="../apps/myochaek.png" alt="묘책">
+  <h1>묘책</h1>
+  <p class="s">세 번만 고르면 지금 펼칠 책을 찾아 줘요<br>매일 오늘의 책 한 권 · @myo_chaek_concierge</p>
+  <div id="stores"></div>
+  <h2>더 보기</h2>
+  <a class="r" id="music" href="music/"><div><strong>오늘의 카드 음악</strong><small>인스타 카드에 흐르는 음악</small></div><span>›</span></a>
+  <a class="r" id="apps" href="../apps/?from=myochaek"><div><strong>기록랩스 다른 앱</strong><small>오픈한글·오픈PDF·오픈견적 …</small></div><span>›</span></a>
+  <p class="ft"><a href="privacy.html">개인정보 처리방침</a> · <a href="terms.html">이용약관</a></p>
+</div>
+<script>
+  // 인스타 프로필 링크용. ?from=insta 처럼 붙이면 스토어 쪽에 출처가 남는다(기본 insta).
+  const from = (new URLSearchParams(location.search).get('from') || 'insta').replace(/[^a-z0-9_-]/gi, '').slice(0, 20) || 'insta';
+  const ua = navigator.userAgent;
+  const isIOS = /iPhone|iPad|iPod/i.test(ua), isAndroid = /Android/i.test(ua);
+  const ios = { n:'App Store에서 받기', t:'아이폰·아이패드', href:`https://apps.apple.com/kr/app/id6838602338?ct=myochaek-${from}` };
+  const play = { n:'Google Play에서 받기', t:'안드로이드', href:`https://play.google.com/store/apps/details?id=kr.giroklabs.myochaek&referrer=${encodeURIComponent(`utm_source=${from}&utm_medium=linkpage&utm_campaign=myochaek`)}` };
+  // 내 폰에 맞는 스토어를 위에 진하게. 다른 폰 스토어도 아래에 남겨 둔다(가족 폰에 보내 줄 때).
+  const order = isAndroid ? [play, ios] : [ios, play];
+  document.getElementById('stores').innerHTML = order.map((s, i) =>
+    `<a class="r${i === 0 && (isIOS || isAndroid) ? ' main' : ''}" href="${s.href}" rel="noopener"><div><strong>${s.n}</strong><small>${s.t}</small></div><span>›</span></a>`).join('');
+  document.getElementById('apps').href = `../apps/?from=myochaek-${from}`;
+</script>
+</body>
+</html>
