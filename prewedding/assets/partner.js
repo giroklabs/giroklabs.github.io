@@ -19,6 +19,8 @@ function h(tag, attrs = {}, ...kids) {
 
 const api = core.api(API_BASE);
 const link = core.parseLink(location.hash);
+// 같은 창에서 다른 초대 링크를 열면 주소의 # 뒤만 바뀌고 페이지는 그대로라, 예전 방이 계속 보인다 → 새로 연다.
+addEventListener("hashchange", () => location.reload());
 let catalog, keys, owner = null, me = null, myVer = 0, saveTimer = null, editingId = null;
 
 async function init() {
