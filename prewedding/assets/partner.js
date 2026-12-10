@@ -107,6 +107,7 @@ function render() {
   const list = included();
   const answered = list.filter((c) => replyOf(c.id)).length;
   $("clauseCount").textContent = `${answered}/${list.length} 답함`;
+  $("partyNote").textContent = `약정서에서 갑은 ${on} 님, 을은 나(${me.name || "짝"})예요.`;
   $("clauses").replaceChildren(...(list.length ? list.map(clauseCard) : [h("p", { class: "small" }, `${on} 님이 아직 조항을 고르지 않았어요.`)]));
   $("fixed").replaceChildren(...catalog.clauses.filter((c) => c.fixed).map((c) => h("div", { class: "clause" }, h("h3", {}, c.title), h("p", { class: "text" }, c.options[0].text))));
   $("blocked").replaceChildren(...catalog.blocked.map((b) => h("div", { class: "clause" }, h("h3", {}, b.title), h("p", { class: "text" }, b.why))));
@@ -138,7 +139,8 @@ function clauseCard(c) {
     h("div", { class: "two" },
       h("button", { class: r?.status === "ok" ? "" : "ghost", "aria-pressed": r?.status === "ok" ? "true" : "false", onclick: () => setReply("ok") }, "좋아요"),
       h("button", { class: r?.status === "talk" ? "" : "ghost", "aria-pressed": r?.status === "talk" ? "true" : "false", onclick: () => setReply("talk") }, "다시 얘기해요")),
-    r?.status === "talk" ? h("div", {}, h("label", {}, "메모"), memo) : null);
+    r?.status === "talk" ? h("div", {}, h("label", {}, "메모"), memo,
+      h("p", { class: "small" }, `둘이 얘기해 보고 이대로 좋다면 '좋아요'로 바꿔 주세요. ${owner.name || "짝"} 님이 조항을 바꾸면 다시 답해야 해요.`)) : null);
 }
 
 function assetRow(a, mine) {
@@ -178,7 +180,10 @@ function renderConfirm() {
     const stale = expected !== f.text;
     if (stale) kids.push(h("p", { class: "err" }, "확정한 뒤 내 이름이나 재산이 바뀌었어요. 짝이 앱에서 다시 확정하면 여기서도 다시 확정할 수 있어요."));
     if (valid && !mine && !stale) kids.push(h("button", { onclick: () => { me.confirmed = f.hash; save(); render(); } }, "이 내용으로 확정"));
-    if (mine && !both) kids.push(h("button", { class: "ghost", onclick: () => { me.confirmed = null; save(); render(); } }, "확정 취소"));
+    if (mine) kids.push(h("button", { class: "ghost", onclick: () => {
+      if (!confirm(both ? "확정을 취소할까요? 둘 다 확정한 약정서가 풀리고, 고친 뒤 둘 다 다시 확정해야 해요." : "확정을 취소할까요?")) return;
+      me.confirmed = null; save(); render();
+    } }, both ? "확정 취소하고 고치기" : "확정 취소"));
     if (both && owner.unlocked) {
       kids.push(h("button", { onclick: () => window.print() }, "약정서 인쇄·PDF로 저장"));
       kids.push(h("p", { class: "small" }, "인쇄 창에서 'PDF로 저장'을 고르면 파일로 받을 수 있어요. 주소·주민등록번호는 손으로 적어요."));
