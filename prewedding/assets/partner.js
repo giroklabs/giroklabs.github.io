@@ -109,7 +109,7 @@ function render() {
   $("clauseCount").textContent = `${answered}/${list.length} 답함`;
   $("partyNote").textContent = `약정서에서 갑은 ${on} 님, 을은 나(${me.name || "짝"})예요.`;
   $("clauses").replaceChildren(...(list.length ? list.map(clauseCard) : [h("p", { class: "small" }, `${on} 님이 아직 조항을 고르지 않았어요.`)]));
-  $("fixed").replaceChildren(...catalog.clauses.filter((c) => c.fixed).map((c) => h("div", { class: "clause" }, h("h3", {}, c.title), h("p", { class: "text" }, c.options[0].text))));
+  $("fixed").replaceChildren(...catalog.clauses.filter((c) => c.fixed).map((c) => h("div", { class: "clause" }, h("h3", {}, c.title), h("p", { class: "text" }, core.fixedOption(c, owner.picks).text))));
   $("blocked").replaceChildren(...catalog.blocked.map((b) => h("div", { class: "clause" }, h("h3", {}, b.title), h("p", { class: "text" }, b.why))));
 
   // 재산

@@ -93,11 +93,17 @@ export function fillText(option, inputs = {}) {
   });
 }
 
+/** 고정 조항의 문구: follows가 있으면 그 조항에서 고른 보기와 같은 id, 없으면 첫 보기 */
+export function fixedOption(c, picks) {
+  const f = c.follows ? picks?.[c.follows]?.opt : null;
+  return c.options.find((x) => x.id === f) || c.options[0];
+}
+
 /** 들어갈 조항(고정 + 고른 것) 차례대로 [{clause, option, text}] */
 export function includedClauses(catalog, picks) {
   const out = [];
   for (const c of catalog.clauses) {
-    if (c.fixed) { out.push({ clause: c, option: c.options[0], text: c.options[0].text }); continue; }
+    if (c.fixed) { const o = fixedOption(c, picks); out.push({ clause: c, option: o, text: o.text }); continue; }
     const p = picks[c.id];
     if (!p || p.opt === "none") continue;
     const o = c.options.find((x) => x.id === p.opt);
@@ -110,7 +116,7 @@ export function includedClauses(catalog, picks) {
 export const ASSET_KINDS = ["부동산", "예금·현금", "주식·투자", "자동차", "사업체", "보험·연금", "빚", "부모 등의 지원", "기타"];
 export const ASSET_TAGS = ["각자", "공유", "함께 갚음", "자녀 몫"];
 
-/** 확정 문서 글. 이 글의 SHA-256이 문서 지문이다. 줄 규칙: "# " 제목, "## " 조 제목, "| " 표 줄, "[서명란]", 빈 줄, 나머지는 문단. */
+/** 확정 문서 글. 이 글의 SHA-256이 문서 지문이다. 줄 규칙: "# " 제목, "## " 조 제목, "| " 표 줄, "[서명란]"(인감)·"[서명란:서명]"(서명만), 빈 줄, 나머지는 문단. */
 export function buildDocument(catalog, { nameA, nameB, picks, assetsA, assetsB, date }) {
   const L = [];
   L.push(`# ${catalog.title}`);
@@ -127,7 +133,7 @@ export function buildDocument(catalog, { nameA, nameB, picks, assetsA, assetsB, 
   });
   L.push(`작성일: ${date}`);
   L.push("");
-  L.push("[서명란]");
+  L.push(signLine(picks));
   L.push("");
   L.push("## 별지 재산목록");
   L.push("| 사람 | 종류 | 내용 | 금액(원) | 구분 |");
@@ -138,6 +144,11 @@ export function buildDocument(catalog, { nameA, nameB, picks, assetsA, assetsB, 
     L.push(`| ${who} | ${clean(a.kind)} | ${clean(a.title) || "-"} | ${a.amount ? won(a.amount) : "-"} | ${clean(a.tag) || "각자"} |`);
   }
   return L.join("\n");
+}
+
+/** 서명란 줄: 등기하지 않기(register B)면 서명만, 그 밖엔 인감 날인 */
+export function signLine(picks) {
+  return picks?.register?.opt === "B" ? "[서명란:서명]" : "[서명란]";
 }
 
 /** "2026-12-10" → "2026년 12월 10일" */
@@ -163,8 +174,9 @@ export function documentToHtml(text, { nameA = "", nameB = "", hash = "" } = {})
     flush();
     if (line.startsWith("# ")) out.push(`<h1>${esc(line.slice(2))}</h1>`);
     else if (line.startsWith("## ")) out.push(`<h2>${esc(line.slice(3))}</h2>`);
-    else if (line === "[서명란]") {
-      const box = (who, n) => `<div class="sign"><div><b>${who}</b> 성명 ${esc(n)}</div><div>주소 <span class="blank"></span></div><div>주민등록번호 <span class="blank short"></span></div><div class="seal">(인감 날인)</div></div>`;
+    else if (line === "[서명란]" || line === "[서명란:서명]") {
+      const seal = line === "[서명란]" ? "(인감 날인)" : "(서명)";
+      const box = (who, n) => `<div class="sign"><div><b>${who}</b> 성명 ${esc(n)}</div><div>주소 <span class="blank"></span></div><div>주민등록번호 <span class="blank short"></span></div><div class="seal">${seal}</div></div>`;
       out.push(`<div class="signs">${box("갑", nameA)}${box("을", nameB)}</div>`);
     } else if (line.trim() === "") continue;
     else out.push(`<p>${esc(line)}</p>`);
