@@ -30,6 +30,18 @@
   a.more small { color:#cfcabd; }
   .ft { margin-top:22px; font-size:12px; color:#8a8475; }
   .ft a { color:inherit; }
+  /* 2026-12-11 오픈초대장 출시 전 티징(게임 목록과 구분) */
+  a.tz { display:block; background:#8A4F6E; color:#fff; border-radius:18px; padding:18px 16px 16px; margin:0 0 28px; text-decoration:none; text-align:center; }
+  a.tz:active { transform:translateY(1px); }
+  .tz .chip { display:inline-block; font-style:normal; font-size:11.5px; font-weight:600; background:rgba(255,255,255,.18); border-radius:999px; padding:4px 10px; }
+  .tz strong { display:block; font-size:21px; margin:10px 0 4px; }
+  .tz small { display:block; font-size:13px; color:rgba(255,255,255,.82); }
+  .tz-cards { display:flex; justify-content:center; gap:10px; margin:16px 0 14px; }
+  .tz-cards img { width:27%; aspect-ratio:300/430; object-fit:cover; border-radius:8px; box-shadow:0 4px 10px rgba(0,0,0,.18); }
+  .tz-cards img:nth-child(1) { transform:rotate(-5deg) translateY(4px); }
+  .tz-cards img:nth-child(3) { transform:rotate(5deg) translateY(4px); }
+  .tz-cta { display:inline-block; background:#fff; color:#8A4F6E; font-weight:700; font-size:14px; border-radius:999px; padding:9px 18px; }
+  .lbl { text-align:left; font-size:13px; font-weight:600; color:var(--sub); margin:0 4px 8px; }
 </style>
 </head>
 <body>
@@ -37,6 +49,14 @@
   <img class="av" src="logo.png" alt="GIROK labs">
   <h1>@giroklabs</h1>
   <p class="s">1인 개발 게임 · 아이폰·안드로이드</p>
+  <a class="tz" id="oi" href="../openinvite/?from=links" rel="noopener">
+    <em class="chip">곧 출시 · 새 앱</em>
+    <strong>오픈초대장</strong>
+    <small>펼치면 종이처럼 일어서는 연말 카드·초대장</small>
+    <span class="tz-cards"><img src="oi-xmas_village.jpg" alt="크리스마스 카드"><img src="oi-newyear.jpg" alt="새해 카드"><img src="oi-dol_apricot.jpg" alt="돌잔치 초대장"></span>
+    <span class="tz-cta">카드 예시 펼쳐 보기 ›</span>
+  </a>
+  <p class="lbl">게임</p>
   <div id="list"></div>
   <a class="r more" id="more" href="../apps/"><div><strong>앱 보기</strong><small>오픈한글 · 오픈PDF · 오픈견적 · 오픈공사 · 투자 알림 앱</small></div><span>›</span></a>
   <p class="ft"><a href="https://giroklabs.github.io/">giroklabs.github.io</a></p>
@@ -54,6 +74,8 @@
   // ?from=instagram / youtube → Play 설치 리퍼러 utm_source로 넘김(기본 links)
   const from = (new URLSearchParams(location.search).get('from') || 'links').replace(/[^a-z0-9_-]/gi, '').slice(0, 20) || 'links';
   if (from !== 'links') document.getElementById('more').href = `../apps/?from=${from}`;
+  // 2026-12-11 오픈초대장(출시 전, 웹 예시 페이지) — 인스타에서 오면 from=reels로 받는 쪽과 맞춤
+  document.getElementById('oi').href = `../openinvite/?from=${from === 'instagram' ? 'reels' : from}`;
   const list = document.getElementById('list');
   for (const g of GAMES) {
     const inner = `<img src="${g.img}" alt=""><div><strong>${g.n}</strong><small>${g.t}</small></div>`;
