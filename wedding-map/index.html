@@ -16,19 +16,31 @@
 <style>
   * { box-sizing: border-box; }
   body { margin: 0; font-family: -apple-system, "Malgun Gothic", "Noto Sans KR", sans-serif; color: #222; background: #fff; }
-  header { padding: 12px 16px 10px; border-bottom: 1px solid #ddd; }
-  header h1 { margin: 0 0 6px; font-size: 20px; letter-spacing: -0.01em; }
+  header { padding: 10px 16px 8px; border-bottom: 1px solid #ddd; }
+  header h1 { margin: 0 0 2px; font-size: 20px; letter-spacing: -0.01em; }
   header h1::before { content: ""; display: inline-block; width: 9px; height: 9px; background: #7D3C6B; border-radius: 2px; margin-right: 8px; }
-  header p { margin: 3px 0; font-size: 13px; color: #555; line-height: 1.6; }
-  header .warn { color: #b3261e; }
-  #wrap { display: flex; height: calc(100vh - 200px); min-height: 480px; }
-  #sidebar { width: 340px; min-width: 280px; border-right: 1px solid #ddd; overflow-y: auto; padding: 10px 12px; background: #faf7f9; }
-  #map { flex: 1; background: #e9edf0; }
-  .filters { margin-bottom: 10px; font-size: 13px; }
+  header p.intro { margin: 0; font-size: 13px; color: #555; line-height: 1.5; }
+  .warn { color: #b3261e; }
+  .stats { display: flex; gap: 6px; padding: 8px 16px; border-bottom: 1px solid #ddd; overflow-x: auto; scrollbar-width: none; }
+  .stats::-webkit-scrollbar { display: none; }
+  .stat { flex: 0 0 auto; font-size: 12px; color: #555; background: #faf7f9; border: 1px solid #e8d5e0; border-radius: 999px; padding: 4px 10px; white-space: nowrap; }
+  .stat strong { color: #7D3C6B; }
+  .toolbar { position: sticky; top: 0; z-index: 20; background: #fff; border-bottom: 1px solid #ddd; padding: 8px 16px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .toolbar .filters { flex-basis: 100%; }
+  .btn-small { padding: 7px 12px; font-size: 13px; border: 1px solid #d9b8cc; border-radius: 999px; background: #fff; color: #7D3C6B; font-weight: 700; cursor: pointer; font-family: inherit; }
+  .btn-small[aria-expanded="true"] { background: #7D3C6B; color: #fff; border-color: #7D3C6B; }
+  .filters { margin: 0; font-size: 13px; }
+  .filters.collapsed { display: none; }
   .filters b { display: block; font-size: 12px; color: #777; margin-bottom: 5px; }
   .filters label { display: inline-block; margin: 2px 6px 2px 0; padding: 4px 9px; border: 1px solid #e2e2e2; border-radius: 999px; background: #fff; cursor: pointer; }
   .filters label:hover { border-color: #c9a3bd; }
   .dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 4px; vertical-align: middle; }
+  #wrap { display: flex; height: calc(100vh - 220px); min-height: 480px; }
+  #sidebar { width: 340px; min-width: 280px; border-right: 1px solid #ddd; overflow-y: auto; padding: 10px 12px; background: #faf7f9; }
+  #map { flex: 1; background: #e9edf0; }
+  .guide { padding: 18px 10px; font-size: 14px; line-height: 1.9; color: #444; }
+  .guide b { color: #7D3C6B; }
+  .guide .btn-small { margin-top: 8px; }
   .item { padding: 10px 8px; border-bottom: 1px solid #ececec; cursor: pointer; border-radius: 6px; }
   .item:hover { background: #f1e7ee; }
   .item.active { background: #f1e7ee; box-shadow: inset 3px 0 0 #7D3C6B; }
@@ -47,11 +59,18 @@
   .popup a { color: #7D3C6B; }
   .leaflet-popup-content { margin: 14px 16px; line-height: 1.55; }
   .leaflet-popup-content-wrapper { border-radius: 10px; }
+  .season-ctl { background: #fff; border: 1px solid #ccc; border-radius: 8px; padding: 6px 8px; font-size: 12px; box-shadow: 0 1px 5px rgba(0,0,0,.25); }
+  .season-ctl b { display: block; font-size: 11px; color: #777; margin-bottom: 3px; }
+  .season-ctl label { margin-right: 8px; cursor: pointer; white-space: nowrap; }
+  details.source { border-top: 1px solid #ddd; padding: 10px 16px; font-size: 12px; color: #555; line-height: 1.7; background: #faf7f9; }
+  details.source summary { cursor: pointer; font-weight: 700; color: #7D3C6B; font-size: 13px; }
+  details.source p { margin: 6px 0; }
   @media (max-width: 720px) {
     header h1 { font-size: 18px; }
     #wrap { flex-direction: column; height: auto; min-height: 0; }
     #sidebar { width: 100%; max-height: none; overflow-y: visible; border-right: 0; }
     #map { height: 55vh; order: -1; }
+    .season-ctl { font-size: 11px; padding: 4px 6px; }
   }
 
   .legend { background: #fff; border: 1px solid #ccc; border-radius: 8px; padding: 6px 8px; font-size: 12px; line-height: 1.9; box-shadow: 0 1px 5px rgba(0,0,0,.25); max-width: 200px; }
@@ -65,17 +84,20 @@
     .legend { font-size: 11px; line-height: 1.8; padding: 4px 6px; max-width: 150px; }
   }
 
-  .cta { margin: 10px 0 4px; display: flex; flex-wrap: wrap; gap: 8px; }
-  .cta .btn { display: inline-block; padding: 10px 16px; border-radius: 8px; font-size: 14px; font-weight: 700; text-decoration: none; color: #fff; background: #7D3C6B; box-shadow: 0 1px 3px rgba(0,0,0,.18); }
+  .cta { margin: 8px 0 0; display: flex; flex-wrap: wrap; gap: 6px; }
+  .cta .btn { flex: 1 1 auto; display: inline-block; padding: 8px 12px; border-radius: 8px; font-size: 13px; font-weight: 700; text-decoration: none; color: #fff; background: #7D3C6B; box-shadow: 0 1px 3px rgba(0,0,0,.18); text-align: center; }
   .cta .btn:hover { filter: brightness(.95); }
   .cta .btn.ghost { background: #fff; color: #7D3C6B; border: 1.5px solid #7D3C6B; }
-  .searchbox { display: flex; gap: 6px; margin: 0 -12px 8px; padding: 4px 12px 8px; position: sticky; top: 0; z-index: 10; background: #faf7f9; }
-  .searchbox input { flex: 1; min-width: 0; padding: 8px 10px; font-size: 14px; border: 1px solid #bbb; border-radius: 8px; }
+  .toolbar .searchbox { display: flex; gap: 6px; flex: 1 1 260px; min-width: 200px; }
+  .searchbox input { flex: 1; min-width: 0; padding: 9px 12px; font-size: 15px; border: 1px solid #bbb; border-radius: 8px; }
   .searchbox button { padding: 0 12px; font-size: 16px; line-height: 1; border: 1px solid #bbb; border-radius: 8px; background: #fff; cursor: pointer; }
+  details.source a { color: #7D3C6B; }
+  details#venue-list-details { padding: 0 18px 32px; max-width: 1024px; margin: 0 auto; }
+  details#venue-list-details > summary { cursor: pointer; display: inline-block; margin: 12px 0 4px; padding: 10px 16px; border-radius: 8px; background: #7D3C6B; color: #fff; font-weight: 700; font-size: 14px; }
   #venue-list li { cursor: pointer; }
   #venue-list li:hover { background: #f7f7f7; }
   #static-search-count { font-size: 13px; color: #555; margin: 4px 0 0; }
-  #venue-list { padding: 24px 18px 32px; max-width: 1024px; margin: 0 auto; }
+  #venue-list { padding: 8px 0 0; max-width: none; margin: 0; }
   #venue-list h2 { font-size: 18px; margin: 8px 0; border-bottom: 2px solid #7D3C6B; padding-bottom: 8px; }
   #venue-list h3 { font-size: 15px; margin: 18px 0 6px; color: #7D3C6B; border-bottom: 1px solid #e8d5e0; padding-bottom: 4px; }
   #venue-list ul { margin: 0; padding-left: 20px; font-size: 13px; line-height: 1.7; }
@@ -85,41 +107,39 @@
   footer a { color: #7D3C6B; }
   #venue-list li { padding: 3px 6px; border-radius: 6px; }
   @media (max-width: 720px) {
-    .cta .btn:not(.ghost) { flex: 1 1 100%; text-align: center; }
-    .cta .btn.ghost { flex: 1 1 40%; text-align: center; }
+    .cta .btn { font-size: 12px; padding: 7px 8px; }
+    .toolbar { padding: 8px 12px; }
   }
 </style>
 </head>
 <body>
 <header>
   <h1>전국 예식장 식대 지도</h1>
-  <p>출처: 한국소비자원 참가격(가격정보 종합포털) 예식장 게시판 (강원도 · 경기도 · 경상도 · 대구 · 대전 · 부산 · 서울(강남) · 서울(강남외) · 울산 · 인천 · 전남광주 · 전라북도 · 제주도 · 충청·세종) &middot; 수집일: 2026-12-12(강남) · 2026-12-13(수도권·지방) &middot; 총 376곳 중 식대 확보 369곳, 지도 표시 363곳</p>
-  <p class="warn">표시된 식대는 공개된 최저가 기준이라 실제 견적과 다를 수 있습니다. 자세한 조건은 참가격 상세 페이지를 확인하세요.</p>
-<p>정상가·성수기·비수기 시즌별 식대를 선택해 볼 수 있습니다.</p>
+  <p class="intro">총 376곳 예식장 1인 식대를 지도에서 비교하세요. 시즌별 가격도 볼 수 있습니다.</p>
 <div class="cta">
   <a class="btn" href="https://giroklabs.github.io/prewedding/">내 결혼식 예산 계산하기 → 프리웨딩 앱</a>
   <a class="btn ghost" href="https://play.google.com/store/apps/details?id=com.greego.baeknyeon" target="_blank" rel="noopener">Google Play에서 프리웨딩 앱 받기</a>
   <a class="btn ghost" href="https://apps.apple.com/kr/app/프리웨딩-혼전계약서-부부재산약정/id6845556060" target="_blank" rel="noopener">App Store에서 프리웨딩 앱 받기</a>
 </div>
 </header>
+<div class="stats" id="stats"><span class="stat">예식장 <strong>376곳</strong></span><span class="stat">식대 <strong>25,000~210,000원</strong></span><span class="stat">중앙값 <strong>60,000원</strong></span><span class="stat">시즌 가격 <strong>46곳</strong></span></div>
+<div class="toolbar" id="toolbar">
+  <div class="searchbox">
+    <input id="venue-search" type="search" placeholder="예식장 이름 검색 (예: 더컨벤션, ㄷㅋㅂㅅ)" aria-label="예식장 이름 검색">
+    <button id="venue-search-clear" type="button" aria-label="검색어 지우기" style="display:none">×</button>
+  </div>
+  <button id="filter-toggle" type="button" class="btn-small" aria-expanded="false" aria-controls="filters">가격대 필터</button>
+  <div class="filters collapsed" id="filters"></div>
+</div>
 <div id="wrap">
   <div id="sidebar">
-    <div class="searchbox">
-      <input id="venue-search" type="search" placeholder="예식장 이름 검색 (예: 더컨벤션, ㄷㅋㅂㅅ)" aria-label="예식장 이름 검색">
-      <button id="venue-search-clear" type="button" aria-label="검색어 지우기" style="display:none">×</button>
-    </div>
-    <div class="filters" id="seasonSel">
-      <b>식대 기준:</b>
-      <label><input type="radio" name="season" value="normal" checked> 정상가</label>
-      <label><input type="radio" name="season" value="peak"> 성수기</label>
-      <label><input type="radio" name="season" value="off"> 비수기</label>
-    </div>
-    <div class="filters" id="filters"></div>
     <div id="count"></div>
     <div id="list"></div>
   </div>
   <div id="map"></div>
 </div>
+<details id="venue-list-details">
+<summary>예식장 목록 보기 (376곳)</summary>
 <section id="venue-list">
 <h2>예식장별 식대 목록 (376곳)</h2>
 <p>지도 아래 목록은 검색용 목록입니다. 가격은 한국소비자원 참가격 공개 최저가 기준, 2026-12-13 기준 스냅샷입니다. 시즌 가격이 있는 곳은 정상가·성수기·비수기를 함께 표기했습니다.</p>
@@ -543,9 +563,15 @@
 <li data-name="휘닉스아일랜드" data-key="0090000153@38761"><strong>휘닉스아일랜드</strong> · 식대 150,000~300,000원 · <a href="https://www.price.go.kr/tprice/portal/board/BoardReadView.do?boardTypeCode=0090000153&amp;boardSeq=38761" target="_blank" rel="noopener">참가격 상세</a></li>
 </ul>
 </section>
+</details>
+<details class="source" id="source-details">
+  <summary>출처·기준일 보기</summary>
+  <p>출처: 한국소비자원 참가격(가격정보 종합포털) 예식장 게시판 (강원도 · 경기도 · 경상도 · 대구 · 대전 · 부산 · 서울(강남) · 서울(강남외) · 울산 · 인천 · 전남광주 · 전라북도 · 제주도 · 충청·세종) &middot; 수집일: 2026-12-12(강남) · 2026-12-13(수도권·지방) &middot; 총 376곳 중 식대 확보 369곳, 지도 표시 363곳</p>
+  <p class="warn">표시된 식대는 공개된 최저가 기준이라 실제 견적과 다를 수 있습니다. 자세한 조건은 참가격 상세 페이지를 확인하세요.</p>
+  <p>출처: 한국소비자원 참가격(결혼서비스 중요정보 공개) — 공개 최저가 기준, 2026-12-13 기준 스냅샷. 실제 견적은 날짜·홀·옵션에 따라 달라질 수 있습니다. 한국소비자원과 무관한 비공식 정리 페이지입니다.</p>
+  <p>참가격 원본 게시판: <a href="https://www.price.go.kr/tprice/portal/board/boardInfoMgr.do?boardTypeCode=0090000140" target="_blank" rel="noopener">서울(강남)</a> · <a href="https://www.price.go.kr/tprice/portal/board/boardInfoMgr.do?boardTypeCode=0090000141" target="_blank" rel="noopener">서울(강남외)</a> · <a href="https://www.price.go.kr/tprice/portal/board/boardInfoMgr.do?boardTypeCode=0090000148" target="_blank" rel="noopener">경기도</a> · <a href="https://www.price.go.kr/tprice/portal/board/boardInfoMgr.do?boardTypeCode=0090000143" target="_blank" rel="noopener">인천</a> · <a href="https://www.price.go.kr/tprice/portal/board/boardInfoMgr.do?boardTypeCode=0090000152" target="_blank" rel="noopener">강원도</a> · <a href="https://www.price.go.kr/tprice/portal/board/boardInfoMgr.do?boardTypeCode=0090000149" target="_blank" rel="noopener">충청·세종</a> · <a href="https://www.price.go.kr/tprice/portal/board/boardInfoMgr.do?boardTypeCode=0090000145" target="_blank" rel="noopener">대전</a> · <a href="https://www.price.go.kr/tprice/portal/board/boardInfoMgr.do?boardTypeCode=0090000150" target="_blank" rel="noopener">전라북도</a> · <a href="https://www.price.go.kr/tprice/portal/board/boardInfoMgr.do?boardTypeCode=0090000146" target="_blank" rel="noopener">전남광주</a> · <a href="https://www.price.go.kr/tprice/portal/board/boardInfoMgr.do?boardTypeCode=0090000144" target="_blank" rel="noopener">대구</a> · <a href="https://www.price.go.kr/tprice/portal/board/boardInfoMgr.do?boardTypeCode=0090000147" target="_blank" rel="noopener">울산</a> · <a href="https://www.price.go.kr/tprice/portal/board/boardInfoMgr.do?boardTypeCode=0090000142" target="_blank" rel="noopener">부산</a> · <a href="https://www.price.go.kr/tprice/portal/board/boardInfoMgr.do?boardTypeCode=0090000151" target="_blank" rel="noopener">경상도</a> · <a href="https://www.price.go.kr/tprice/portal/board/boardInfoMgr.do?boardTypeCode=0090000153" target="_blank" rel="noopener">제주도</a></p>
+</details>
 <footer>
-<p>출처: 한국소비자원 참가격(결혼서비스 중요정보 공개) — 공개 최저가 기준, 2026-12-13 기준 스냅샷. 실제 견적은 날짜·홀·옵션에 따라 달라질 수 있습니다. 한국소비자원과 무관한 비공식 정리 페이지입니다.</p>
-<p>참가격 원본 게시판: <a href="https://www.price.go.kr/tprice/portal/board/boardInfoMgr.do?boardTypeCode=0090000140" target="_blank" rel="noopener">서울(강남)</a> · <a href="https://www.price.go.kr/tprice/portal/board/boardInfoMgr.do?boardTypeCode=0090000141" target="_blank" rel="noopener">서울(강남외)</a> · <a href="https://www.price.go.kr/tprice/portal/board/boardInfoMgr.do?boardTypeCode=0090000148" target="_blank" rel="noopener">경기도</a> · <a href="https://www.price.go.kr/tprice/portal/board/boardInfoMgr.do?boardTypeCode=0090000143" target="_blank" rel="noopener">인천</a> · <a href="https://www.price.go.kr/tprice/portal/board/boardInfoMgr.do?boardTypeCode=0090000152" target="_blank" rel="noopener">강원도</a> · <a href="https://www.price.go.kr/tprice/portal/board/boardInfoMgr.do?boardTypeCode=0090000149" target="_blank" rel="noopener">충청·세종</a> · <a href="https://www.price.go.kr/tprice/portal/board/boardInfoMgr.do?boardTypeCode=0090000145" target="_blank" rel="noopener">대전</a> · <a href="https://www.price.go.kr/tprice/portal/board/boardInfoMgr.do?boardTypeCode=0090000150" target="_blank" rel="noopener">전라북도</a> · <a href="https://www.price.go.kr/tprice/portal/board/boardInfoMgr.do?boardTypeCode=0090000146" target="_blank" rel="noopener">전남광주</a> · <a href="https://www.price.go.kr/tprice/portal/board/boardInfoMgr.do?boardTypeCode=0090000144" target="_blank" rel="noopener">대구</a> · <a href="https://www.price.go.kr/tprice/portal/board/boardInfoMgr.do?boardTypeCode=0090000147" target="_blank" rel="noopener">울산</a> · <a href="https://www.price.go.kr/tprice/portal/board/boardInfoMgr.do?boardTypeCode=0090000142" target="_blank" rel="noopener">부산</a> · <a href="https://www.price.go.kr/tprice/portal/board/boardInfoMgr.do?boardTypeCode=0090000151" target="_blank" rel="noopener">경상도</a> · <a href="https://www.price.go.kr/tprice/portal/board/boardInfoMgr.do?boardTypeCode=0090000153" target="_blank" rel="noopener">제주도</a></p>
 <p>© 2026 GIROK Labs · <a href="https://giroklabs.github.io/prewedding/">프리웨딩</a></p>
 </footer>
 <script>
@@ -618,6 +644,18 @@ function updateLegendBasis() {
   const el = document.getElementById("legend-basis");
   if (el) el.textContent = SEASON_LABEL[SEASON];
 }
+
+// ---- season toggle as a map control (top-right) ----
+const seasonCtl = L.control({ position: "topright" });
+seasonCtl.onAdd = function () {
+  const div = L.DomUtil.create("div", "season-ctl leaflet-control");
+  div.id = "seasonSel";
+  div.innerHTML = '<b>식대 기준</b><label><input type="radio" name="season" value="normal" checked> 정상가</label><label><input type="radio" name="season" value="peak"> 성수기</label><label><input type="radio" name="season" value="off"> 비수기</label>';
+  L.DomEvent.disableClickPropagation(div);
+  L.DomEvent.disableScrollPropagation(div);
+  return div;
+};
+seasonCtl.addTo(map);
 
 const activeBands = new Set(BANDS.map(b => b.id));
 
@@ -698,6 +736,15 @@ BANDS.forEach(b => {
   filtersEl.appendChild(lab);
 });
 
+const filterToggle = document.getElementById("filter-toggle");
+filterToggle.addEventListener("click", function () {
+  const c = filtersEl.classList.toggle("collapsed");
+  filterToggle.setAttribute("aria-expanded", String(!c));
+});
+
+let QUERY = "";
+let SHOW_ALL = false;
+function matchesQuery(v) { return matchesName(v.name, QUERY); }
 function renderList() {
   const sorted = VENUES.slice().sort((a, b) => {
     const am = displayMeal(a).min, bm = displayMeal(b).min;
@@ -707,10 +754,28 @@ function renderList() {
     return am - bm;
   });
   const shown = sorted.filter(v => activeBands.has(bandOf(v).id) && matchesQuery(v));
-  document.getElementById("count").innerHTML =
-    "<p style='font-size:13px;color:#555'>식대 낮은 순(" + SEASON_LABEL[SEASON] + " 기준) · " + shown.length + "곳 표시 (전체 " + VENUES.length + "곳)" + (QUERY ? " · 검색 '" + esc(QUERY) + "'" : "") + "</p>";
+  const countEl = document.getElementById("count");
   const list = document.getElementById("list");
   list.innerHTML = "";
+  const idle = QUERY === "" && activeBands.size === BANDS.length && !SHOW_ALL;
+  if (idle) {
+    countEl.innerHTML =
+      "<p style='font-size:13px;color:#555'>전체 " + VENUES.length + "곳 · 예식장명을 검색하거나 가격대 필터를 선택하면 결과가 여기에 표시돼요</p>";
+    const g = document.createElement("div");
+    g.className = "guide";
+    g.innerHTML = "<b>예식장명을 검색해보세요</b><br>예: 더컨벤션 · 웨딩시그니처 · ㄷㅋㅂㅅ(초성 검색 가능)<br>식대 낮은 순으로 전체 목록을 보려면 아래 버튼을 눌러주세요.";
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "btn-small";
+    btn.textContent = "전체 목록 보기 (" + VENUES.length + "곳)";
+    btn.addEventListener("click", function () { SHOW_ALL = true; renderList(); });
+    g.appendChild(document.createElement("br"));
+    g.appendChild(btn);
+    list.appendChild(g);
+    return;
+  }
+  countEl.innerHTML =
+    "<p style='font-size:13px;color:#555'>식대 낮은 순(" + SEASON_LABEL[SEASON] + " 기준) · " + shown.length + "곳 표시 (전체 " + VENUES.length + "곳)" + (QUERY ? " · 검색 '" + esc(QUERY) + "'" : "") + "</p>";
   shown.forEach(v => {
     const b = bandOf(v);
     const dm = displayMeal(v);
@@ -765,8 +830,6 @@ function matchesName(name, q) {
   if (n.indexOf(qq) !== -1) return true;
   return choseongMatch(name, q);
 }
-let QUERY = "";
-function matchesQuery(v) { return matchesName(v.name, QUERY); }
 function applyStaticFilter() {
   let shown = 0;
   document.querySelectorAll("#venue-list li").forEach(function (li) {
@@ -785,7 +848,10 @@ function applyStaticFilter() {
 }
 function applySearch() {
   QUERY = (document.getElementById("venue-search").value || "").trim();
+  SHOW_ALL = false;
   document.getElementById("venue-search-clear").style.display = QUERY ? "" : "none";
+  var vd = document.getElementById("venue-list-details");
+  if (vd && QUERY) vd.open = true;
   renderList();
   Object.values(markers).forEach(function (m) {
     if (activeBands.has(m._band) && matchesQuery(m._v)) m.addTo(map); else map.removeLayer(m);
