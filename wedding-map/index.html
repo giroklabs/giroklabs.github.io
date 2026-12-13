@@ -44,6 +44,17 @@
     #map { height: 60vh; }
   }
 
+  .legend { background: #fff; border: 1px solid #ccc; border-radius: 8px; padding: 6px 8px; font-size: 12px; line-height: 1.9; box-shadow: 0 1px 5px rgba(0,0,0,.25); max-width: 200px; }
+  .legend .lg-toggle { display: block; width: 100%; padding: 2px 6px; font-size: 12px; font-weight: 700; text-align: left; background: none; border: 0; cursor: pointer; color: #222; font-family: inherit; }
+  .legend .lg-toggle::after { content: " be"; color: #777; }
+  .legend.collapsed .lg-toggle::after { content: " b8"; }
+  .legend.collapsed .lg-body { display: none; }
+  .legend .lg-title { font-weight: 700; font-size: 12px; margin: 2px 0 0; }
+  .legend .lg-basis { color: #555; font-size: 11px; border-top: 1px solid #eee; margin-top: 4px; padding-top: 3px; }
+  @media (max-width: 720px) {
+    .legend { font-size: 11px; line-height: 1.8; padding: 4px 6px; max-width: 150px; }
+  }
+
   .cta { margin: 10px 0 4px; display: flex; flex-wrap: wrap; gap: 8px; }
   .cta .btn { display: inline-block; padding: 10px 16px; border-radius: 8px; font-size: 14px; font-weight: 700; text-decoration: none; color: #fff; background: #7D3C6B; }
   .cta .btn.ghost { background: #fff; color: #7D3C6B; border: 1.5px solid #7D3C6B; }
@@ -561,6 +572,37 @@ L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
 }).addTo(map);
 
 const markers = {};
+
+// ---- legend: price-band key (bottomright, collapsible) ----
+const legend = L.control({ position: "bottomright" });
+legend.onAdd = function () {
+  const div = L.DomUtil.create("div", "legend leaflet-control");
+  const collapsed = window.innerWidth <= 720;
+  div.innerHTML =
+    '<button type="button" class="lg-toggle" aria-expanded="' + (!collapsed) + '">범례</button>' +
+    '<div class="lg-body">' +
+    '<div class="lg-title">식대 (1인)</div>' +
+    BANDS.map(function (b) {
+      return '<div><span class="dot" style="background:' + b.color + '"></span>' + b.label + '</div>';
+    }).join("") +
+    '<div class="lg-basis">기준: <span id="legend-basis">' + SEASON_LABEL[SEASON] + '</span></div>' +
+    '</div>';
+  if (collapsed) div.classList.add("collapsed");
+  L.DomEvent.disableClickPropagation(div);
+  L.DomEvent.disableScrollPropagation(div);
+  const btn = div.querySelector(".lg-toggle");
+  btn.addEventListener("click", function () {
+    const c = div.classList.toggle("collapsed");
+    btn.setAttribute("aria-expanded", String(!c));
+  });
+  return div;
+};
+legend.addTo(map);
+function updateLegendBasis() {
+  const el = document.getElementById("legend-basis");
+  if (el) el.textContent = SEASON_LABEL[SEASON];
+}
+
 const activeBands = new Set(BANDS.map(b => b.id));
 
 function popupHtml(v) {
@@ -619,6 +661,7 @@ function refreshSeason() {
     m.bindPopup(popupHtml(v));
     if (activeBands.has(b.id) && matchesQuery(v)) m.addTo(map); else map.removeLayer(m);
   });
+  updateLegendBasis();
   renderList();
 }
 
