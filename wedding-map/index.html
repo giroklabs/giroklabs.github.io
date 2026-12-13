@@ -15,33 +15,43 @@
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <style>
   * { box-sizing: border-box; }
-  body { margin: 0; font-family: -apple-system, "Malgun Gothic", "Noto Sans KR", sans-serif; color: #222; }
-  header { padding: 14px 18px 10px; border-bottom: 1px solid #ddd; }
-  header h1 { margin: 0 0 6px; font-size: 20px; }
-  header p { margin: 3px 0; font-size: 13px; color: #555; }
+  body { margin: 0; font-family: -apple-system, "Malgun Gothic", "Noto Sans KR", sans-serif; color: #222; background: #fff; }
+  header { padding: 12px 16px 10px; border-bottom: 1px solid #ddd; }
+  header h1 { margin: 0 0 6px; font-size: 20px; letter-spacing: -0.01em; }
+  header h1::before { content: ""; display: inline-block; width: 9px; height: 9px; background: #7D3C6B; border-radius: 2px; margin-right: 8px; }
+  header p { margin: 3px 0; font-size: 13px; color: #555; line-height: 1.6; }
   header .warn { color: #b3261e; }
   #wrap { display: flex; height: calc(100vh - 200px); min-height: 480px; }
-  #sidebar { width: 340px; min-width: 280px; border-right: 1px solid #ddd; overflow-y: auto; padding: 10px 12px; }
-  #map { flex: 1; }
-  .filters { margin-bottom: 8px; font-size: 13px; }
-  .filters label { display: inline-block; margin: 2px 6px 2px 0; cursor: pointer; }
+  #sidebar { width: 340px; min-width: 280px; border-right: 1px solid #ddd; overflow-y: auto; padding: 10px 12px; background: #faf7f9; }
+  #map { flex: 1; background: #e9edf0; }
+  .filters { margin-bottom: 10px; font-size: 13px; }
+  .filters b { display: block; font-size: 12px; color: #777; margin-bottom: 5px; }
+  .filters label { display: inline-block; margin: 2px 6px 2px 0; padding: 4px 9px; border: 1px solid #e2e2e2; border-radius: 999px; background: #fff; cursor: pointer; }
+  .filters label:hover { border-color: #c9a3bd; }
   .dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 4px; vertical-align: middle; }
-  .item { padding: 8px 6px; border-bottom: 1px solid #eee; cursor: pointer; }
-  .item:hover { background: #f7f7f7; }
-  .item .nm { font-weight: 700; font-size: 14px; }
-  .item .pr { font-size: 13px; color: #333; margin-top: 2px; }
-  .item .ad { font-size: 12px; color: #777; margin-top: 2px; }
+  .item { padding: 10px 8px; border-bottom: 1px solid #ececec; cursor: pointer; border-radius: 6px; }
+  .item:hover { background: #f1e7ee; }
+  .item.active { background: #f1e7ee; box-shadow: inset 3px 0 0 #7D3C6B; }
+  .item .nm { font-weight: 700; font-size: 14px; line-height: 1.4; }
+  .item .pr { font-size: 14px; color: #333; margin-top: 3px; }
+  .item .pr strong { color: #7D3C6B; }
+  .item .ad { font-size: 12px; color: #777; margin-top: 2px; line-height: 1.5; }
   .item.nogeo { opacity: .75; }
-  .tag { display: inline-block; font-size: 11px; color: #555; border: 1px solid #ccc; border-radius: 8px; padding: 0 5px; margin-left: 4px; vertical-align: middle; }
-  .popup h3 { margin: 0 0 6px; font-size: 15px; }
-  .popup table { border-collapse: collapse; font-size: 13px; }
-  .popup td { padding: 2px 6px 2px 0; vertical-align: top; }
+  .tag { display: inline-block; font-size: 11px; color: #7D3C6B; border: 1px solid #d9b8cc; background: #faf0f6; border-radius: 8px; padding: 0 5px; margin-left: 4px; vertical-align: middle; }
+  .popup h3 { margin: 0 0 8px; font-size: 15px; color: #7D3C6B; border-bottom: 2px solid #7D3C6B; padding-bottom: 6px; }
+  .popup table { border-collapse: collapse; font-size: 13px; width: 100%; }
+  .popup td { padding: 3px 6px 3px 0; vertical-align: top; line-height: 1.5; }
   .popup td.k { color: #666; white-space: nowrap; }
-  .popup .halls { margin: 6px 0 0; padding-left: 16px; font-size: 12px; }
+  .popup .meal { font-size: 14px; color: #7D3C6B; }
+  .popup .halls { margin: 8px 0 0; padding-left: 16px; font-size: 12px; line-height: 1.6; }
+  .popup a { color: #7D3C6B; }
+  .leaflet-popup-content { margin: 14px 16px; line-height: 1.55; }
+  .leaflet-popup-content-wrapper { border-radius: 10px; }
   @media (max-width: 720px) {
-    #wrap { flex-direction: column; height: auto; }
-    #sidebar { width: 100%; max-height: 300px; }
-    #map { height: 60vh; }
+    header h1 { font-size: 18px; }
+    #wrap { flex-direction: column; height: auto; min-height: 0; }
+    #sidebar { width: 100%; max-height: none; overflow-y: visible; border-right: 0; }
+    #map { height: 55vh; order: -1; }
   }
 
   .legend { background: #fff; border: 1px solid #ccc; border-radius: 8px; padding: 6px 8px; font-size: 12px; line-height: 1.9; box-shadow: 0 1px 5px rgba(0,0,0,.25); max-width: 200px; }
@@ -49,29 +59,35 @@
   .legend .lg-toggle::after { content: " be"; color: #777; }
   .legend.collapsed .lg-toggle::after { content: " b8"; }
   .legend.collapsed .lg-body { display: none; }
-  .legend .lg-title { font-weight: 700; font-size: 12px; margin: 2px 0 0; }
+  .legend .lg-title { font-weight: 700; font-size: 12px; margin: 2px 0 0; color: #7D3C6B; }
   .legend .lg-basis { color: #555; font-size: 11px; border-top: 1px solid #eee; margin-top: 4px; padding-top: 3px; }
   @media (max-width: 720px) {
     .legend { font-size: 11px; line-height: 1.8; padding: 4px 6px; max-width: 150px; }
   }
 
   .cta { margin: 10px 0 4px; display: flex; flex-wrap: wrap; gap: 8px; }
-  .cta .btn { display: inline-block; padding: 10px 16px; border-radius: 8px; font-size: 14px; font-weight: 700; text-decoration: none; color: #fff; background: #7D3C6B; }
+  .cta .btn { display: inline-block; padding: 10px 16px; border-radius: 8px; font-size: 14px; font-weight: 700; text-decoration: none; color: #fff; background: #7D3C6B; box-shadow: 0 1px 3px rgba(0,0,0,.18); }
+  .cta .btn:hover { filter: brightness(.95); }
   .cta .btn.ghost { background: #fff; color: #7D3C6B; border: 1.5px solid #7D3C6B; }
-  .searchbox { display: flex; gap: 6px; margin-bottom: 8px; }
+  .searchbox { display: flex; gap: 6px; margin: 0 -12px 8px; padding: 4px 12px 8px; position: sticky; top: 0; z-index: 10; background: #faf7f9; }
   .searchbox input { flex: 1; min-width: 0; padding: 8px 10px; font-size: 14px; border: 1px solid #bbb; border-radius: 8px; }
   .searchbox button { padding: 0 12px; font-size: 16px; line-height: 1; border: 1px solid #bbb; border-radius: 8px; background: #fff; cursor: pointer; }
   #venue-list li { cursor: pointer; }
   #venue-list li:hover { background: #f7f7f7; }
   #static-search-count { font-size: 13px; color: #555; margin: 4px 0 0; }
-  #venue-list { padding: 18px; max-width: 960px; }
-  #venue-list h2 { font-size: 18px; margin: 8px 0; }
-  #venue-list h3 { font-size: 15px; margin: 18px 0 6px; }
+  #venue-list { padding: 24px 18px 32px; max-width: 1024px; margin: 0 auto; }
+  #venue-list h2 { font-size: 18px; margin: 8px 0; border-bottom: 2px solid #7D3C6B; padding-bottom: 8px; }
+  #venue-list h3 { font-size: 15px; margin: 18px 0 6px; color: #7D3C6B; border-bottom: 1px solid #e8d5e0; padding-bottom: 4px; }
   #venue-list ul { margin: 0; padding-left: 20px; font-size: 13px; line-height: 1.7; }
   #venue-list li .season { color: #555; }
-  #venue-list li a { color: #2F80ED; }
-  footer { padding: 16px 18px 28px; border-top: 1px solid #ddd; font-size: 12px; color: #555; line-height: 1.7; }
-  footer a { color: #2F80ED; }
+  #venue-list li a { color: #7D3C6B; }
+  footer { padding: 20px 18px 32px; border-top: 1px solid #ddd; font-size: 12px; color: #555; line-height: 1.7; background: #faf7f9; }
+  footer a { color: #7D3C6B; }
+  #venue-list li { padding: 3px 6px; border-radius: 6px; }
+  @media (max-width: 720px) {
+    .cta .btn:not(.ghost) { flex: 1 1 100%; text-align: center; }
+    .cta .btn.ghost { flex: 1 1 40%; text-align: center; }
+  }
 </style>
 </head>
 <body>
@@ -609,7 +625,10 @@ function popupHtml(v) {
   let h = '<div class="popup"><h3>' + esc(v.name) + '</h3><table>';
   h += row("지역", v.region);
   const dm = displayMeal(v);
-  h += row("식대(" + SEASON_LABEL[SEASON] + ")", dm.text ? dm.text + " (1인)" + (dm.note ? " · " + dm.note : "") : "정보 없음" + (v.note ? " — " + esc(v.note) : ""));
+  const mealVal = dm.text
+    ? '<strong class="meal">' + esc(dm.text) + ' (1인)</strong>' + (dm.note ? " · " + esc(dm.note) : "")
+    : "정보 없음" + (v.note ? " — " + esc(v.note) : "");
+  h += '<tr><td class="k">식대(' + SEASON_LABEL[SEASON] + ')</td><td>' + mealVal + '</td></tr>';
   if (v.season === "yes") {
     const sb = [["정상가", v.s_normal], ["성수기", v.s_peak], ["비수기", v.s_off]]
       .map(([k, a]) => k + " " + (a && a[0] != null ? fmtRange(a[0], a[1]) : "미표기")).join(" · ");
@@ -699,11 +718,14 @@ function renderList() {
     d.className = "item" + (v.lat == null ? " nogeo" : "");
     d.innerHTML = '<div class="nm"><span class="dot" style="background:' + b.color + '"></span>' + esc(v.name) +
       (v.region ? '<span class="tag">' + esc(v.region) + '</span>' : '') + '</div>' +
-      '<div class="pr">' + (dm.text ? "식대 " + esc(dm.text) + " (1인)" + (dm.note ? " · " + esc(dm.note) : "") : "식대 정보 없음") + '</div>' +
+      '<div class="pr">' + (dm.text ? "식대 <strong>" + esc(dm.text) + "</strong> (1인)" + (dm.note ? " · " + esc(dm.note) : "") : "식대 정보 없음") + '</div>' +
       '<div class="ad">' + esc(v.address || "") + (v.lat == null ? " · 지도 위치 없음" : "") + '</div>';
     d.addEventListener("click", () => {
       const mk = markers[v.code + "@" + v.seq];
+      document.querySelectorAll(".item").forEach(el => el.classList.remove("active"));
+      d.classList.add("active");
       if (v.lat != null && mk) {
+        if (window.innerWidth <= 720) document.getElementById("map").scrollIntoView({ behavior: "smooth" });
         map.setView([v.lat, v.lon], 15);
         mk.openPopup();
       }
