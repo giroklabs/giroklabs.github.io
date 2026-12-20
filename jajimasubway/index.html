@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>졸지마지하철 - 반대방향·환승·하차 알람</title>
+<style>
+  :root { --text:#1d1d1f; --muted:#6e6e73; --bg:#f5f5f7; --card:#fff; --accent:#0d6b3d; --warm:#ef6c35; --line:#e5e5ea; }
+  @media (prefers-color-scheme: dark) { :root { --text:#f5f5f7; --muted:#a1a1a6; --bg:#000; --card:#1c1c1e; --line:#38383a; } }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font: 16px/1.7 -apple-system, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif; }
+  main { max-width: 720px; margin: 0 auto; padding: 36px 16px 64px; }
+  .hero { background: var(--accent); color: #fff; border-radius: 20px; padding: 28px 24px; border-top: 6px solid var(--warm); margin-bottom: 18px; }
+  h1 { font-size: 28px; margin: 0 0 6px; letter-spacing: -0.5px; }
+  .sub { margin: 0; opacity: 0.92; font-size: 15px; }
+  section { background: var(--card); border-radius: 16px; padding: 18px 20px; margin-bottom: 14px; }
+  h2 { font-size: 17px; margin: 0 0 8px; }
+  p, li { margin: 6px 0; }
+  ul { padding-left: 20px; }
+  a { color: var(--accent); font-weight: 600; }
+</style>
+</head>
+<body>
+<main>
+  <div class="hero">
+    <h1>졸지마지하철</h1>
+    <p class="sub">화면을 끄고 졸아도 반대방향·환승·내릴 역 1정거장 전을 진동과 알림으로 깨워 드려요.</p>
+  </div>
+
+  <section>
+    <h2>주요 기능</h2>
+    <ul>
+      <li>반대방향 탑승·지나침 조기 감지 및 화면 점멸·반복 진동 경고</li>
+      <li>터널 구간 실시간 열차 위치·가속도 센서·시간표 결합 추적</li>
+      <li>1·9호선·수인분당·경의중앙·경춘 급행 추천 및 국토교통부 빠른환승 칸·문 안내(782건)</li>
+      <li>구간별 도착 예정 시각 및 네이버 지도 출구 보기 연동</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>고객 지원 및 문의</h2>
+    <p>오류 제보·노선/시간표 수정 요청·결제 복원 문의는 아래 이메일로 보내 주세요.</p>
+    <p>이메일: <a href="mailto:giroklabs@gmail.com">giroklabs@gmail.com</a></p>
+    <p>문서: <a href="privacy.html">개인정보 처리방침</a></p>
+  </section>
+
+  <section>
+    <h2>데이터 출처</h2>
+    <p>서울 열린데이터광장(서울특별시·서울교통공사), 공공데이터포털(인천교통공사·국토교통부). 지하 환경에서는 GPS 오차로 알림이 다소 늦거나 이를 수 있으니 안내 방송으로도 한 번 더 확인해 주세요.</p>
+  </section>
+</main>
+</body>
+</html>
