@@ -34,9 +34,11 @@
 
   /* 찾기 */
   .search { position:relative; }
-  #q { width:100%; font:inherit; font-size:1.0625rem; color:var(--label); background:var(--cell); border:0; border-radius:12px; padding:0 16px; min-height:52px; }
+  #q { width:100%; font:inherit; font-size:1.0625rem; color:var(--label); background:var(--cell); border:1.5px solid var(--sep); border-radius:26px; padding:0 18px 0 48px; min-height:52px; box-shadow:0 2px 10px rgba(0,0,0,.06); -webkit-appearance:none; appearance:none; }
+  #q:focus { outline:none; border-color:var(--rent); box-shadow:0 0 0 3px color-mix(in srgb, var(--rent) 22%, transparent); }
+  .search .ico { position:absolute; left:18px; top:16px; width:20px; height:20px; color:var(--label-2); pointer-events:none; }
   #q::placeholder { color:var(--label-2); }
-  #sugg { list-style:none; margin:6px 0 0; padding:4px 12px; background:var(--cell); border-radius:12px; position:absolute; left:0; right:0; z-index:10; box-shadow:0 8px 24px rgba(0,0,0,.14); }
+  #sugg { list-style:none; margin:6px 0 0; top:52px; padding:4px 12px; background:var(--cell); border-radius:12px; position:absolute; left:0; right:0; z-index:10; box-shadow:0 8px 24px rgba(0,0,0,.14); }
   #sugg:empty { display:none; }
   #sugg li { display:flex; justify-content:space-between; gap:12px; align-items:baseline; padding:12px 4px; min-height:44px; cursor:pointer; }
   #sugg li + li { border-top:.5px solid var(--sep); }
@@ -108,6 +110,7 @@
   <details class="leadMore"><summary>자세히</summary><p>푸른마을4(2002년 준공)에서 전용 84㎡ 한 채를 2011년부터 해마다 시작해 4년씩 살았다고 치면 10번 중 8번은 <b>집을 산 쪽</b>이 4년 뒤 재산이 더 많았습니다(대출 금리 4%·예금 금리 3% 기준). 산 쪽은 2017년에 시작했을 때 재산이 4.0억 더 많아 가장 크게 앞섰고 전세 쪽은 2021년에 시작했을 때 재산이 1.7억 더 많아 가장 크게 앞섰습니다. 앞으로를 맞히는 계산이 아니라 지나간 결과입니다.</p></details>
 
   <div class="search">
+    <svg class="ico" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="8.5" cy="8.5" r="6"/><path d="M13 13l5 5"/></svg>
     <input id="q" type="search" placeholder="동네나 아파트 이름 (예: 송파, 헬리오시티)" autocomplete="off" role="combobox" aria-label="지역이나 아파트 단지 이름" aria-expanded="false" aria-controls="sugg" aria-autocomplete="list">
     <ul id="sugg" role="listbox" aria-label="찾은 곳"></ul>
   </div>
@@ -204,8 +207,8 @@
   </ul></section>
   <p class="foot" id="made"></p>
 </main>
-<script src="calc.js?v=9cc39d10"></script>
-<script src="vendor/leaflet/leaflet.js?v=9cc39d10"></script>
+<script src="calc.js?v=8f4c7db7"></script>
+<script src="vendor/leaflet/leaflet.js?v=8f4c7db7"></script>
 <script>
 const $ = id => document.getElementById(id);
 const { won, median } = JV;
@@ -213,7 +216,7 @@ let D, A = null, IDX = null, cur = { cd: '11680', s: null }, APTS = [], tab = 'n
 const loaded = {};
 const info = q => (A && A.a[q]) || (IDX && IDX[q]) || null;
 function loadRegion(cd) {
-  return loaded[cd] || (loaded[cd] = fetch(`apt/${cd}.json?v=9cc39d10`).then(r => r.ok ? r.json() : { a: {} }).then(x => {
+  return loaded[cd] || (loaded[cd] = fetch(`apt/${cd}.json?v=8f4c7db7`).then(r => r.ok ? r.json() : { a: {} }).then(x => {
     if (!A) A = { years: x.years, qi: x.qi, a: {} };
     Object.assign(A.a, x.a); APTS = Object.entries(A.a).filter(([, o]) => o.p); }).catch(() => {}));
 }
@@ -300,7 +303,7 @@ function initMap() {
   if (map) { map.invalidateSize(); return paintMap(); }
   map = L.map('map', { scrollWheelZoom: false }).setView([37.5, 127], 10);
   L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 18, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors' }).addTo(map);
-  fetch('gu-geo.json?v=9cc39d10').then(r => r.json()).then(g => {
+  fetch('gu-geo.json?v=8f4c7db7').then(r => r.json()).then(g => {
     guLayer = L.geoJSON(g, { onEachFeature: (f, l) => l.on('click', () => pick({ cd: f.properties.cd, s: null })) }).addTo(map);
     dotLayer = L.layerGroup().addTo(map); map.on('zoomend', paintMap); map.fitBounds(guLayer.getBounds(), { padding: [4, 4] }); paintMap(); });
 }
@@ -341,7 +344,7 @@ async function pick(c) {
 // 찾기: 지역 + 단지 한 칸
 const norm = t => t.replace(/\s|아파트/g, '').toLowerCase();
 let hits = [], sel = -1, idxP = null;
-const loadIndex = () => idxP || (idxP = fetch('apt-index.json?v=9cc39d10').then(r => r.json()).then(l => { IDX = {}; for (const [q, n, d, g, b] of l) IDX[q] = { n, d, g, p: b ? 1 : 0 }; }));
+const loadIndex = () => idxP || (idxP = fetch('apt-index.json?v=8f4c7db7').then(r => r.json()).then(l => { IDX = {}; for (const [q, n, d, g, b] of l) IDX[q] = { n, d, g, p: b ? 1 : 0 }; }));
 function suggest() {
   const v = norm($('q').value); sel = -1; hits = [];
   if (v && !IDX) loadIndex().then(suggest);
@@ -367,7 +370,7 @@ $('sugg').addEventListener('click', e => { const li = e.target.closest('li[data-
 document.addEventListener('click', e => { if (!e.target.closest('.search')) { $('sugg').innerHTML = ''; $('q').setAttribute('aria-expanded', false); } });
 
 const radio = (id, fn) => document.querySelectorAll(`#${id} button`).forEach(b => b.addEventListener('click', () => { document.querySelectorAll(`#${id} button`).forEach(x => x.setAttribute('aria-checked', x === b)); fn(); }));
-fetch('data.json?v=9cc39d10').then(r => r.json()).then(d => {
+fetch('data.json?v=8f4c7db7').then(r => r.json()).then(d => {
   D = d;
   document.querySelectorAll('#sido button').forEach(b => { if (!Object.keys(d.gu).some(c => sidoOf(c) === b.dataset.v)) b.hidden = true; });
   if ([...document.querySelectorAll('#sido button')].filter(b => !b.hidden).length < 2) $('sido').dataset.one = 1;
