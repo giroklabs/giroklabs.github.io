@@ -37,6 +37,10 @@
   function forward(P0, J0, H, r, d, gr, jg) { const n = H * 4 + 1, p = [], j = [];
     for (let k = 0; k < n; k++) { p.push(P0 * Math.pow(1 + gr, k / 4)); j.push(J0 * Math.pow(1 + jg, k / 4)); }
     return diff({ quarters: Array(n) }, { p, j }, 0, H, r, d); }
+  // 시나리오(2026-12-22): pm(k) = k분기 뒤 집값 배수, r·d는 숫자 또는 분기 배열. 2022년처럼 = 1년 안에 25% 내리고 금리 2%p 오름
+  function forwardPath(P0, J0, H, r, d, pm, jg) { const n = H * 4 + 1, p = [], j = [];
+    for (let k = 0; k < n; k++) { p.push(P0 * pm(k)); j.push(J0 * Math.pow(1 + jg, k / 4)); }
+    return diff({ quarters: Array(n) }, { p, j }, 0, H, r, d); }
   // 손익분기 상승률: 산 쪽 재산이 전세 쪽과 같아지는 집값 연 상승률(이분법, −20%~30%). 계산이 안 되면 null
   function breakeven(P0, J0, H, r, d, jg) { let lo = -0.2, hi = 0.3; const f = g => forward(P0, J0, H, r, d, g, jg);
     const fh = f(hi); if (fh == null || fh < 0) return null; if (f(lo) > 0) return lo;
@@ -60,5 +64,5 @@
   const won = v => { const a = Math.abs(v), sg = v < 0 ? '−' : '+'; return a >= 10000 ? `${sg}${(a / 10000).toFixed(1)}억` : `${sg}${Math.round(a).toLocaleString('ko-KR')}만`; };
   const ql = ym => `${ym.slice(0, 4)}년 ${Math.ceil(+ym.slice(4) / 3)}분기`;
   const side = v => v >= 0 ? `산 쪽 ${won(v).slice(1)}` : `전세 쪽 ${won(v).slice(1)}`;
-  root.JV = { diff, series, seriesG, aptG, forward, breakeven, riseFreq, nowCase, lastOf, BAND, median, summary, won, ql, side };
+  root.JV = { diff, series, seriesG, aptG, forward, forwardPath, breakeven, riseFreq, nowCase, lastOf, BAND, median, summary, won, ql, side };
 })(typeof window !== 'undefined' ? window : globalThis);
