@@ -72,6 +72,12 @@
   .meter .row b { font-variant-numeric:tabular-nums; white-space:nowrap; }
   .meter .track { height:8px; background:var(--track); border-radius:4px; margin:6px 0 2px; overflow:hidden; }
   .meter .fill { height:100%; background:var(--buy); border-radius:4px; }
+  .ask { font-size:1.25rem; line-height:1.4; font-weight:700; letter-spacing:-.01em; margin:6px 0 12px; }
+  .ask b { font-size:1.75rem; font-variant-numeric:tabular-nums; }
+  .two { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+  .two div { background:var(--track); border-radius:12px; padding:12px; display:flex; flex-direction:column; gap:2px; }
+  .two span { font-size:.8125rem; color:var(--label-2); } .two b { font-size:1.0625rem; }
+  .hist { font-size:.9375rem; margin:14px 0 0; padding-top:12px; border-top:.5px solid var(--sep); }
   .warn { font-size:.8125rem; color:var(--label-2); margin:4px 0 0; }
   .warn.on { color:var(--buy); font-weight:600; }
   table { width:100%; border-collapse:collapse; font-size:.9375rem; font-variant-numeric:tabular-nums; }
@@ -90,6 +96,7 @@
   .legend i:first-child { margin-left:0; }
   #map { height:420px; border-radius:12px; margin-top:12px; background:var(--track); z-index:0; }
   @media (max-width:520px){ #map { height:360px; } .big { font-size:2.75rem; } }
+  .leadMore { margin:-12px 0 18px; } .leadMore summary { min-height:32px; } .leadMore p { margin:4px 0 0; }
   .foot { font-size:.75rem; color:var(--label-2); margin:20px 4px 0; }
 </style>
 </head>
@@ -97,7 +104,8 @@
 <main>
   <p class="eyebrow">강남구 도곡동 아파트 실거래가로 본</p>
   <h1>대림,<br>전세였다면 vs 샀다면.</h1>
-  <p class="lead">대림(1992년 준공)에서 전용 84㎡ 한 채를 2011년부터 해마다 시작해 4년씩 살았다고 치면 5번 중 3번은 <b>집을 산 쪽</b>이 4년 뒤 재산이 더 많았습니다(대출 금리 4%·예금 금리 3% 기준). 산 쪽은 2016년에 시작했을 때 재산이 8.4억 더 많아 가장 크게 앞섰고 전세 쪽은 2020년에 시작했을 때 재산이 1.1억 더 많아 가장 크게 앞섰습니다. 앞으로를 맞히는 계산이 아니라 지나간 결과입니다.</p>
+  <p class="lead">4년씩 살았다면 5번 중 3번은 <b>집을 산 쪽</b>이 4년 뒤 재산이 더 많았습니다.</p>
+  <details class="leadMore"><summary>자세히</summary><p>대림(1992년 준공)에서 전용 84㎡ 한 채를 2011년부터 해마다 시작해 4년씩 살았다고 치면 5번 중 3번은 <b>집을 산 쪽</b>이 4년 뒤 재산이 더 많았습니다(대출 금리 4%·예금 금리 3% 기준). 산 쪽은 2016년에 시작했을 때 재산이 8.4억 더 많아 가장 크게 앞섰고 전세 쪽은 2020년에 시작했을 때 재산이 1.1억 더 많아 가장 크게 앞섰습니다. 앞으로를 맞히는 계산이 아니라 지나간 결과입니다.</p></details>
 
   <div class="search">
     <input id="q" type="search" placeholder="동네나 아파트 이름 (예: 송파, 헬리오시티)" autocomplete="off" role="combobox" aria-label="지역이나 아파트 단지 이름" aria-expanded="false" aria-controls="sugg" aria-autocomplete="list">
@@ -128,10 +136,12 @@
   <!-- 지금 사면 -->
   <section class="card" role="tabpanel" id="p-now" aria-labelledby="t-now" aria-live="polite">
     <p class="sub" id="nowLabel"></p>
-    <p class="big b" id="nowBig"></p>
-    <p class="verdict" id="nowVerdict"></p>
-    <div class="meter" id="mAll"></div>
-    <div class="meter" id="mSim"></div>
+    <p class="ask" id="nowAsk"></p>
+    <div class="two" id="nowTwo">
+      <div><span>더 오른다고 보면</span><b class="b">집을 사는 쪽</b><span>재산이 더 많아집니다</span></div>
+      <div><span>그만큼 안 오른다고 보면</span><b class="r">전세로 사는 쪽</b><span>재산이 더 많아집니다</span></div>
+    </div>
+    <p class="hist" id="nowHist"></p>
     <p class="warn" id="nowWarn"></p>
     <table class="scen" style="margin-top:14px"><thead><tr><th id="scenHead">집값이</th><th></th></tr></thead><tbody id="scen"></tbody></table>
     <p class="tiny" style="margin:8px 0 0">재산은 산 쪽이 집값에서 남은 대출을 뺀 돈, 전세 쪽이 돌려받는 보증금입니다. 두 쪽 모두 낸 이자·세금·중개비를 뺐습니다.</p>
@@ -194,8 +204,8 @@
   </ul></section>
   <p class="foot" id="made"></p>
 </main>
-<script src="calc.js?v=5c8cb8bc"></script>
-<script src="vendor/leaflet/leaflet.js?v=5c8cb8bc"></script>
+<script src="calc.js?v=9cc39d10"></script>
+<script src="vendor/leaflet/leaflet.js?v=9cc39d10"></script>
 <script>
 const $ = id => document.getElementById(id);
 const { won, median } = JV;
@@ -203,7 +213,7 @@ let D, A = null, IDX = null, cur = { cd: '11680', s: null }, APTS = [], tab = 'n
 const loaded = {};
 const info = q => (A && A.a[q]) || (IDX && IDX[q]) || null;
 function loadRegion(cd) {
-  return loaded[cd] || (loaded[cd] = fetch(`apt/${cd}.json?v=5c8cb8bc`).then(r => r.ok ? r.json() : { a: {} }).then(x => {
+  return loaded[cd] || (loaded[cd] = fetch(`apt/${cd}.json?v=9cc39d10`).then(r => r.ok ? r.json() : { a: {} }).then(x => {
     if (!A) A = { years: x.years, qi: x.qi, a: {} };
     Object.assign(A.a, x.a); APTS = Object.entries(A.a).filter(([, o]) => o.p); }).catch(() => {}));
 }
@@ -229,20 +239,22 @@ const meter = (label, w, t, pct) => `<div class="row"><span>${label}</span><b>${
 
 function drawNow(o) {
   const src = o ? A && A.a[cur.s] : D.gu[cur.cd];
-  const v = src && src.p ? (o ? aptNowOf(cur.s) : guNowOf(cur.cd)) : null, x = X();
-  if (!v || v.be == null) { $('nowLabel').textContent = ''; $('nowBig').textContent = ''; $('nowVerdict').textContent = o && !o.p ? '이 단지는 거래가 적어 계산할 수 없습니다. 지역 전체로 보세요.' : '이 조건에서는 계산할 수 없습니다.'; ['mAll', 'mSim', 'scen'].forEach(k => $(k).innerHTML = ''); $('nowWarn').textContent = ''; return; }
-  $('nowLabel').textContent = `지금 매매 ${(v.P0 / 10000).toFixed(1)}억 · 전세 ${(v.J0 / 10000).toFixed(1)}억에 사서 ${H()}년 산다면, 집값이 해마다`;
-  $('nowBig').textContent = pc(v.be);
-  $('nowVerdict').innerHTML = '보다 더 올라야 <span class="b">집을 산 쪽</span> 재산이 더 많아집니다';
-  $('mAll').innerHTML = v.t ? meter(`${x.from > 2011 ? x.from + '년부터 ' : ''}과거에 그만큼 오른 때`, v.w, v.t, v.pct) : '';
-  $('mSim').innerHTML = v.sim.t ? meter(`전세가율이 지금(${p0(v.jr)})과 비슷했던 때만`, v.sim.w, v.sim.t, v.sim.pct) : '';
-  const out = v.jr < v.jrMin - 0.005 ? `지금 전세가율 ${p0(v.jr)}는 과거 가장 낮았던 ${p0(v.jrMin)}보다 낮습니다. 과거에 이런 때는 없었습니다.`
-    : v.jr > v.jrMax + 0.005 ? `지금 전세가율 ${p0(v.jr)}는 과거 가장 높았던 ${p0(v.jrMax)}보다 높습니다. 과거에 이런 때는 없었습니다.` : '';
-  $('nowWarn').textContent = out || (v.t < 5 || (v.sim.t && v.sim.t < 5) ? '횟수가 5번이 안 돼 참고만 하세요.' : '');
+  const v = src && src.p ? (o ? aptNowOf(cur.s) : guNowOf(cur.cd)) : null, x = X(), h = H();
+  const off = !v || v.be == null; $('nowTwo').hidden = off;
+  if (off) { $('nowLabel').textContent = ''; $('nowAsk').textContent = o && !o.p ? '이 단지는 거래가 적어 계산할 수 없습니다. 지역 전체로 보세요.' : '이 조건에서는 계산할 수 없습니다.'; ['nowHist', 'scen'].forEach(k => $(k).innerHTML = ''); $('nowWarn').textContent = ''; return; }
+  $('nowLabel').textContent = `지금 매매 ${(v.P0 / 10000).toFixed(1)}억 · 전세 ${(v.J0 / 10000).toFixed(1)}억으로 ${h}년 산다면`;
+  $('nowAsk').innerHTML = `앞으로 ${h}년, 집값이 해마다 <b class="b">${pc(v.be)}</b>보다 더 오를까요?`;
+  const few = v.t < 5;
+  $('nowHist').innerHTML = !v.t ? '과거에는 비교할 만큼 긴 기간이 없습니다.'
+    : `참고로 과거 ${o ? '이 단지' : '이 지역'}에서 ${h}년 동안 그만큼 오른 때는 <b>${v.t}번 중 ${v.w}번${few ? '' : `(${v.pct}%)`}</b>이었습니다.`
+      + (v.sim.t && v.sim.t !== v.t ? ` 전세가율이 지금(${p0(v.jr)})과 비슷했던 때만 보면 <b>${v.sim.t}번 중 ${v.sim.w}번</b>입니다.` : '');
+  const out = v.jr < v.jrMin - 0.02 ? `지금 전세가율 ${p0(v.jr)}는 과거 가장 낮았던 ${p0(v.jrMin)}보다 낮습니다. 과거에 이런 때는 없었습니다.`
+    : v.jr > v.jrMax + 0.02 ? `지금 전세가율 ${p0(v.jr)}는 과거 가장 높았던 ${p0(v.jrMax)}보다 높습니다. 과거에 이런 때는 없었습니다.` : '';
+  $('nowWarn').textContent = out || (few || (v.sim.t && v.sim.t < 5) ? '횟수가 5번이 안 돼 참고만 하세요.' : '');
   $('nowWarn').className = 'warn' + (out ? ' on' : '');
-  $('scenHead').textContent = `${H()}년 뒤, 집값이`;
+  $('scenHead').textContent = `${h}년 뒤 재산 차이 · 집값이`;
   $('scen').innerHTML = [['그대로면', 0], ['해마다 3% 오르면', .03], ['4년 안에 10% 내리면', Math.pow(.9, 1 / 4) - 1], [`내 예상(해마다 ${pc(x.my)})이면`, x.my]]
-    .map(([k, g]) => { const f = JV.forward(v.P0, v.J0, H(), R(), S(), g, x.jg); return `<tr><td>${k}</td><td class="${f >= 0 ? 'b' : 'r'}">${JV.side(f)} 더 많음</td></tr>`; }).join('');
+    .map(([k, g]) => { const f = JV.forward(v.P0, v.J0, h, R(), S(), g, x.jg); return `<tr><td>${k}</td><td class="${f >= 0 ? 'b' : 'r'}">${JV.side(f)} 더 많음</td></tr>`; }).join('');
 }
 
 function drawPast(o) {
@@ -288,7 +300,7 @@ function initMap() {
   if (map) { map.invalidateSize(); return paintMap(); }
   map = L.map('map', { scrollWheelZoom: false }).setView([37.5, 127], 10);
   L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 18, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors' }).addTo(map);
-  fetch('gu-geo.json?v=5c8cb8bc').then(r => r.json()).then(g => {
+  fetch('gu-geo.json?v=9cc39d10').then(r => r.json()).then(g => {
     guLayer = L.geoJSON(g, { onEachFeature: (f, l) => l.on('click', () => pick({ cd: f.properties.cd, s: null })) }).addTo(map);
     dotLayer = L.layerGroup().addTo(map); map.on('zoomend', paintMap); map.fitBounds(guLayer.getBounds(), { padding: [4, 4] }); paintMap(); });
 }
@@ -329,7 +341,7 @@ async function pick(c) {
 // 찾기: 지역 + 단지 한 칸
 const norm = t => t.replace(/\s|아파트/g, '').toLowerCase();
 let hits = [], sel = -1, idxP = null;
-const loadIndex = () => idxP || (idxP = fetch('apt-index.json?v=5c8cb8bc').then(r => r.json()).then(l => { IDX = {}; for (const [q, n, d, g, b] of l) IDX[q] = { n, d, g, p: b ? 1 : 0 }; }));
+const loadIndex = () => idxP || (idxP = fetch('apt-index.json?v=9cc39d10').then(r => r.json()).then(l => { IDX = {}; for (const [q, n, d, g, b] of l) IDX[q] = { n, d, g, p: b ? 1 : 0 }; }));
 function suggest() {
   const v = norm($('q').value); sel = -1; hits = [];
   if (v && !IDX) loadIndex().then(suggest);
@@ -355,7 +367,7 @@ $('sugg').addEventListener('click', e => { const li = e.target.closest('li[data-
 document.addEventListener('click', e => { if (!e.target.closest('.search')) { $('sugg').innerHTML = ''; $('q').setAttribute('aria-expanded', false); } });
 
 const radio = (id, fn) => document.querySelectorAll(`#${id} button`).forEach(b => b.addEventListener('click', () => { document.querySelectorAll(`#${id} button`).forEach(x => x.setAttribute('aria-checked', x === b)); fn(); }));
-fetch('data.json?v=5c8cb8bc').then(r => r.json()).then(d => {
+fetch('data.json?v=9cc39d10').then(r => r.json()).then(d => {
   D = d;
   document.querySelectorAll('#sido button').forEach(b => { if (!Object.keys(d.gu).some(c => sidoOf(c) === b.dataset.v)) b.hidden = true; });
   if ([...document.querySelectorAll('#sido button')].filter(b => !b.hidden).length < 2) $('sido').dataset.one = 1;
