@@ -202,6 +202,8 @@
     .row2 select { padding: 7px 8px; font-size: 13px; }
     #map { height: 58vh; }
   }
+  /* iOS는 16px보다 작은 입력칸·고르기 칸을 누르면 화면을 확대함 → 휴대폰에서는 16px */
+  @media (pointer: coarse), (max-width: 720px) { .searchbox input, .row2 select { font-size: 16px; } }
 </style>
 <script>if (/[?&]from=app(&|$)/.test(location.search)) document.documentElement.classList.add("in-app");</script>
 <style>.in-app .app-band, .in-app .app-card, .in-app .app-cta, .in-app .app-link { display: none !important; }</style>
