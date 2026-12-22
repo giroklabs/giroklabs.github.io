@@ -186,6 +186,7 @@
   .ac-head b { font-size: 13px; }
   .ac-body { margin-top: 8px; gap: 10px; }
   .ac-qr span { display: none; }
+  header, .app-band, #sidebar, .sheet, .suggest, .app-cta { word-break: keep-all; overflow-wrap: anywhere; }
   @media (max-width: 720px) {
     #wrap { height: auto; }
     #sidebar { display: contents; }
@@ -944,10 +945,10 @@ function renderList() {
   list.innerHTML = "";
   const idle = QUERY === "" && REGION === "all" && activeBands.size === BANDS.length && !SHOW_ALL;
   if (idle) {
-    countEl.innerHTML = "<p style='font-size:13px;color:#555'>전체 " + VENUES.length + "곳 · 지역을 고르거나 이름을 검색하면 여기에 목록이 나와요</p>";
+    countEl.innerHTML = "";
     const g = document.createElement("div");
     g.className = "guide";
-    g.innerHTML = "<b>예식장 이름을 검색해 보세요</b><br>예: 더컨벤션 · 웨딩시그니처 · ㄷㅋㅂㅅ(초성 검색)<br>식대 낮은 순으로 전체를 보려면 아래 버튼을 눌러 주세요.";
+    g.innerHTML = "<b>예식장 이름을 검색해 보세요</b><br>초성으로도 찾아요 (예: ㄷㅋㅂㅅ)<br>지역을 고르면 그 지역 목록이 나와요";
     const btn = document.createElement("button");
     btn.type = "button";
     btn.className = "btn-small";
