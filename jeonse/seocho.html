@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>서초구 전세 vs 매매 비교 — 실거래가로 본 과거 결과</title>
-<meta name="description" content="서초구 아파트(84㎡)를 2011년부터 4년씩 살았다면, 43번 중 40번은 산 쪽이 더 남았습니다. 보통 차이 +4.4억. 대출 금리·기간을 바꿔 계산해 보세요.">
+<meta name="description" content="서초구 아파트(84㎡)를 2011년부터 4년씩 살았다면 43번 중 40번은 집을 산 쪽이 더 남았습니다. 보통은 산 쪽 4.4억 더 남았습니다. 대출 금리·기간을 바꿔 계산해 보세요.">
 <link rel="canonical" href="https://giroklabs.github.io/jeonse/seocho.html">
 <meta property="og:title" content="서초구 전세 vs 매매 비교 — 실거래가로 본 과거 결과">
-<meta property="og:description" content="서초구 아파트(84㎡)를 2011년부터 4년씩 살았다면, 43번 중 40번은 산 쪽이 더 남았습니다. 보통 차이 +4.4억. 대출 금리·기간을 바꿔 계산해 보세요.">
+<meta property="og:description" content="서초구 아파트(84㎡)를 2011년부터 4년씩 살았다면 43번 중 40번은 집을 산 쪽이 더 남았습니다. 보통은 산 쪽 4.4억 더 남았습니다. 대출 금리·기간을 바꿔 계산해 보세요.">
 <meta property="og:url" content="https://giroklabs.github.io/jeonse/seocho.html">
 <meta property="og:type" content="website">
 <style>
@@ -65,7 +65,7 @@
 <main>
   <p class="eyebrow">서초구 아파트 실거래가로 본</p>
   <h1>서초구,<br>전세였다면 vs 샀다면.</h1>
-  <p class="lead">서초구에서 전용 84㎡ 아파트를 11년 1분기부터 분기마다 시작해 4년씩 살았다고 치면, 43번 중 93%는 <b>산 쪽</b>이 더 남았습니다(대출 4%·예금 3% 기준). 산 쪽이 가장 나았던 때는 18년 1분기 시작(+16.4억), 전세 쪽이 가장 나았던 때는 21년 3분기 시작(−5.9억)입니다. 앞으로를 맞히는 계산이 아니라 지나간 결과입니다.</p>
+  <p class="lead">서초구에서 전용 84㎡ 아파트를 2011년 1분기부터 분기마다 시작해 4년씩 살았다고 치면 43번 중 93%는 <b>집을 산 쪽</b>이 더 남았습니다(대출 금리 4%·예금 금리 3% 기준). 산 쪽은 2018년 1분기에 시작했을 때 16.4억 더 남아 가장 나았고, 전세 쪽은 2021년 3분기에 시작했을 때 5.9억 더 남아 가장 나았습니다. 앞으로를 맞히는 계산이 아니라 지나간 결과입니다.</p>
 
   <p class="group-title">조건</p>
   <section class="card">
@@ -79,6 +79,7 @@
     <div class="field"><label for="rate">대출 금리</label><span><input id="rate" type="number" inputmode="decimal" step="0.1" value="4.0"> %</span></div>
     <div class="field"><label for="save">예금 금리</label><span><input id="save" type="number" inputmode="decimal" step="0.1" value="3.0"> %</span></div>
   </section>
+  <p class="foot">예금 금리는 이자·세금으로 나간 돈을 안 썼다면 예금으로 얼마나 불었을지 셈할 때 씁니다.</p>
 
   <p class="group-title">결과</p>
   <section class="card hero" aria-live="polite">
@@ -87,32 +88,32 @@
     <p class="verdict" id="verdict"></p>
     <p class="sub" id="verdictSub"></p>
     <div class="stats">
-      <div class="stat"><span>보통 차이</span><b id="sMed"></b></div>
-      <div class="stat"><span>매수가 가장 나았던 때</span><b id="sBest"></b></div>
-      <div class="stat"><span>전세가 가장 나았던 때</span><b id="sWorst"></b></div>
+      <div class="stat"><span>보통은 이만큼 더 남음</span><b id="sMed"></b></div>
+      <div class="stat"><span>산 쪽이 가장 많이 남은 때</span><b id="sBest"></b></div>
+      <div class="stat"><span>전세 쪽이 가장 많이 남은 때</span><b id="sWorst"></b></div>
     </div>
   </section>
 
-  <p class="group-title">시작 시점별 (전용 84㎡ 한 채)</p>
+  <p class="group-title">언제 시작했느냐에 따라 · 전용 84㎡(34평형) 한 채</p>
   <section class="card">
     <svg id="chart" viewBox="0 0 700 260" role="img" aria-label="시작 분기별 매수와 전세 차이 막대그래프"></svg>
     <div class="legend"><i style="background:var(--buy)"></i>산 쪽이 더 남음<i style="background:var(--rent)"></i>전세 쪽이 더 남음</div>
   </section>
 
-  <p class="group-title">서울 25개 구 (누르면 그 구로)</p>
+  <p class="group-title">서울 25개 구 비교 · 누르면 그 구를 봅니다</p>
   <section class="card">
-    <table><thead><tr><th>구</th><th>산 쪽이 나았던 비율</th><th>보통 차이</th><th>지금 매매 / 전세</th></tr></thead><tbody id="tbl"></tbody></table>
+    <table><thead><tr><th>구</th><th>산 쪽이 나았던 비율</th><th>보통 더 남은 쪽</th><th>최근 매매 / 전세</th></tr></thead><tbody id="tbl"></tbody></table>
   </section>
 
   <p class="group-title">어떻게 계산했나</p>
   <section class="card note">
     <ul>
-      <li>자료: 국토교통부 아파트 매매·전월세 실거래가(공공데이터포털). 분기 끝 달(3·6·9·12월) 거래 중 전용 60~85㎡만 골라 84㎡로 환산한 <b>구 전체 중간값</b>입니다. 단지마다 결과는 다릅니다.</li>
-      <li>같은 돈으로 시작합니다. 전세 보증금만큼 가진 사람이 그 돈으로 전세를 살거나, 모자란 만큼(매매가−전세가) 대출받아 삽니다.</li>
-      <li>사는 쪽 비용: 대출 이자, 취득세 1.1%, 중개비 사고팔 때 0.4%씩, 보유세 매년 집값의 0.2%.</li>
-      <li>전세 쪽 비용: 2년마다 그때 시세로 다시 계약하고, 오른 보증금은 같은 금리로 대출, 중개비 0.3%씩.</li>
-      <li>해마다 낸 비용은 안 썼다면 예금 금리로 불었을 돈으로 쳐서 뺍니다.</li>
-      <li>양도세·대출 한도(LTV·DSR)·갱신 5% 상한·관리비·수리비는 넣지 않았습니다. 투자 권유가 아니며, 결정은 본인 조건으로 다시 확인하세요.</li>
+      <li>자료: 국토교통부 아파트 매매·전월세 실거래가(공공데이터포털). 3·6·9·12월 거래 중 전용 60~85㎡만 골라 84㎡로 환산한 <b>구 전체 중간값</b>이라, 단지마다 결과는 다릅니다.</li>
+      <li>두 사람 모두 전세 보증금만큼의 돈으로 시작합니다. 한 사람은 그 돈으로 전세를 얻고 다른 사람은 모자란 만큼(매매가−전세가) 대출받아 집을 삽니다.</li>
+      <li>산 쪽이 낸 돈: 대출 이자, 취득세 1.1%, 사고팔 때 중개비 0.4%씩, 해마다 보유세(집값의 0.2%).</li>
+      <li>전세 쪽이 낸 돈: 2년마다 그때 시세로 다시 계약하고 오른 보증금은 같은 금리로 대출받아 낸 이자, 계약할 때마다 중개비 0.3%.</li>
+      <li>낸 돈은 안 썼다면 예금으로 불었을 금액까지 쳐서 뺍니다. 끝에 남은 돈은 산 쪽이 집값−대출, 전세 쪽이 돌려받는 보증금입니다.</li>
+      <li>양도세, 대출 한도 규제, 재계약 때 보증금 5% 인상 상한, 관리비, 수리비는 넣지 않았습니다. 투자 권유가 아닙니다. 결정 전에는 본인 조건으로 다시 계산해 보세요.</li>
     </ul>
   </section>
 
@@ -135,7 +136,7 @@ const series = cd => JV.series(D, cd, yrs(), +$('rate').value / 100, +$('save').
 
 function draw() {
   const cd = $('gu').value, g = D.gu[cd], s = series(cd), H = yrs();
-  if (!s.length) { $('verdict').textContent = '자료가 모자랍니다.'; return; }
+  if (!s.length) { $('verdict').textContent = '이 구는 거래가 적어 계산할 수 없습니다.'; return; }
   const win = s.filter(x => x.v > 0).length, pct = Math.round(win / s.length * 100), med = median(s.map(x => x.v));
   const best = s.reduce((a, b) => b.v > a.v ? b : a), worst = s.reduce((a, b) => b.v < a.v ? b : a);
   const buyWins = pct >= 50;
@@ -143,16 +144,16 @@ function draw() {
   $('big').innerHTML = `${buyWins ? pct : 100 - pct}<small>%</small>`;
   $('big').style.color = buyWins ? 'var(--buy)' : 'var(--rent)';
   $('verdict').innerHTML = pct >= 50
-    ? `<span class="b">산 쪽이</span> 더 남았던 비율 · ${s.length}번 중 ${win}번`
-    : `<span class="r">전세 쪽이</span> 더 남았던 비율 · ${s.length}번 중 ${s.length - win}번`;
-  $('verdictSub').textContent = `${ql(s[0].ym)}부터 ${ql(s.at(-1).ym)}에 시작한 경우들입니다. 산 쪽이 나았던 때도 집값이 오른 시기에 몰려 있다는 점을 같이 보세요.`;
-  $('sMed').textContent = won(med); $('sBest').textContent = `${ql(best.ym)} ${won(best.v)}`; $('sWorst').textContent = worst.v < 0 ? `${ql(worst.ym)} ${won(worst.v)}` : '없음';
+    ? `${s.length}번 중 ${win}번은 <span class="b">집을 산 쪽</span>이 더 남았습니다`
+    : `${s.length}번 중 ${s.length - win}번은 <span class="r">전세로 산 쪽</span>이 더 남았습니다`;
+  $('verdictSub').textContent = `${ql(s[0].ym)}부터 ${ql(s.at(-1).ym)}까지 석 달마다 한 번씩 시작해 본 결과입니다. 이 기간은 서울 집값이 크게 오른 때라 산 쪽에 유리하게 나옵니다. 아래 그래프 오른쪽, 최근에 시작한 경우를 꼭 같이 보세요.`;
+  $('sMed').textContent = JV.side(med); $('sBest').textContent = best.v > 0 ? `${ql(best.ym)} 시작 · ${won(best.v).slice(1)}` : '없음'; $('sWorst').textContent = worst.v < 0 ? `${ql(worst.ym)} 시작 · ${won(worst.v).slice(1)}` : '없음';
   // 막대
   const W = 700, Hh = 260, pad = 70, max = Math.max(...s.map(x => Math.abs(x.v))) || 1, bw = (W - pad) / s.length;
   const y0 = (Hh - 24) / 2, k = ((Hh - 24) / 2 - 14) / max;
   let svg = `<line x1="${pad}" x2="${W}" y1="${y0}" y2="${y0}" stroke="var(--axis)"/>`;
   svg += `<text x="${pad-4}" y="22" font-size="20" text-anchor="end" fill="currentColor" opacity=".6">${won(max)}</text><text x="${pad-4}" y="${Hh-6}" font-size="20" text-anchor="end" fill="currentColor" opacity=".6">${won(-max)}</text>`;
-  s.forEach((x, i) => { const h = Math.abs(x.v) * k; svg += `<rect x="${pad + i*bw + 1}" y="${x.v > 0 ? y0 - h : y0}" width="${Math.max(bw - 2, 1)}" height="${h}" fill="${x.v > 0 ? 'var(--buy)' : 'var(--rent)'}"><title>${ql(x.ym)} 시작: ${won(x.v)}</title></rect>`;
+  s.forEach((x, i) => { const h = Math.abs(x.v) * k; svg += `<rect x="${pad + i*bw + 1}" y="${x.v > 0 ? y0 - h : y0}" width="${Math.max(bw - 2, 1)}" height="${h}" fill="${x.v > 0 ? 'var(--buy)' : 'var(--rent)'}"><title>${ql(x.ym)} 시작: ${JV.side(x.v)} 더 남음</title></rect>`;
     if (x.ym.endsWith("03") && +x.ym.slice(0,4) % 3 === 2) svg += `<text x="${pad + i*bw}" y="${Hh-2}" font-size="20" fill="currentColor" opacity=".6">${x.ym.slice(0,4)}</text>`; });
   $('chart').innerHTML = svg;
   // 표
@@ -160,13 +161,13 @@ function draw() {
   $('tbl').innerHTML = Object.entries(D.gu).map(([c, gg]) => { const t = series(c); const w = t.filter(x => x.v > 0).length;
     return { c, name: gg.name, pct: t.length ? Math.round(w / t.length * 100) : 0, med: median(t.map(x => x.v)), p: last(gg.p), j: last(gg.j) }; })
     .sort((a, b) => b.pct - a.pct || b.med - a.med)
-    .map(x => `<tr class="${x.c === cd ? 'on' : ''}" data-c="${x.c}"><td>${x.name}</td><td>${x.pct}%</td><td>${won(x.med)}</td><td>${(x.p/10000).toFixed(1)}억 / ${(x.j/10000).toFixed(1)}억</td></tr>`).join('');
+    .map(x => `<tr class="${x.c === cd ? 'on' : ''}" data-c="${x.c}"><td>${x.name}</td><td>${x.pct}%</td><td>${JV.side(x.med)}</td><td>${(x.p/10000).toFixed(1)}억 / ${(x.j/10000).toFixed(1)}억</td></tr>`).join('');
 }
 fetch('data.json').then(r => r.json()).then(d => {
   D = d;
   $('gu').innerHTML = Object.entries(d.gu).sort((a, b) => a[1].name.localeCompare(b[1].name, 'ko')).map(([c, g]) => `<option value="${c}">${g.name}</option>`).join('');
   $('gu').value = new URLSearchParams(location.search).get('gu') || document.documentElement.dataset.gu || '11680';
-  $('made').textContent = `자료 기준: ${ql(d.quarters[0])} ~ ${ql(d.quarters.at(-1))} · 만든 날 ${d.made}`;
+  $('made').textContent = `자료: ${ql(d.quarters[0])} ~ ${ql(d.quarters.at(-1))} 실거래 · ${d.made} 갱신`;
   ['gu','rate','save'].forEach(id => $(id).addEventListener('input', draw));
   document.querySelectorAll('#yrs button').forEach(b => b.addEventListener('click', () => { document.querySelectorAll('#yrs button').forEach(x => x.setAttribute('aria-checked', x === b)); draw(); }));
   $('tbl').addEventListener('click', e => { const tr = e.target.closest('tr[data-c]'); if (tr) { $('gu').value = tr.dataset.c; draw(); scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); } });

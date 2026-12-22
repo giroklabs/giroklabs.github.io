@@ -24,6 +24,7 @@
       best: s.reduce((a, b) => b.v > a.v ? b : a, s[0]), worst: s.reduce((a, b) => b.v < a.v ? b : a, s[0]) };
   }
   const won = v => { const a = Math.abs(v), sg = v < 0 ? '−' : '+'; return a >= 10000 ? `${sg}${(a / 10000).toFixed(1)}억` : `${sg}${Math.round(a).toLocaleString('ko-KR')}만`; };
-  const ql = ym => `${ym.slice(2, 4)}년 ${Math.ceil(+ym.slice(4) / 3)}분기`;
-  root.JV = { diff, series, median, summary, won, ql };
+  const ql = ym => `${ym.slice(0, 4)}년 ${Math.ceil(+ym.slice(4) / 3)}분기`;
+  const side = v => v >= 0 ? `산 쪽 ${won(v).slice(1)}` : `전세 쪽 ${won(v).slice(1)}`;
+  root.JV = { diff, series, median, summary, won, ql, side };
 })(typeof window !== 'undefined' ? window : globalThis);
