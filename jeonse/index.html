@@ -128,6 +128,7 @@
     <p class="big" id="nowBig" style="color:var(--buy)"></p>
     <p class="verdict" id="nowVerdict"></p>
     <p class="sub" id="nowSub"></p>
+    <p class="sub" id="nowSim" style="margin-top:8px"></p>
     <table id="nowTbl" style="margin-top:12px"><tbody></tbody></table>
     <p class="sub" id="nowFoot" style="margin-top:8px;font-size:.8125rem"></p>
     <div style="margin-top:8px">
@@ -151,8 +152,9 @@
 
   <p class="group-title" id="mapTitle">지도 · 누르면 그곳을 봅니다</p>
   <section class="card">
-    <div class="seg" role="radiogroup" aria-label="지도 보기" id="mapMode" style="grid-template-columns:1fr 1fr">
+    <div class="seg" role="radiogroup" aria-label="지도 보기" id="mapMode" style="grid-template-columns:1fr 1fr 1fr">
       <button role="radio" data-v="now" aria-checked="true">지금 산다면</button>
+      <button role="radio" data-v="sim" aria-checked="false">비슷한 때만</button>
       <button role="radio" data-v="past" aria-checked="false">과거 결과</button>
     </div>
     <div id="map" role="region" aria-label="수도권 지역과 큰 단지 지도"></div>
@@ -192,7 +194,7 @@
   </ul></section>
   <p class="foot" id="made"></p>
 </main>
-<script src="calc.js?v=500304b8"></script>
+<script src="calc.js?v=b92f13dd"></script>
 <script src="vendor/leaflet/leaflet.js"></script>
 <script>
 const $ = id => document.getElementById(id);
@@ -203,7 +205,7 @@ const info = q => (A && A.a[q]) || (IDX && IDX[q]) || null;
 const loaded = {};
 function loadRegion(cd) {
   if (loaded[cd]) return loaded[cd];
-  return loaded[cd] = fetch(`apt/${cd}.json?v=500304b8`).then(r => r.ok ? r.json() : { a: {} }).then(x => {
+  return loaded[cd] = fetch(`apt/${cd}.json?v=b92f13dd`).then(r => r.ok ? r.json() : { a: {} }).then(x => {
     if (!A) A = { years: x.years, qi: x.qi, rule: x.rule, a: {} };
     Object.assign(A.a, x.a); APTS = Object.entries(A.a).filter(([, o]) => o.p);
   }).catch(() => {});
@@ -220,16 +222,28 @@ let guPct = {}, aptPct = {}, guNow = {}, aptNow = {};
 const pc = v => `${v < 0 ? '−' : ''}${Math.abs(v * 100).toFixed(1)}%`;
 const NX = () => ({ jg: $('jg').value / 100, from: +$('from').value, my: $('my').value / 100 });
 const mapMode = () => document.querySelector('#mapMode [aria-checked="true"]').dataset.v;
+// 지금과 전세가율(전세÷매매)이 비슷했던 때만 본 결과 문구
+const p0 = x => `${Math.round(x * 100)}%`;
+function simText(v) {
+  if (!v.t) return '';
+  const out = v.jr < v.jrMin - 0.005 ? `지금 전세가율(전세 ÷ 매매) ${p0(v.jr)}는 비교한 과거에 가장 낮았던 ${p0(v.jrMin)}보다도 낮습니다. 과거에 이런 때는 없었습니다. `
+    : v.jr > v.jrMax + 0.005 ? `지금 전세가율(전세 ÷ 매매) ${p0(v.jr)}는 비교한 과거에 가장 높았던 ${p0(v.jrMax)}보다도 높습니다. 과거에 이런 때는 없었습니다. ` : '';
+  const band = `전세가율이 지금(${p0(v.jr)})과 ${Math.round(JV.BAND * 100)}%p 안쪽이던 때`;
+  const s = v.sim;
+  if (!s.t) return out + `${band}가 없어 따로 셀 수 없습니다.`;
+  return out + `${band}에 시작한 경우만 보면 ${s.t}번 중 ${s.w}번${s.t >= 5 ? `(${s.pct}%)이었습니다.` : '입니다. 횟수가 적어 참고만 하세요.'}`;
+}
 function drawNow(o, H) {
   const x = NX(); $('ojg').textContent = pc(x.jg); $('ofrom').textContent = `${x.from}년부터`; $('omy').textContent = pc(x.my);
   const src = o ? (A && A.a[cur.s]) : D.gu[cur.cd];
   const v = src && src.p ? JV.nowCase(D, src, !!o, H, rate(), save(), x.jg, x.from, A && A.years) : null;
   const when = o ? '2025년' : JV.ql(D.quarters.at(-1));
   $('nowLabel').textContent = v ? `${o ? o.n : D.gu[cur.cd].name} · 지금 매매 ${(v.P0 / 10000).toFixed(1)}억 / 전세 ${(v.J0 / 10000).toFixed(1)}억(84㎡, ${when} 기준)에 사서 ${H}년 산다면 집값이 해마다` : '';
-  if (!v || v.be == null) { $('nowBig').textContent = ''; $('nowVerdict').textContent = '이 조건에서는 계산할 수 없습니다.'; $('nowSub').textContent = ''; $('nowTbl').tBodies[0].innerHTML = ''; $('nowFoot').textContent = ''; return; }
+  if (!v || v.be == null) { $('nowBig').textContent = ''; $('nowVerdict').textContent = '이 조건에서는 계산할 수 없습니다.'; $('nowSub').textContent = ''; $('nowSim').textContent = ''; $('nowTbl').tBodies[0].innerHTML = ''; $('nowFoot').textContent = ''; return; }
   $('nowBig').textContent = pc(v.be);
   $('nowVerdict').innerHTML = '보다 더 올라야 <span class="b" style="color:var(--buy)">집을 산 쪽</span> 재산이 더 많아집니다';
   $('nowSub').textContent = v.t ? `${x.from}년부터 ${o ? '이 단지' : '이 지역'}에서 ${H}년 동안 집값이 해마다 ${pc(v.be)}보다 더 오른 때는 ${v.t}번 중 ${v.w}번(${v.pct}%)이었습니다. 앞으로도 그렇다는 뜻은 아닙니다.` : `${x.from}년부터는 ${H}년을 다 채운 과거 기간이 없어 비교할 수 없습니다.`;
+  $('nowSim').textContent = simText(v);
   $('nowTbl').tBodies[0].innerHTML = [['집값이 그대로', 0], ['해마다 3% 오름', .03], ['4년 안에 10% 내림', Math.pow(.9, 1 / 4) - 1], [`내 예상(해마다 ${pc(x.my)})`, x.my]]
     .map(([k, gr]) => { const f = JV.forward(v.P0, v.J0, H, rate(), save(), gr, x.jg); return `<tr><td>${k}</td><td class="${f >= 0 ? 'b' : 'r'}">${JV.side(f)} 더 많음</td></tr>`; }).join('');
   $('nowFoot').textContent = `${H}년 뒤 재산 차이 · 전세 보증금은 해마다 ${pc(x.jg)} 오른다고 놓음`;
@@ -297,7 +311,7 @@ function initMap() {
   if (map || !window.L) return;
   map = L.map('map', { scrollWheelZoom: false, attributionControl: true }).setView([37.45, 126.95], 9);
   L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 18, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors' }).addTo(map);
-  fetch('gu-geo.json?v=500304b8').then(r => r.json()).then(g => {
+  fetch('gu-geo.json?v=b92f13dd').then(r => r.json()).then(g => {
     guLayer = L.geoJSON(g, { onEachFeature: (f, l) => l.on('click', () => pick({ cd: f.properties.cd, s: null })) }).addTo(map);
     dotLayer = L.layerGroup().addTo(map); map.on('zoomend', paintMap); map.fitBounds(guLayer.getBounds(), { padding: [4, 4] }); paintMap();
   });
@@ -305,19 +319,21 @@ function initMap() {
 function paintMap() {
   if (!guLayer) return;
   const o = cur.s ? info(cur.s) : null, gcd = o ? o.g : cur.cd;
-  const now = mapMode() === 'now', H = yrs();
-  $('mapTitle').textContent = now ? `지도 · 지금 사서 ${H}년 산다면, 과거에 손익분기보다 더 오른 비율 · 누르면 그곳을 봅니다` : `지도 · 과거에 ${H}년 살았을 때 산 쪽 재산이 더 많았던 비율 · 누르면 그곳을 봅니다`;
-  $('legendHead').textContent = now ? '과거에 그만큼 오른 비율' : '산 쪽이 나았던 비율';
-  const gp = c => now ? (guNow[c] ? guNow[c].pct : null) : guPct[c];
+  const mm = mapMode(), now = mm !== 'past', sim = mm === 'sim', H = yrs();
+  const np = v => !v ? null : sim ? (v.sim.t >= 5 ? v.sim.pct : null) : v.pct;
+  $('mapTitle').textContent = sim ? `지도 · 지금 사서 ${H}년 산다면, 전세가율이 지금과 비슷했던 때만 본 비율(5번 미만이면 회색) · 누르면 그곳을 봅니다` : now ? `지도 · 지금 사서 ${H}년 산다면, 과거에 손익분기보다 더 오른 비율 · 누르면 그곳을 봅니다` : `지도 · 과거에 ${H}년 살았을 때 산 쪽 재산이 더 많았던 비율 · 누르면 그곳을 봅니다`;
+  $('legendHead').textContent = sim ? '비슷한 때 그만큼 오른 비율' : now ? '과거에 그만큼 오른 비율' : '산 쪽이 나았던 비율';
+  const gp = c => now ? np(guNow[c]) : guPct[c];
   guLayer.eachLayer(l => { const p = l.feature.properties, t = tint(gp(p.cd));
     l.setStyle({ color: p.cd === gcd ? css('--label') : '#ffffff', weight: p.cd === gcd ? 3 : 1, fillColor: t.c, fillOpacity: t.o });
-    l.bindTooltip(now ? `${p.name} · 손익분기 연 ${guNow[p.cd] ? pc(guNow[p.cd].be) : '—'}, 과거에 그만큼 오른 비율 ${gp(p.cd) ?? '—'}%` : `${p.name} · 산 쪽이 나았던 비율 ${guPct[p.cd] ?? '—'}%`, { sticky: true }); });
+    const gv = guNow[p.cd];
+    l.bindTooltip(now ? `${p.name} · 손익분기 연 ${gv ? pc(gv.be) : '—'}, 과거에 그만큼 오른 비율 ${gv?.pct ?? '—'}%, 비슷한 때만 ${gv ? `${gv.sim.w}/${gv.sim.t}번` : '—'}` : `${p.name} · 산 쪽이 나았던 비율 ${guPct[p.cd] ?? '—'}%`, { sticky: true }); });
   dotLayer.clearLayers();
   if (map.getZoom() < 12 && !o) return;
   for (const [q, a] of APTS) { if (!a.ll || (map.getZoom() < 13 && a.g !== gcd)) continue;
-    const m = aptPct[q], nw = aptNow[q], t = tint(now ? (nw ? nw.pct : null) : (m?.n ? m.pct : null)), on = q === cur.s;
+    const m = aptPct[q], nw = aptNow[q], t = tint(now ? np(nw) : (m?.n ? m.pct : null)), on = q === cur.s;
     L.circleMarker(a.ll, { radius: on ? 9 : 6, color: on ? css('--label') : '#ffffff', weight: on ? 3 : 1, fillColor: t.c, fillOpacity: .95 })
-      .bindTooltip(`${esc(a.n)} · ${now ? (nw && nw.pct != null ? `손익분기 연 ${pc(nw.be)}, 과거 ${nw.pct}%` : '자료 모자람') : (m?.n ? `산 쪽이 나았던 비율 ${m.pct}%` : '자료 모자람')}`).on('click', () => pick({ cd: a.g, s: q })).addTo(dotLayer); }
+      .bindTooltip(`${esc(a.n)} · ${now ? (nw && nw.pct != null ? `손익분기 연 ${pc(nw.be)}, 과거 ${nw.pct}%, 비슷한 때만 ${nw.sim.w}/${nw.sim.t}번` : '자료 모자람') : (m?.n ? `산 쪽이 나았던 비율 ${m.pct}%` : '자료 모자람')}`).on('click', () => pick({ cd: a.g, s: q })).addTo(dotLayer); }
 }
 
 function setSido(sd) { document.querySelectorAll('#sido button').forEach(x => x.setAttribute('aria-checked', x.dataset.v === sd)); }
@@ -346,7 +362,7 @@ function suggest() {
 function choose(i) { const h = hits[i]; if (!h) return; $('q').value = h.a.n; hits = []; $('sugg').innerHTML = ''; $('q').setAttribute('aria-expanded', false); pick({ cd: h.a.g, s: h.q }); }
 $('q').addEventListener('input', suggest);
 let idxP = null;
-function loadIndex() { return idxP || (idxP = fetch('apt-index.json?v=500304b8').then(r => r.json()).then(l => { IDX = {}; for (const [q, n, d, g, b] of l) IDX[q] = { n, d, g, p: b ? 1 : 0 }; })); }
+function loadIndex() { return idxP || (idxP = fetch('apt-index.json?v=b92f13dd').then(r => r.json()).then(l => { IDX = {}; for (const [q, n, d, g, b] of l) IDX[q] = { n, d, g, p: b ? 1 : 0 }; })); }
 $('q').addEventListener('focus', () => loadIndex().then(suggest), { once: true });
 $('q').addEventListener('keydown', e => {
   if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); if (!hits.length) return; sel = (sel + (e.key === 'ArrowDown' ? 1 : -1) + hits.length) % hits.length;
@@ -356,7 +372,7 @@ $('q').addEventListener('keydown', e => {
 });
 $('sugg').addEventListener('click', e => { const li = e.target.closest('li[data-i]'); if (li) choose(+li.dataset.i); });
 
-fetch('data.json?v=500304b8').then(r => r.json()).then(d => {
+fetch('data.json?v=b92f13dd').then(r => r.json()).then(d => {
   D = d;
   document.querySelectorAll('#sido button').forEach(b => { if (!Object.keys(d.gu).some(c => sidoOf(c) === b.dataset.v)) b.hidden = true; });
   if ([...document.querySelectorAll('#sido button')].filter(b => !b.hidden).length < 2) $('sido').hidden = true;

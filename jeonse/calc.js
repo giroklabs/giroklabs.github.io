@@ -46,9 +46,14 @@
     const P0 = lastOf(src.p), J0 = lastOf(src.j); if (!P0 || !J0) return null;
     const be = breakeven(P0, J0, H, r, d, jg); if (be == null) return { P0, J0, be: null };
     const ok = isApt ? (i => years[i] >= from) : (i => +D.quarters[i].slice(0, 4) >= from);
-    return { P0, J0, be, ...riseFreq(src.p, isApt ? 1 : 4, H, be, ok) }; }
+    // 지금과 전세가율(전세÷매매)이 BAND 안쪽이던 때에 시작한 경우만 따로 셈 + 지금 전세가율이 과거 범위 밖인지
+    const jr = J0 / P0, per = isApt ? 1 : 4, rs = [];
+    for (let i = 0; i + H * per < src.p.length; i++) if (src.p[i] && src.j[i] && src.p[i + H * per] && ok(i)) rs.push(src.j[i] / src.p[i]); // 결과가 나온 시작점만
+    const sim = riseFreq(src.p, per, H, be, i => ok(i) && src.j[i] && Math.abs(src.j[i] / src.p[i] - jr) <= BAND);
+    return { P0, J0, be, ...riseFreq(src.p, per, H, be, ok), jr, jrMin: rs.length ? Math.min(...rs) : null, jrMax: rs.length ? Math.max(...rs) : null, sim }; }
+  const BAND = 0.07; // 전세가율 ±7%p
   const won = v => { const a = Math.abs(v), sg = v < 0 ? '−' : '+'; return a >= 10000 ? `${sg}${(a / 10000).toFixed(1)}억` : `${sg}${Math.round(a).toLocaleString('ko-KR')}만`; };
   const ql = ym => `${ym.slice(0, 4)}년 ${Math.ceil(+ym.slice(4) / 3)}분기`;
   const side = v => v >= 0 ? `산 쪽 ${won(v).slice(1)}` : `전세 쪽 ${won(v).slice(1)}`;
-  root.JV = { diff, series, seriesG, aptG, forward, breakeven, riseFreq, nowCase, lastOf, median, summary, won, ql, side };
+  root.JV = { diff, series, seriesG, aptG, forward, breakeven, riseFreq, nowCase, lastOf, BAND, median, summary, won, ql, side };
 })(typeof window !== 'undefined' ? window : globalThis);
