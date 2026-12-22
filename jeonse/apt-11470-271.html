@@ -207,8 +207,8 @@
   </ul></section>
   <p class="foot" id="made"></p>
 </main>
-<script src="calc.js?v=8f4c7db7"></script>
-<script src="vendor/leaflet/leaflet.js?v=8f4c7db7"></script>
+<script src="calc.js?v=1bb25d48"></script>
+<script src="vendor/leaflet/leaflet.js?v=1bb25d48"></script>
 <script>
 const $ = id => document.getElementById(id);
 const { won, median } = JV;
@@ -216,7 +216,7 @@ let D, A = null, IDX = null, cur = { cd: '11680', s: null }, APTS = [], tab = 'n
 const loaded = {};
 const info = q => (A && A.a[q]) || (IDX && IDX[q]) || null;
 function loadRegion(cd) {
-  return loaded[cd] || (loaded[cd] = fetch(`apt/${cd}.json?v=8f4c7db7`).then(r => r.ok ? r.json() : { a: {} }).then(x => {
+  return loaded[cd] || (loaded[cd] = fetch(`apt/${cd}.json?v=1bb25d48`).then(r => r.ok ? r.json() : { a: {} }).then(x => {
     if (!A) A = { years: x.years, qi: x.qi, a: {} };
     Object.assign(A.a, x.a); APTS = Object.entries(A.a).filter(([, o]) => o.p); }).catch(() => {}));
 }
@@ -247,14 +247,15 @@ function drawNow(o) {
   if (off) { $('nowLabel').textContent = ''; $('nowAsk').textContent = o && !o.p ? '이 단지는 거래가 적어 계산할 수 없습니다. 지역 전체로 보세요.' : '이 조건에서는 계산할 수 없습니다.'; ['nowHist', 'scen'].forEach(k => $(k).innerHTML = ''); $('nowWarn').textContent = ''; return; }
   $('nowLabel').textContent = `지금 매매 ${(v.P0 / 10000).toFixed(1)}억 · 전세 ${(v.J0 / 10000).toFixed(1)}억으로 ${h}년 산다면`;
   $('nowAsk').innerHTML = `앞으로 ${h}년, 집값이 해마다 <b class="b">${pc(v.be)}</b>보다 더 오를까요?`;
-  const few = v.t < 5;
   $('nowHist').innerHTML = !v.t ? '과거에는 비교할 만큼 긴 기간이 없습니다.'
-    : `참고로 과거 ${o ? '이 단지' : '이 지역'}에서 ${h}년 동안 그만큼 오른 때는 <b>${v.t}번 중 ${v.w}번${few ? '' : `(${v.pct}%)`}</b>이었습니다.`
+    : `참고로 과거 ${o ? '이 단지' : '이 지역'}에서 ${h}년 동안 그만큼 오른 때는 <b>${v.t}번 중 ${v.w}번</b>이었습니다.`
       + (v.sim.t && v.sim.t !== v.t ? ` 전세가율이 지금(${p0(v.jr)})과 비슷했던 때만 보면 <b>${v.sim.t}번 중 ${v.sim.w}번</b>입니다.` : '');
   const out = v.jr < v.jrMin - 0.02 ? `지금 전세가율 ${p0(v.jr)}는 과거 가장 낮았던 ${p0(v.jrMin)}보다 낮습니다. 과거에 이런 때는 없었습니다.`
     : v.jr > v.jrMax + 0.02 ? `지금 전세가율 ${p0(v.jr)}는 과거 가장 높았던 ${p0(v.jrMax)}보다 높습니다. 과거에 이런 때는 없었습니다.` : '';
-  $('nowWarn').textContent = out || (few || (v.sim.t && v.sim.t < 5) ? '횟수가 5번이 안 돼 참고만 하세요.' : '');
-  $('nowWarn').className = 'warn' + (out ? ' on' : '');
+  // 예측 적중 시험(research/stress-2026-12-22.md): 과거 횟수는 높을수록 덜 맞았다 → 확률로 읽지 않게 늘 적는다
+  const miss = '이 횟수는 앞일을 맞히지 못했습니다. 오래 오른 뒤라 횟수가 가장 많았던 2021년에 서울에서 산 경우, 4년 뒤 산 쪽이 나았던 건 37%뿐이었습니다.';
+  $('nowWarn').textContent = [out, miss].filter(Boolean).join(' ');
+  $('nowWarn').className = 'warn on';
   $('scenHead').textContent = `${h}년 뒤 재산 차이 · 집값이`;
   $('scen').innerHTML = [['그대로면', 0], ['해마다 3% 오르면', .03], ['4년 안에 10% 내리면', Math.pow(.9, 1 / 4) - 1], [`내 예상(해마다 ${pc(x.my)})이면`, x.my]]
     .map(([k, g]) => { const f = JV.forward(v.P0, v.J0, h, R(), S(), g, x.jg); return `<tr><td>${k}</td><td class="${f >= 0 ? 'b' : 'r'}">${JV.side(f)} 더 많음</td></tr>`; }).join('');
@@ -303,7 +304,7 @@ function initMap() {
   if (map) { map.invalidateSize(); return paintMap(); }
   map = L.map('map', { scrollWheelZoom: false }).setView([37.5, 127], 10);
   L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 18, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors' }).addTo(map);
-  fetch('gu-geo.json?v=8f4c7db7').then(r => r.json()).then(g => {
+  fetch('gu-geo.json?v=1bb25d48').then(r => r.json()).then(g => {
     guLayer = L.geoJSON(g, { onEachFeature: (f, l) => l.on('click', () => pick({ cd: f.properties.cd, s: null })) }).addTo(map);
     dotLayer = L.layerGroup().addTo(map); map.on('zoomend', paintMap); map.fitBounds(guLayer.getBounds(), { padding: [4, 4] }); paintMap(); });
 }
@@ -344,7 +345,7 @@ async function pick(c) {
 // 찾기: 지역 + 단지 한 칸
 const norm = t => t.replace(/\s|아파트/g, '').toLowerCase();
 let hits = [], sel = -1, idxP = null;
-const loadIndex = () => idxP || (idxP = fetch('apt-index.json?v=8f4c7db7').then(r => r.json()).then(l => { IDX = {}; for (const [q, n, d, g, b] of l) IDX[q] = { n, d, g, p: b ? 1 : 0 }; }));
+const loadIndex = () => idxP || (idxP = fetch('apt-index.json?v=1bb25d48').then(r => r.json()).then(l => { IDX = {}; for (const [q, n, d, g, b] of l) IDX[q] = { n, d, g, p: b ? 1 : 0 }; }));
 function suggest() {
   const v = norm($('q').value); sel = -1; hits = [];
   if (v && !IDX) loadIndex().then(suggest);
@@ -370,7 +371,7 @@ $('sugg').addEventListener('click', e => { const li = e.target.closest('li[data-
 document.addEventListener('click', e => { if (!e.target.closest('.search')) { $('sugg').innerHTML = ''; $('q').setAttribute('aria-expanded', false); } });
 
 const radio = (id, fn) => document.querySelectorAll(`#${id} button`).forEach(b => b.addEventListener('click', () => { document.querySelectorAll(`#${id} button`).forEach(x => x.setAttribute('aria-checked', x === b)); fn(); }));
-fetch('data.json?v=8f4c7db7').then(r => r.json()).then(d => {
+fetch('data.json?v=1bb25d48').then(r => r.json()).then(d => {
   D = d;
   document.querySelectorAll('#sido button').forEach(b => { if (!Object.keys(d.gu).some(c => sidoOf(c) === b.dataset.v)) b.hidden = true; });
   if ([...document.querySelectorAll('#sido button')].filter(b => !b.hidden).length < 2) $('sido').dataset.one = 1;

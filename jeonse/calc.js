@@ -1,18 +1,23 @@
 // 전세 대 매수 계산(브라우저·node 공용). D = data.json, g = D.gu[구 코드]
 // diff: 시작 분기 i에 H년 보유했을 때 (매수 쪽 남은 돈 − 전세 쪽 남은 돈), 만원. 자료 없으면 null
 (function (root) {
+  function avg(a, k) { let t = 0, n = 0; for (let q = k; q < k + 4; q++) if (a[q] != null) { t += a[q]; n++; } return n ? t / n : a.find(x => x != null); }
   function diff(D, g, i, H, r, d) {
     const end = i + H * 4; if (end >= D.quarters.length) return null;
     const P = g.p, J = g.j; if (!P[i] || !J[i] || !P[end]) return null;
     const L = P[i] - J[i]; if (L <= 0) return null;
-    const grow = (x, yrs) => x * Math.pow(1 + d, yrs);
+    // r·d는 숫자(고정) 또는 분기별 배열(실제 금리 경로, rates.json). 배열이면 그해 넉 분기 평균·분기마다 복리
+    const rA = Array.isArray(r), dA = Array.isArray(d);
+    const ry = y => rA ? avg(r, i + y * 4) : r;
+    const grow = (x, yrs) => { if (!dA) return x * Math.pow(1 + d, yrs);
+      let v = x; for (let q = end - Math.round(yrs * 4); q < end; q++) v *= Math.pow(1 + (d[q] ?? d[q - 1] ?? 0.02), 0.25); return v; };
     let buy = grow(P[i] * 0.015, H);
-    for (let y = 0; y < H; y++) buy += grow(L * r + (P[i + y * 4] || P[i]) * 0.002, H - y - 1);
+    for (let y = 0; y < H; y++) buy += grow(L * ry(y) + (P[i + y * 4] || P[i]) * 0.002, H - y - 1);
     buy += P[end] * 0.004;
     let rent = 0, dep = J[i];
     for (let y = 0; y < H; y++) {
       if (y % 2 === 0) { const now = J[i + y * 4] || dep; dep = Math.max(dep, now); rent += grow(dep * 0.003, H - y); }
-      rent += grow((dep - J[i]) * r, H - y - 1);
+      rent += grow((dep - J[i]) * ry(y), H - y - 1);
     }
     return (P[end] - L - buy) - (J[i] - rent);
   }
