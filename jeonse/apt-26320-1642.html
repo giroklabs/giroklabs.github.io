@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="ko" data-gu="26320" data-apt="26320-1642">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>화명2차동원로얄듀크비스타 전세 vs 매매 비교 — 부산 북구 화명동 실거래가</title>
+<meta name="description" content="부산 북구 화명동 화명2차동원로얄듀크비스타 84㎡를 2019년부터 4년씩 살았다면 3번 중 2번은 전세로 산 쪽이 4년 뒤 재산이 더 많았습니다. 보통 재산 차이는 전세 쪽 761만. 대출 금리·기간을 바꿔 계산해 보세요.">
+<link rel="canonical" href="https://giroklabs.github.io/jeonse/apt-26320-1642.html">
+<meta property="og:title" content="화명2차동원로얄듀크비스타 전세 vs 매매 비교 — 부산 북구 화명동 실거래가">
+<meta property="og:description" content="부산 북구 화명동 화명2차동원로얄듀크비스타 84㎡를 2019년부터 4년씩 살았다면 3번 중 2번은 전세로 산 쪽이 4년 뒤 재산이 더 많았습니다. 보통 재산 차이는 전세 쪽 761만. 대출 금리·기간을 바꿔 계산해 보세요.">
+<meta property="og:url" content="https://giroklabs.github.io/jeonse/apt-26320-1642.html">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="vendor/leaflet/leaflet.css">
+<link rel="stylesheet" href="app.css?v=46d8fdb8">
+</head>
+<body>
+<main>
+  <p class="eyebrow">부산 북구 화명동 아파트 실거래가로 본</p>
+  <h1>화명2차동원로얄듀크비스타,<br>전세였다면 vs 샀다면.</h1>
+  <p class="lead">4년씩 살았다면 3번 중 2번은 <b>전세로 산 쪽</b>이 4년 뒤 재산이 더 많았습니다.</p>
+  <details class="leadMore"><summary>자세히</summary><p>화명2차동원로얄듀크비스타(2015년 준공)에서 전용 84㎡ 한 채를 2019년부터 해마다 시작해 4년씩 살았다고 치면 3번 중 2번은 <b>전세로 산 쪽</b>이 4년 뒤 재산이 더 많았습니다(대출 금리 4%·예금 금리 3% 기준). 산 쪽은 2019년에 시작했을 때 재산이 4,298만 더 많아 가장 크게 앞섰고 전세 쪽은 2021년에 시작했을 때 재산이 1.5억 더 많아 가장 크게 앞섰습니다. 앞으로를 맞히는 계산이 아니라 지나간 결과입니다.</p></details>
+
+  <div class="search">
+    <svg class="ico" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="8.5" cy="8.5" r="6"/><path d="M13 13l5 5"/></svg>
+    <input id="q" type="search" placeholder="동네나 아파트 이름 (예: 송파, 헬리오시티)" autocomplete="off" role="combobox" aria-label="지역이나 아파트 단지 이름" aria-expanded="false" aria-controls="sugg" aria-autocomplete="list">
+    <ul id="sugg" role="listbox" aria-label="찾은 곳"></ul>
+  </div>
+
+  <div class="where"><b id="place"></b><button class="link" id="toGu" hidden>지역 전체로 보기</button></div>
+  <button class="cond" id="condBtn" aria-expanded="false" aria-controls="condPanel"><span id="condTxt"></span><span>바꾸기</span></button>
+  <section class="card" id="condPanel" hidden>
+    <div class="bar"><div class="top"><label>살 기간</label></div>
+      <div class="seg small" role="radiogroup" aria-label="살 기간" id="yrs" style="margin-top:6px">
+        <button role="radio" data-v="2" aria-checked="false">2년</button><button role="radio" data-v="4" aria-checked="true">4년</button><button role="radio" data-v="6" aria-checked="false">6년</button><button role="radio" data-v="8" aria-checked="false">8년</button>
+      </div></div>
+    <div class="bar"><div class="top"><label for="cash">가진 돈</label><output id="ocash"></output></div><input id="cash" type="range" min="0" max="40" step="0.5" value="0"><small>맨 왼쪽은 "그곳 전세금만큼". 대출 한도와 "지금 사면" 계산에 씁니다</small></div>
+    <div class="bar"><div class="top"><label for="rate">대출 금리</label><output id="orate"></output></div><input id="rate" type="range" min="2" max="7" step="0.1" value="4"></div>
+    <div class="bar"><div class="top"><label for="save">예금 금리</label><output id="osave"></output></div><input id="save" type="range" min="1" max="5" step="0.1" value="3"><small>낸 이자·세금을 안 썼다면 예금으로 불었을 돈을 셀 때 씁니다</small></div>
+    <div class="bar"><div class="top"><label for="jg">전세 보증금 오름(해마다)</label><output id="ojg"></output></div><input id="jg" type="range" min="-3" max="6" step="0.5" value="2"></div>
+    <div class="bar"><div class="top"><label for="my">내가 보는 집값 오름(해마다)</label><output id="omy"></output></div><input id="my" type="range" min="-5" max="8" step="0.5" value="1"><small>"지금 사면" 표의 "내 예상" 줄에 씁니다</small></div>
+    <div class="bar"><div class="top"><label for="from">과거를 어디서부터 볼까</label><output id="ofrom"></output></div><input id="from" type="range" min="2011" max="2019" step="1" value="2011"><small>늦게 잡을수록 2015~2021년 급등기 비중이 줄어듭니다</small></div>
+  </section>
+
+  <div class="seg tabs" role="tablist" aria-label="보기">
+    <button role="tab" id="t-now" aria-controls="p-now" aria-selected="true">지금 사면</button>
+    <button role="tab" id="t-past" aria-controls="p-past" aria-selected="false">과거에는</button>
+    <button role="tab" id="t-map" aria-controls="p-map" aria-selected="false">지도</button>
+    <button role="tab" id="t-rank" aria-controls="p-rank" aria-selected="false">순위</button>
+  </div>
+
+  <!-- 지금 사면 -->
+  <section class="card" role="tabpanel" id="p-now" aria-labelledby="t-now" aria-live="polite">
+    <p class="sub" id="nowLabel"></p>
+    <p class="ask" id="nowAsk"></p>
+    <div class="two" id="nowTwo">
+      <div><span>더 오른다고 보면</span><b class="b">집을 사는 쪽</b><span>재산이 더 많아집니다</span></div>
+      <div><span>그만큼 안 오른다고 보면</span><b class="r">전세로 사는 쪽</b><span>재산이 더 많아집니다</span></div>
+    </div>
+    <p class="hist" id="nowLoan"></p>
+    <p class="hist" id="nowWol"></p>
+    <p class="hist" id="nowHist"></p>
+    <p class="warn" id="nowWarn"></p>
+    <table class="scen" style="margin-top:14px"><thead><tr><th id="scenHead">집값이</th><th></th></tr></thead><tbody id="scen"></tbody></table>
+    <p class="tiny" style="margin:8px 0 0">재산은 산 쪽이 집값에서 남은 대출을 뺀 돈, 전세 쪽이 돌려받는 보증금입니다. 두 쪽 모두 낸 이자·세금(취득세·보유세·양도세)·중개비를 뺐습니다.</p>
+    <p class="warn">과거에 그만큼 오른 적이 얼마나 있었는지일 뿐, 앞으로를 맞히는 값이 아닙니다.</p>
+  </section>
+
+  <!-- 과거에는 -->
+  <section class="card" role="tabpanel" id="p-past" aria-labelledby="t-past" hidden aria-live="polite">
+    <p class="sub" id="pastLabel"></p>
+    <p class="big" id="pastBig"></p>
+    <p class="verdict" id="pastVerdict"></p>
+    <p class="tiny" style="margin:4px 0 0">재산은 산 쪽이 집값에서 남은 대출을 뺀 돈, 전세 쪽이 돌려받는 보증금입니다. 두 쪽 모두 낸 이자·세금(취득세·보유세·양도세)·중개비를 뺐습니다.</p>
+    <svg id="chart" viewBox="0 0 700 240" role="img" aria-label="시작 시점별 재산 차이 막대그래프"></svg>
+    <div class="legend"><i style="background:var(--buy)"></i>산 쪽이 더 많음<i style="background:var(--rent)"></i>전세 쪽이 더 많음 · 막대 하나가 시작 시점 하나</div>
+    <p class="warn" id="pastWarn"></p>
+  </section>
+
+  <!-- 지도 -->
+  <section class="card" role="tabpanel" id="p-map" aria-labelledby="t-map" hidden>
+    <div class="seg small" role="radiogroup" aria-label="지도 색" id="mapMode">
+      <button role="radio" data-v="now" aria-checked="true">지금 사면</button><button role="radio" data-v="past" aria-checked="false">과거에는</button>
+    </div>
+    <div id="map" role="region" aria-label="지역과 큰 단지 지도"></div>
+    <div class="legend" id="legend"></div>
+    <p class="tiny" style="margin:6px 0 0">누르면 그곳을 봅니다. 지도·위치 © OpenStreetMap 기여자(ODbL)</p>
+  </section>
+
+  <!-- 순위 -->
+  <section class="card" role="tabpanel" id="p-rank" aria-labelledby="t-rank" hidden>
+    <div class="seg small" role="radiogroup" aria-label="순위 대상" id="rankWhat">
+      <button role="radio" data-v="gu" aria-checked="true">지역</button><button role="radio" data-v="apt" aria-checked="false" id="rankApt">큰 단지</button>
+    </div>
+    <div class="seg small" role="radiogroup" aria-label="시·도" id="sido" style="margin-top:8px">
+      <button role="radio" data-v="서울" aria-checked="true">서울</button><button role="radio" data-v="경기" aria-checked="false">경기</button><button role="radio" data-v="인천" aria-checked="false">인천</button><button role="radio" data-v="부산" aria-checked="false">부산</button><button role="radio" data-v="대구" aria-checked="false">대구</button><button role="radio" data-v="대전" aria-checked="false">대전</button><button role="radio" data-v="광주" aria-checked="false">광주</button><button role="radio" data-v="울산" aria-checked="false">울산</button><button role="radio" data-v="세종" aria-checked="false">세종</button>
+    </div>
+    <table class="rank" style="margin-top:8px"><thead><tr><th id="rankHead">지역</th><th>손익분기</th><th>과거 산 쪽</th></tr></thead><tbody id="rank"></tbody></table>
+    <button class="more" id="more" hidden></button>
+    <p class="tiny" style="margin:8px 0 0">손익분기가 낮을수록 집값이 조금만 올라도 산 쪽이 낫습니다. 누르면 그곳을 봅니다.</p>
+  </section>
+
+  <details class="card" style="margin-top:16px">
+    <summary>어떻게 계산했나</summary>
+    <ul>
+      <li>자료: 국토교통부 아파트 매매·전월세 실거래가. 전용 60~85㎡ 거래를 84㎡로 환산한 중간값입니다. 지역은 석 달마다, 단지는 해마다 한 번씩 시작해 봅니다.</li>
+      <li>단지는 한 해에 매매·전세가 각각 5건 이상인 해가 6해 이상인 곳만 계산합니다. 거래가 적으면 몇 건에 숫자가 크게 흔들립니다.</li>
+      <li>두 사람 모두 전세 보증금만큼의 돈으로 시작합니다("지금 사면"은 가진 돈을 바꿀 수 있음). 산 쪽은 모자란 만큼 대출받아 사고, 이자와 지금 세법의 세금을 냅니다: 취득세(6억 이하 1%·9억 넘으면 3%), 보유세(공시가 = 시가의 69%로 재산세·종부세, 1주택 12억 공제), 양도세(1주택 12억 이하 비과세, 넘는 몫만), 중개비(매매 0.4~0.7%), 수리비 해마다 0.1%. 1세대 1주택에 직접 산다고 봅니다. 전세 쪽은 2년마다 그때 시세로 다시 계약하고 오른 보증금은 대출로 냅니다.</li>
+      <li>대출 한도는 2025년 10·15 대책 기준입니다: 서울 전역과 경기 12곳(규제지역)은 집값의 40%, 그 밖은 70%이고, 집값 15억 이하 6억·25억 이하 4억·넘으면 2억까지. 소득에 따른 한도(DSR)는 보지 않습니다.</li>
+      <li>월세는 그 지역 최근 1년 84㎡ 근처 월세 거래의 전환율(월세 × 12 ÷ (전세 시세 − 보증금))과 보증금 비율 중간값으로 셉니다. 월세도 2년마다 전세만큼 오른다고 봅니다.</li>
+      <li>"지금 사면"은 지금 시세에서 집값이 해마다 몇 % 올라야 두 쪽 재산이 같아지는지(손익분기)를 구하고, 과거에 그보다 더 오른 때가 얼마나 있었는지 셉니다. "비슷했던 때"는 전세가율(전세 ÷ 매매)이 지금과 7%p 안쪽이던 때입니다.</li>
+      <li>세금은 지금 세법을 지난 해에도 그대로 썼고 감면·공제를 다 넣지는 못했습니다. 재계약 5% 상한, 관리비는 넣지 않았습니다. 투자 권유가 아닙니다.</li>
+    </ul>
+  </details>
+
+  <p class="group-title">부산 북구 큰 단지 페이지</p>
+  <section class="card note"><p style="margin:0;line-height:2"><a href="./apt-26320-42.html">경남아너스빌</a> · <a href="./apt-26320-1606.html">구포동원로얄듀크비스타</a> · <a href="./apt-26320-1680.html">구포봄여름가을겨울아파트</a> · <a href="./apt-26320-27.html">구포현대</a> · <a href="./apt-26320-106.html">그린코아</a> · <a href="./apt-26320-40.html">금곡화목타운</a> · <a href="./apt-26320-152.html">대림쌍용강변타운</a> · <a href="./apt-26320-46.html">대림타운</a> · <a href="./apt-26320-107.html">대성타워</a> · <a href="./apt-26320-60.html">대우이안</a> · <a href="./apt-26320-1475.html">대우이안</a> · <a href="./apt-26320-1732.html">더 래디언트 금정산</a> · <a href="./apt-26320-1483.html">덕천삼정그린코아</a> · <a href="./apt-26320-110.html">동원</a> · <a href="./apt-26320-176.html">동원로얄듀크</a> · <a href="./apt-26320-1621.html">동원역삼정그린코아</a> · <a href="./apt-26320-113.html">럭키</a> · <a href="./apt-26320-114.html">럭키2</a> · <a href="./apt-26320-61.html">롯데낙천대</a> · <a href="./apt-26320-74.html">목화</a> · <a href="./apt-26320-1659.html">백양디이스트(1단지)</a> · <a href="./apt-26320-48.html">벽산강변타운</a> · <a href="./apt-26320-120.html">벽산라인타운</a> · <a href="./apt-26320-123.html">삼성</a> · <a href="./apt-26320-82.html">삼진</a> · <a href="./apt-26320-137.html">삼한힐파크</a> · <a href="./apt-26320-1473.html">상록한신휴플러스</a> · <a href="./apt-26320-153.html">수정강변타운</a> · <a href="./apt-26320-1640.html">신화명리버뷰자이</a> · <a href="./apt-26320-1460.html">쌍용스윗닷홈</a> · <a href="./apt-26320-145.html">유림노르웨이숲</a> · <a href="./apt-26320-1600.html">율리역벽산블루밍1단지</a> · <a href="./apt-26320-63.html">코오롱하늘채1차</a> · <a href="./apt-26320-62.html">코오롱하늘채2차</a> · <a href="./apt-26320-32.html">협진태양·조성아파트</a> · <a href="./apt-26320-1642.html">화명2차동원로얄듀크비스타</a> · <a href="./apt-26320-55.html">화명2차현대</a> · <a href="./apt-26320-151.html">화명뜨란채</a> · <a href="./apt-26320-1542.html">화명롯데캐슬카이저</a> · <a href="./apt-26320-136.html">화명리버빌2차</a> · <a href="./apt-26320-39.html">화명한일유앤아이</a> · <a href="./apt-26320-1653.html">e편한세상화명힐스</a></p></section>
+  <p class="group-title">다른 지역 보기</p>
+  <section class="card note"><p style="margin:0;line-height:2"><b>서울</b> <a href="./gangnam.html">강남구</a> · <a href="./gangdong.html">강동구</a> · <a href="./gangbuk.html">강북구</a> · <a href="./gangseo.html">강서구</a> · <a href="./gwanak.html">관악구</a> · <a href="./gwangjin.html">광진구</a> · <a href="./guro.html">구로구</a> · <a href="./geumcheon.html">금천구</a> · <a href="./nowon.html">노원구</a> · <a href="./dobong.html">도봉구</a> · <a href="./dongdaemun.html">동대문구</a> · <a href="./dongjak.html">동작구</a> · <a href="./mapo.html">마포구</a> · <a href="./seodaemun.html">서대문구</a> · <a href="./seocho.html">서초구</a> · <a href="./seongdong.html">성동구</a> · <a href="./seongbuk.html">성북구</a> · <a href="./songpa.html">송파구</a> · <a href="./yangcheon.html">양천구</a> · <a href="./yeongdeungpo.html">영등포구</a> · <a href="./yongsan.html">용산구</a> · <a href="./eunpyeong.html">은평구</a> · <a href="./jongno.html">종로구</a> · <a href="./jung.html">중구</a> · <a href="./jungnang.html">중랑구</a><br><b>경기</b> <a href="./gapyeong.html">가평군</a> · <a href="./goyang-deogyang.html">고양시 덕양구</a> · <a href="./goyang-ilsandong.html">고양시 일산동구</a> · <a href="./goyang-ilsanseo.html">고양시 일산서구</a> · <a href="./gwacheon.html">과천시</a> · <a href="./gwangmyeong.html">광명시</a> · <a href="./gwangju-gg.html">광주시</a> · <a href="./guri.html">구리시</a> · <a href="./gunpo.html">군포시</a> · <a href="./gimpo.html">김포시</a> · <a href="./namyangju.html">남양주시</a> · <a href="./dongducheon.html">동두천시</a> · <a href="./bucheon-sosa.html">부천시 소사구</a> · <a href="./bucheon-ojeong.html">부천시 오정구</a> · <a href="./bucheon-wonmi.html">부천시 원미구</a> · <a href="./seongnam-bundang.html">성남시 분당구</a> · <a href="./seongnam-sujeong.html">성남시 수정구</a> · <a href="./seongnam-jungwon.html">성남시 중원구</a> · <a href="./suwon-gwonseon.html">수원시 권선구</a> · <a href="./suwon-yeongtong.html">수원시 영통구</a> · <a href="./suwon-jangan.html">수원시 장안구</a> · <a href="./suwon-paldal.html">수원시 팔달구</a> · <a href="./siheung.html">시흥시</a> · <a href="./ansan-danwon.html">안산시 단원구</a> · <a href="./ansan-sangnok.html">안산시 상록구</a> · <a href="./anseong.html">안성시</a> · <a href="./anyang-dongan.html">안양시 동안구</a> · <a href="./anyang-manan.html">안양시 만안구</a> · <a href="./yangju.html">양주시</a> · <a href="./yangpyeong.html">양평군</a> · <a href="./yeoju.html">여주시</a> · <a href="./yeoncheon.html">연천군</a> · <a href="./osan.html">오산시</a> · <a href="./yongin-giheung.html">용인시 기흥구</a> · <a href="./yongin-suji.html">용인시 수지구</a> · <a href="./yongin-cheoin.html">용인시 처인구</a> · <a href="./uiwang.html">의왕시</a> · <a href="./uijeongbu.html">의정부시</a> · <a href="./icheon.html">이천시</a> · <a href="./paju.html">파주시</a> · <a href="./pyeongtaek.html">평택시</a> · <a href="./pocheon.html">포천시</a> · <a href="./hanam.html">하남시</a> · <a href="./hwaseong-dongtan.html">화성시 동탄구</a> · <a href="./hwaseong-manse.html">화성시 만세구</a> · <a href="./hwaseong-byeongjeom.html">화성시 병점구</a> · <a href="./hwaseong-hyohaeng.html">화성시 효행구</a><br><b>인천</b> <a href="./incheon-ganghwa.html">인천 강화군</a> · <a href="./incheon-geomdan.html">인천 검단구</a> · <a href="./incheon-gyeyang.html">인천 계양구</a> · <a href="./incheon-namdong.html">인천 남동구</a> · <a href="./incheon-michuhol.html">인천 미추홀구</a> · <a href="./incheon-bupyeong.html">인천 부평구</a> · <a href="./incheon-seohae.html">인천 서해구</a> · <a href="./incheon-yeonsu.html">인천 연수구</a> · <a href="./incheon-yeongjong.html">인천 영종구</a> · <a href="./incheon-jemulpo.html">인천 제물포구</a><br><b>부산</b> <a href="./busan-gangseo.html">부산 강서구</a> · <a href="./busan-geumjeong.html">부산 금정구</a> · <a href="./busan-gijang.html">부산 기장군</a> · <a href="./busan-nam.html">부산 남구</a> · <a href="./busan-dong.html">부산 동구</a> · <a href="./busan-dongnae.html">부산 동래구</a> · <a href="./busan-busanjin.html">부산 부산진구</a> · <a href="./busan-buk.html">부산 북구</a> · <a href="./busan-sasang.html">부산 사상구</a> · <a href="./busan-saha.html">부산 사하구</a> · <a href="./busan-seo.html">부산 서구</a> · <a href="./busan-suyeong.html">부산 수영구</a> · <a href="./busan-yeonje.html">부산 연제구</a> · <a href="./busan-yeongdo.html">부산 영도구</a> · <a href="./busan-jung.html">부산 중구</a> · <a href="./busan-haeundae.html">부산 해운대구</a><br><b>대구</b> <a href="./daegu-nam.html">대구 남구</a> · <a href="./daegu-dalseo.html">대구 달서구</a> · <a href="./daegu-dalseong.html">대구 달성군</a> · <a href="./daegu-dong.html">대구 동구</a> · <a href="./daegu-buk.html">대구 북구</a> · <a href="./daegu-seo.html">대구 서구</a> · <a href="./daegu-suseong.html">대구 수성구</a> · <a href="./daegu-jung.html">대구 중구</a><br><b>대전</b> <a href="./daejeon-daedeok.html">대전 대덕구</a> · <a href="./daejeon-dong.html">대전 동구</a> · <a href="./daejeon-seo.html">대전 서구</a> · <a href="./daejeon-yuseong.html">대전 유성구</a> · <a href="./daejeon-jung.html">대전 중구</a><br><b>광주</b> <a href="./gwangju-gwangsan.html">광주 광산구</a> · <a href="./gwangju-nam.html">광주 남구</a> · <a href="./gwangju-dong.html">광주 동구</a> · <a href="./gwangju-buk.html">광주 북구</a> · <a href="./gwangju-seo.html">광주 서구</a><br><b>울산</b> <a href="./ulsan-nam.html">울산 남구</a> · <a href="./ulsan-dong.html">울산 동구</a> · <a href="./ulsan-buk.html">울산 북구</a> · <a href="./ulsan-ulju.html">울산 울주군</a> · <a href="./ulsan-jung.html">울산 중구</a><br><b>세종</b> <a href="./sejong.html">세종시</a></p></section>
+  <p class="group-title">같이 보면 좋은 것</p>
+  <section class="card note"><ul>
+    <li><a href="https://dollarinvest.pro">달러 인베스트</a> — 원/달러 환율 대시보드와 분할 매수 계산</li>
+    <li><a href="../guides/">기록랩스 가이드 모음</a> — 문서·PDF·환율 생활 계산법</li>
+  </ul></section>
+  <p class="foot" id="made"></p>
+</main>
+<script src="calc.js?v=e473da2d"></script>
+<script src="vendor/leaflet/leaflet.js?v=1.9.4"></script>
+<script src="app.js?v=66a83088"></script>
+</body>
+</html>

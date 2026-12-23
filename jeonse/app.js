@@ -4,7 +4,7 @@ let D, W = { gu: {}, all: null }, A = null, IDX = null, cur = { cd: '11680', s: 
 const loaded = {};
 const info = q => (A && A.a[q]) || (IDX && IDX[q]) || null;
 function loadRegion(cd) {
-  return loaded[cd] || (loaded[cd] = fetch(`apt/${cd}.json?v=ff18e5e7`).then(r => r.ok ? r.json() : { a: {} }).then(x => {
+  return loaded[cd] || (loaded[cd] = fetch(`apt/${cd}.json?v=5c6e3834`).then(r => r.ok ? r.json() : { a: {} }).then(x => {
     if (!A) A = { years: x.years, qi: x.qi, a: {} };
     Object.assign(A.a, x.a); APTS = Object.entries(A.a).filter(([, o]) => o.p); }).catch(() => {}));
 }
@@ -14,7 +14,8 @@ const X = () => ({ jg: $('jg').value / 100, my: $('my').value / 100, from: +$('f
 const pc = v => `${v < 0 ? '−' : ''}${Math.abs(v * 100).toFixed(1)}%`;
 const p0 = v => `${Math.round(v * 100)}%`;
 const esc = t => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
-const sidoOf = cd => D.gu[cd].sido || '서울';
+const sidoOf = cd => (D.gu[cd] || {}).sido || '서울';
+const areaOf = cd => ['서울', '경기', '인천'].includes(sidoOf(cd)) ? '수도권' : sidoOf(cd); // 지도 첫 화면: 수도권은 한 덩어리로
 const sum = t => { const w = t.filter(x => x.v > 0).length; return { n: t.length, win: w, pct: t.length ? Math.round(w / t.length * 100) : null, med: median(t.map(x => x.v)) }; };
 const guPast = cd => JV.series(D, cd, H(), R(), S());
 const aptPast = q => A && A.a[q] && A.a[q].p ? JV.seriesG(D, JV.aptG(D, A, A.a[q]), H(), R(), S()) : [];
@@ -105,9 +106,10 @@ function initMap() {
   if (map) { map.invalidateSize(); return paintMap(); }
   map = L.map('map', { scrollWheelZoom: false }).setView([37.5, 127], 10);
   L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 18, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors' }).addTo(map);
-  fetch('gu-geo.json?v=ff18e5e7').then(r => r.json()).then(g => {
+  fetch('gu-geo.json?v=5c6e3834').then(r => r.json()).then(g => {
     guLayer = L.geoJSON(g, { onEachFeature: (f, l) => l.on('click', () => pick({ cd: f.properties.cd, s: null })) }).addTo(map);
-    dotLayer = L.layerGroup().addTo(map); map.on('zoomend', paintMap); map.fitBounds(guLayer.getBounds(), { padding: [4, 4] }); paintMap(); });
+    dotLayer = L.layerGroup().addTo(map); map.on('zoomend', paintMap); const b = L.latLngBounds([]); guLayer.eachLayer(l => { if (areaOf(l.feature.properties.cd) === areaOf(cur.cd)) b.extend(l.getBounds()); });
+    map.fitBounds(b.isValid() ? b : guLayer.getBounds(), { padding: [4, 4] }); paintMap(); });
 }
 function paintMap() {
   if (!guLayer) return;
@@ -136,7 +138,9 @@ function setTab(t) {
   tab = t; document.querySelectorAll('[role=tab]').forEach(b => { const on = b.id === 't-' + t; b.setAttribute('aria-selected', on); b.tabIndex = on ? 0 : -1; $(b.getAttribute('aria-controls')).hidden = !on; });
   const u = new URL(location.href); t === 'now' ? u.searchParams.delete('tab') : u.searchParams.set('tab', t); history.replaceState(null, '', u); draw();
 }
+const setSido = cd => { const v = sidoOf(cd); document.querySelectorAll('#sido button').forEach(x => x.setAttribute('aria-checked', x.dataset.v === v)); };
 async function pick(c) {
+  if (c.cd !== cur.cd) setSido(c.cd);
   cur = c; await loadRegion(c.cd);
   const u = new URL(location.href); u.searchParams.delete('gu'); u.searchParams.delete('apt'); const ds = document.documentElement.dataset; if (c.s ? c.s !== ds.apt : (c.cd !== ds.gu || ds.apt)) u.searchParams.set(c.s ? 'apt' : 'gu', c.s || c.cd); history.replaceState(null, '', u);
   draw();
@@ -146,7 +150,7 @@ async function pick(c) {
 // 찾기: 지역 + 단지 한 칸
 const norm = t => t.replace(/\s|아파트/g, '').toLowerCase();
 let hits = [], sel = -1, idxP = null;
-const loadIndex = () => idxP || (idxP = fetch('apt-index.json?v=ff18e5e7').then(r => r.json()).then(l => { IDX = {}; for (const [q, n, d, g, b] of l) IDX[q] = { n, d, g, p: b ? 1 : 0 }; }));
+const loadIndex = () => idxP || (idxP = fetch('apt-index.json?v=5c6e3834').then(r => r.json()).then(l => { IDX = {}; for (const [q, n, d, g, b] of l) IDX[q] = { n, d, g, p: b ? 1 : 0 }; }));
 function suggest() {
   const v = norm($('q').value); sel = -1; hits = [];
   if (v && !IDX) loadIndex().then(suggest);
@@ -156,7 +160,7 @@ function suggest() {
     hits = [...gu, ...ap];
   }
   $('sugg').innerHTML = hits.map((h, i) => `<li role="option" id="o${i}" data-i="${i}" aria-selected="false">${esc(h.gu ? h.n : h.a.n)}<span>${h.gu ? `${sidoOf(h.gu)} · 지역 전체` : `${D.gu[h.a.g].name} ${esc(h.a.d)}${h.a.p ? '' : ' · 거래 적음'}`}</span></li>`).join('')
-    || (v && IDX ? '<li aria-disabled="true">찾는 곳이 없습니다. 서울·경기·인천만 찾을 수 있습니다.</li>' : '');
+    || (v && IDX ? '<li aria-disabled="true">찾는 곳이 없습니다. 아직 계산하지 않은 지역일 수 있습니다.</li>' : '');
   $('q').setAttribute('aria-expanded', hits.length > 0);
 }
 function choose(i) { const h = hits[i]; if (!h) return; $('q').value = ''; hits = []; $('sugg').innerHTML = ''; $('q').setAttribute('aria-expanded', false); $('q').blur(); pick(h.gu ? { cd: h.gu, s: null } : { cd: h.a.g, s: h.q }); }
@@ -172,7 +176,7 @@ $('sugg').addEventListener('click', e => { const li = e.target.closest('li[data-
 document.addEventListener('click', e => { if (!e.target.closest('.search')) { $('sugg').innerHTML = ''; $('q').setAttribute('aria-expanded', false); } });
 
 const radio = (id, fn) => document.querySelectorAll(`#${id} button`).forEach(b => b.addEventListener('click', () => { document.querySelectorAll(`#${id} button`).forEach(x => x.setAttribute('aria-checked', x === b)); fn(); }));
-Promise.all([fetch('data.json?v=ff18e5e7').then(r => r.json()), fetch('wolse.json?v=ff18e5e7').then(r => r.ok ? r.json() : W).catch(() => W)]).then(([d, w]) => {
+Promise.all([fetch('data.json?v=5c6e3834').then(r => r.json()), fetch('wolse.json?v=5c6e3834').then(r => r.ok ? r.json() : W).catch(() => W)]).then(([d, w]) => {
   D = d; W = w;
   document.querySelectorAll('#sido button').forEach(b => { if (!Object.keys(d.gu).some(c => sidoOf(c) === b.dataset.v)) b.hidden = true; });
   if ([...document.querySelectorAll('#sido button')].filter(b => !b.hidden).length < 2) $('sido').dataset.one = 1;
@@ -187,6 +191,7 @@ Promise.all([fetch('data.json?v=ff18e5e7').then(r => r.json()), fetch('wolse.jso
   const qs = new URLSearchParams(location.search), ds = document.documentElement.dataset, want = qs.get('apt') || (!qs.get('gu') && ds.apt);
   cur.cd = qs.get('gu') || (want ? want.slice(0, 5) : ds.gu || cur.cd);
   if (!D.gu[cur.cd]) cur.cd = '11680';
+  setSido(cur.cd);
   const t = qs.get('tab');
   loadRegion(cur.cd).then(async () => {
     if (want && !info(want)) await loadIndex();
