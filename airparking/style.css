@@ -1,0 +1,187 @@
+/* 에어파킹 웹 안내 — 앱 파랑 #0A64D6, 회색 바탕 + 흰 장, 다크 모드 */
+:root {
+  --accent: #0A64D6;
+  --accent-ink: #0A58BD;
+  --bg: #F2F4F7;
+  --surface: #FFFFFF;
+  --text: #15191F;
+  --text-2: #4A5260;
+  --text-3: #6E7683;
+  --line: rgba(21, 25, 31, 0.09);
+  --sign: #0A64D6;
+  --sign-line: rgba(255, 255, 255, 0.22);
+  --radius: 14px;
+  color-scheme: light dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --accent: #3D8BFF;
+    --accent-ink: #6AA6FF;
+    --bg: #0F1114;
+    --surface: #1A1D22;
+    --text: #EEF1F5;
+    --text-2: #B3BAC5;
+    --text-3: #8A929E;
+    --line: rgba(238, 241, 245, 0.09);
+    --sign: #0A58BD;
+  }
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 400 16px/1.65 -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", "Malgun Gothic", sans-serif;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+a { color: var(--accent-ink); text-underline-offset: 3px; }
+a:focus-visible, .btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 8px; }
+
+.top {
+  max-width: 760px; margin: 0 auto; padding: 16px 20px;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.brand { display: inline-flex; align-items: center; gap: 8px; color: var(--text); text-decoration: none; font-weight: 600; font-size: 17px; }
+.mark { width: 24px; height: 24px; }
+.mark rect { fill: var(--accent); }
+.mark path { fill: none; stroke: #fff; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.top-link { font-size: 15px; color: var(--text-2); text-decoration: none; }
+.top-link:hover { color: var(--text); }
+
+.page { max-width: 760px; margin: 0 auto; padding: 8px 20px 48px; }
+.crumb { margin: 0 0 8px; font-size: 13px; color: var(--text-3); }
+.crumb a { color: var(--text-3); text-decoration: none; }
+.crumb a:hover { color: var(--text-2); }
+h1 { margin: 0 0 12px; font-size: 28px; line-height: 1.3; font-weight: 700; letter-spacing: -0.01em; }
+h2 { margin: 0 0 12px; font-size: 20px; line-height: 1.35; font-weight: 600; }
+p { margin: 0 0 12px; }
+.lead { font-size: 17px; color: var(--text-2); margin-bottom: 24px; }
+.sub { font-size: 14px; color: var(--text-3); }
+
+section, .others {
+  background: var(--surface);
+  border-radius: var(--radius);
+  padding: 20px;
+  margin: 0 0 12px;
+}
+section > :last-child { margin-bottom: 0; }
+
+/* 표지판: 페이지마다 하나뿐인 색 있는 자리 */
+.sign {
+  margin: 0 0 16px;
+  background: var(--sign);
+  color: #fff;
+  border-radius: 16px;
+  padding: 16px 20px 8px;
+  box-shadow: 0 1px 2px rgba(10, 30, 60, 0.12), inset 0 0 0 3px rgba(255, 255, 255, 0.92), inset 0 0 0 4px var(--sign);
+}
+.sign-top { display: flex; align-items: center; gap: 12px; padding: 4px 0 12px; }
+.sign-p {
+  flex: none; width: 44px; height: 44px; border-radius: 8px;
+  background: #fff; color: var(--sign);
+  display: grid; place-items: center;
+  font-size: 30px; font-weight: 800; line-height: 1;
+}
+.sign-title { font-size: 17px; font-weight: 600; line-height: 1.3; }
+.sign-title small { display: block; font-size: 13px; font-weight: 400; opacity: 0.85; }
+.sign-row {
+  display: grid; grid-template-columns: 1fr auto; gap: 12px; align-items: baseline;
+  padding: 12px 0; border-top: 1px solid var(--sign-line);
+}
+.sign.two .sign-row { grid-template-columns: 1fr 96px 96px; }
+.sign-head { padding: 4px 0 8px; font-size: 13px; opacity: 0.85; border-top: 0; }
+.sign-head span { text-align: right; }
+.sign-lot { font-size: 15px; }
+.sign-fee { font-size: 22px; font-weight: 700; text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+.cta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; margin: 0 0 24px; }
+.btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 48px; padding: 0 20px; border-radius: 12px;
+  background: var(--accent); color: #fff; text-decoration: none;
+  font-size: 16px; font-weight: 600;
+  transition: background-color 150ms ease, transform 100ms ease;
+}
+.btn:hover { background: var(--accent-ink); }
+@media (prefers-color-scheme: dark) { .btn { background: #0A64D6; } .btn:hover { background: #0A58BD; } }
+.btn:active { transform: scale(0.98); }
+.cta-note { flex: 1 1 240px; font-size: 14px; color: var(--text-3); }
+
+.lots, .plain, .phones, .airports { list-style: none; margin: 0; padding: 0; }
+.lots li { display: flex; flex-wrap: wrap; gap: 4px 12px; padding: 12px 0; border-top: 1px solid var(--line); }
+.lots li:first-child { border-top: 0; padding-top: 0; }
+.lot-name { font-weight: 600; min-width: 168px; }
+.lot-note { color: var(--text-2); font-size: 15px; }
+.plain li { position: relative; padding: 0 0 8px 16px; }
+.plain li::before { content: ""; position: absolute; left: 2px; top: 0.72em; width: 6px; height: 6px; border-radius: 3px; background: var(--text-3); }
+.phones li { display: flex; justify-content: space-between; gap: 12px; padding: 12px 0; border-top: 1px solid var(--line); }
+.phones li:first-child { border-top: 0; padding-top: 0; }
+.phones span { color: var(--text-2); }
+.phones a { font-variant-numeric: tabular-nums; white-space: nowrap; font-weight: 600; }
+
+.table-wrap { overflow-x: auto; margin: 0 -4px; }
+table { width: 100%; border-collapse: collapse; font-size: 15px; }
+th { text-align: left; font-weight: 500; font-size: 13px; color: var(--text-3); padding: 0 8px 8px; border-bottom: 1px solid var(--line); }
+td { padding: 12px 8px; border-bottom: 1px solid var(--line); vertical-align: top; color: var(--text-2); }
+td:first-child { color: var(--text); font-weight: 600; min-width: 112px; }
+tr:last-child td { border-bottom: 0; }
+.num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+td.num { color: var(--text); font-weight: 600; }
+
+.src a { word-break: keep-all; }
+
+.airports li { border-top: 1px solid var(--line); }
+.airports li:first-child { border-top: 0; }
+.airports a {
+  display: grid; grid-template-columns: 48px 1fr auto; gap: 12px; align-items: center;
+  min-height: 52px; padding: 8px 4px; color: var(--text); text-decoration: none;
+  border-radius: 8px; transition: background-color 150ms ease;
+}
+.airports a:hover { background: var(--bg); }
+.ap-code { font: 500 13px/1 ui-monospace, "SF Mono", Menlo, monospace; color: var(--text-3); }
+.ap-name { font-weight: 600; }
+.ap-day { font-size: 15px; color: var(--text-2); font-variant-numeric: tabular-nums; text-align: right; }
+.ap-day.free { color: var(--accent-ink); font-weight: 600; }
+
+.others h2 { font-size: 17px; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chips a {
+  display: inline-flex; align-items: center; min-height: 36px; padding: 0 12px;
+  border-radius: 10px; background: var(--bg); color: var(--text); text-decoration: none; font-size: 15px;
+  transition: background-color 150ms ease;
+}
+.chips a:hover { background: var(--line); }
+
+.foot { max-width: 760px; margin: 0 auto; padding: 0 20px 40px; font-size: 13px; color: var(--text-3); }
+.foot a { color: var(--text-3); }
+
+@media (max-width: 480px) {
+  h1 { font-size: 24px; }
+  .lead { font-size: 16px; }
+  section, .others { padding: 16px; }
+  .sign { padding: 12px 16px 4px; }
+  .sign.two .sign-row { grid-template-columns: 1fr 80px 92px; gap: 8px; }
+  .sign-fee { font-size: 18px; }
+  .sign-lot { font-size: 14px; }
+  .btn { width: 100%; }
+  .lot-name { min-width: 0; width: 100%; }
+  .airports a { grid-template-columns: 40px 1fr; }
+  .ap-day { grid-column: 2; text-align: left; margin-top: -8px; font-size: 14px; }
+}
+
+/* 폰: 요금표를 주차장마다 한 덩어리로 */
+@media (max-width: 560px) {
+  .table-wrap { margin: 0; overflow: visible; }
+  table, tbody, tr, td { display: block; }
+  thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  tr { padding: 12px 0; border-top: 1px solid var(--line); }
+  tbody tr:first-child { border-top: 0; padding-top: 0; }
+  td { padding: 0; border: 0; }
+  td:first-child { margin-bottom: 4px; }
+  td.rate { font-size: 14px; margin-bottom: 8px; }
+  td.num { display: flex; justify-content: space-between; text-align: left; padding: 4px 0; }
+  td.num::before { content: attr(data-label); color: var(--text-3); font-weight: 400; font-size: 14px; }
+}
