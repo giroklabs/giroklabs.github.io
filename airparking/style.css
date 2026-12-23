@@ -207,3 +207,16 @@ td.num { color: var(--text); font-weight: 600; }
 }
 .live-bar { grid-column: 1 / -1; height: 4px; border-radius: 2px; background: var(--line); overflow: hidden; }
 .live-bar i { display: block; height: 100%; background: var(--text-3); border-radius: 2px; }
+
+/* 첫 페이지: 공항 단추로 바꿔 보는 남은 자리 */
+.hub-tabs { display: grid; grid-template-columns: repeat(auto-fill, minmax(64px, 1fr)); gap: 8px; margin: 0 0 20px; }
+.hub-tabs button {
+  min-height: 40px; padding: 0 8px; border-radius: 10px;
+  border: 1px solid var(--line); background: var(--bg); color: var(--text);
+  font: inherit; font-size: 15px; cursor: pointer; white-space: nowrap;
+  transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease;
+}
+.hub-tabs button:hover { border-color: var(--text-3); }
+.hub-tabs button[aria-pressed="true"] { background: #0A64D6; border-color: #0A64D6; color: #fff; font-weight: 600; }
+.hub-tabs button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.hub-more { margin: 0 0 8px; font-size: 15px; }
