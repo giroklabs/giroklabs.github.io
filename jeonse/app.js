@@ -4,7 +4,7 @@ let D, W = { gu: {}, all: null }, A = null, IDX = null, cur = { cd: '11680', s: 
 const loaded = {};
 const info = q => (A && A.a[q]) || (IDX && IDX[q]) || null;
 function loadRegion(cd) {
-  return loaded[cd] || (loaded[cd] = fetch(`apt/${cd}.json?v=5c6e3834`).then(r => r.ok ? r.json() : { a: {} }).then(x => {
+  return loaded[cd] || (loaded[cd] = fetch(`apt/${cd}.json?v=3390dc47`).then(r => r.ok ? r.json() : { a: {} }).then(x => {
     if (!A) A = { years: x.years, qi: x.qi, a: {} };
     Object.assign(A.a, x.a); APTS = Object.entries(A.a).filter(([, o]) => o.p); }).catch(() => {}));
 }
@@ -52,7 +52,10 @@ function drawNow(o) {
   const out = v.jr < v.jrMin - 0.02 ? `지금 전세가율 ${p0(v.jr)}는 과거 가장 낮았던 ${p0(v.jrMin)}보다 낮습니다. 과거에 이런 때는 없었습니다.`
     : v.jr > v.jrMax + 0.02 ? `지금 전세가율 ${p0(v.jr)}는 과거 가장 높았던 ${p0(v.jrMax)}보다 높습니다. 과거에 이런 때는 없었습니다.` : '';
   // 예측 적중 시험(research/stress-2026-12-22.md): 과거 횟수는 높을수록 덜 맞았다 → 확률로 읽지 않게 늘 적는다
-  const miss = '이 횟수는 앞일을 맞히지 못했습니다. 오래 오른 뒤라 횟수가 가장 많았던 2021년에 서울에서 산 경우, 4년 뒤 산 쪽이 나았던 건 37%뿐이었습니다.';
+  // 시·도별 2021년 시작 4년: [과거 횟수 평균 %, 실제 산 쪽 %] (miss-by-sido.mjs, 2026-12-24 자료). 울산(80→90)·세종(3건)은 빗나간 예가 아니거나 적어 서울 예를 쓴다
+  const MISS = { 서울: [83, 32], 경기: [77, 43], 인천: [83, 48], 부산: [89, 68], 대구: [98, 47], 대전: [83, 21], 광주: [99, 75] };
+  const ms = MISS[sidoOf(cur.cd)] ? sidoOf(cur.cd) : '서울', [mp, mr] = MISS[ms];
+  const miss = `이 횟수는 앞일을 맞히지 못했습니다. 오래 오른 뒤인 2021년에 ${ms}에서 시작한 경우, 과거 횟수로는 평균 ${mp}%가 산 쪽이었지만 실제로 4년 뒤 산 쪽이 나았던 건 ${mr}%였습니다.`;
   $('nowWarn').textContent = [out, miss].filter(Boolean).join(' ');
   $('nowWarn').className = 'warn on';
   $('scenHead').textContent = `${h}년 뒤 재산 차이 · 집값이`;
@@ -106,7 +109,7 @@ function initMap() {
   if (map) { map.invalidateSize(); return paintMap(); }
   map = L.map('map', { scrollWheelZoom: false }).setView([37.5, 127], 10);
   L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 18, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors' }).addTo(map);
-  fetch('gu-geo.json?v=5c6e3834').then(r => r.json()).then(g => {
+  fetch('gu-geo.json?v=3390dc47').then(r => r.json()).then(g => {
     guLayer = L.geoJSON(g, { onEachFeature: (f, l) => l.on('click', () => pick({ cd: f.properties.cd, s: null })) }).addTo(map);
     dotLayer = L.layerGroup().addTo(map); map.on('zoomend', paintMap); const b = L.latLngBounds([]); guLayer.eachLayer(l => { if (areaOf(l.feature.properties.cd) === areaOf(cur.cd)) b.extend(l.getBounds()); });
     map.fitBounds(b.isValid() ? b : guLayer.getBounds(), { padding: [4, 4] }); paintMap(); });
@@ -150,7 +153,7 @@ async function pick(c) {
 // 찾기: 지역 + 단지 한 칸
 const norm = t => t.replace(/\s|아파트/g, '').toLowerCase();
 let hits = [], sel = -1, idxP = null;
-const loadIndex = () => idxP || (idxP = fetch('apt-index.json?v=5c6e3834').then(r => r.json()).then(l => { IDX = {}; for (const [q, n, d, g, b] of l) IDX[q] = { n, d, g, p: b ? 1 : 0 }; }));
+const loadIndex = () => idxP || (idxP = fetch('apt-index.json?v=3390dc47').then(r => r.json()).then(l => { IDX = {}; for (const [q, n, d, g, b] of l) IDX[q] = { n, d, g, p: b ? 1 : 0 }; }));
 function suggest() {
   const v = norm($('q').value); sel = -1; hits = [];
   if (v && !IDX) loadIndex().then(suggest);
@@ -176,7 +179,7 @@ $('sugg').addEventListener('click', e => { const li = e.target.closest('li[data-
 document.addEventListener('click', e => { if (!e.target.closest('.search')) { $('sugg').innerHTML = ''; $('q').setAttribute('aria-expanded', false); } });
 
 const radio = (id, fn) => document.querySelectorAll(`#${id} button`).forEach(b => b.addEventListener('click', () => { document.querySelectorAll(`#${id} button`).forEach(x => x.setAttribute('aria-checked', x === b)); fn(); }));
-Promise.all([fetch('data.json?v=5c6e3834').then(r => r.json()), fetch('wolse.json?v=5c6e3834').then(r => r.ok ? r.json() : W).catch(() => W)]).then(([d, w]) => {
+Promise.all([fetch('data.json?v=3390dc47').then(r => r.json()), fetch('wolse.json?v=3390dc47').then(r => r.ok ? r.json() : W).catch(() => W)]).then(([d, w]) => {
   D = d; W = w;
   document.querySelectorAll('#sido button').forEach(b => { if (!Object.keys(d.gu).some(c => sidoOf(c) === b.dataset.v)) b.hidden = true; });
   if ([...document.querySelectorAll('#sido button')].filter(b => !b.hidden).length < 2) $('sido').dataset.one = 1;
