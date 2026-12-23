@@ -185,3 +185,25 @@ td.num { color: var(--text); font-weight: 600; }
   td.num { display: flex; justify-content: space-between; text-align: left; padding: 4px 0; }
   td.num::before { content: attr(data-label); color: var(--text-3); font-weight: 400; font-size: 14px; }
 }
+
+/* 지금 남은 자리 */
+.live-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 8px; }
+.live-head h2 { margin: 0; }
+.live-when { font-size: 13px; color: var(--text-3); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.live-lots { list-style: none; margin: 0 0 12px; padding: 0; }
+.live-lots li { display: grid; grid-template-columns: 1fr auto; gap: 4px 12px; align-items: baseline; padding: 12px 0; border-top: 1px solid var(--line); }
+.live-lots li:first-child { border-top: 0; }
+.live-name { font-size: 15px; }
+.live-val { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.live-val strong { font-size: 18px; font-weight: 600; }
+.live-val small { font-size: 13px; color: var(--text-3); }
+.live-val.ok strong { color: #1F8A4C; }
+.live-val.mid strong { color: #B26A00; }
+.live-val.low strong { color: #C2362F; }
+@media (prefers-color-scheme: dark) {
+  .live-val.ok strong { color: #4CC27E; }
+  .live-val.mid strong { color: #E9A23B; }
+  .live-val.low strong { color: #F0726B; }
+}
+.live-bar { grid-column: 1 / -1; height: 4px; border-radius: 2px; background: var(--line); overflow: hidden; }
+.live-bar i { display: block; height: 100%; background: var(--text-3); border-radius: 2px; }
