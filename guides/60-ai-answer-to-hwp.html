@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>챗GPT 답변을 한글 파일(HWP)로 바꾸는 법 — 표·제목·번호 살리기</title>
+  <meta name="description" content="챗GPT 같은 AI가 써 준 답변을 한글에 붙이면 #과 | 기호가 남거나 표가 풀립니다. 휴대폰에서 제목·목록·표를 살려 HWP·HWPX 파일로 만드는 방법과, md 파일을 한글로 바꾸는 방법을 적었습니다.">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="챗GPT 답변을 한글 파일(HWP)로 바꾸는 법">
+  <meta property="og:description" content="챗GPT 같은 AI가 써 준 답변을 한글에 붙이면 #과 | 기호가 남거나 표가 풀립니다. 휴대폰에서 제목·목록·표를 살려 HWP·HWPX 파일로 만드는 방법과, md 파일을 한글로 바꾸는 방법을 적었습니다.">
+  <meta property="og:url" content="https://giroklabs.github.io/guides/60-ai-answer-to-hwp.html">
+  <meta property="og:image" content="https://giroklabs.github.io/guides/og/60-ai-answer-to-hwp.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <link rel="stylesheet" href="./style.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "챗GPT 답변을 한글 파일로 바로 받을 수 있나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "답변을 복사해 오픈한글에 붙여 넣으면 HWP나 HWPX 파일로 만들어 줍니다. 제목·목록·표를 알아봅니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "표도 한글 표로 바뀌나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "네. 마크다운 표(| 기호로 칸을 나눈 표)는 칸이 있는 한글 표로 들어갑니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "무료인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "붙여 넣기까지는 무료이고, 한글 문서 만들기는 오픈한글 프로(한 번 결제, 구독 아님) 기능입니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "붙여 넣은 글이 서버로 올라가나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "아니요. 휴대폰 안에서 바꿉니다. 무료판은 광고를 보여 주려고 광고 SDK가 동작합니다."
+      }
+    }
+  ]
+}
+  </script>
+  <style>
+    .say { list-style: none; padding: 0; margin: 0 0 20px; }
+    .say li { display: flex; gap: 12px; align-items: flex-start; justify-content: space-between; padding: 12px 0; border-bottom: 1px solid rgba(128,128,128,.25); }
+    .say button { flex: none; min-width: 60px; min-height: 40px; border: 1px solid currentColor; border-radius: 8px; background: none; color: inherit; font: inherit; font-size: 14px; cursor: pointer; }
+  </style>
+  <style>
+    .fit table { min-width: 0; word-break: keep-all; overflow-wrap: anywhere; }
+    .fit th, .fit td { padding-left: 9px; padding-right: 9px; }
+    .fit td:first-child, .fit th:first-child { width: 26%; }
+  </style>
+  <link rel="canonical" href="https://giroklabs.github.io/guides/60-ai-answer-to-hwp.html">
+  <script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "챗GPT 답변을 한글 파일(HWP)로 바꾸는 법",
+ "datePublished": "2026-12-30",
+ "dateModified": "2026-12-30",
+ "inLanguage": "ko",
+ "mainEntityOfPage": "https://giroklabs.github.io/guides/60-ai-answer-to-hwp.html",
+ "image": "https://giroklabs.github.io/guides/og/60-ai-answer-to-hwp.jpg",
+ "author": {
+  "@type": "Organization",
+  "name": "기록랩스 (GIROK labs)",
+  "url": "https://giroklabs.github.io/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "기록랩스 (GIROK labs)",
+  "url": "https://giroklabs.github.io/"
+ }
+}
+  </script>
+</head>
+<body>
+  <header>
+    <nav class="nav" aria-label="사이트 탐색">
+      <a class="brand" href="https://giroklabs.github.io/">GIROK labs</a>
+      <span class="badge">오픈한글 가이드 60</span>
+    </nav>
+  </header>
+
+  <main>
+    <article>
+      <h1>챗GPT 답변을 한글 파일(HWP)로 바꾸는 법</h1>
+      <p class="meta">기록랩스 · 2026-12-30 작성 · <a href="../openhangul/">오픈한글 기능·가격</a></p>
+      <p class="lead">AI가 회의록을 깔끔하게 정리해 줬는데, 한글에 붙이니 <code>##</code>과 <code>|</code>가 줄줄이 남습니다. 표는 풀려 있고요. 답변이 <strong>마크다운</strong>이라는 표기로 쓰여 있어서 그렇습니다. 기호를 하나씩 지우지 않고 한글 파일로 만드는 방법입니다.</p>
+
+      <div class="top-cta">
+        <div>
+          <strong>오픈한글 — 붙여 넣은 글로 새 문서 만들기</strong><br>
+          <small>제목·목록·표를 살려 HWP·HWPX로 · 글은 휴대폰 안에서만 처리(무료판 광고 SDK 제외)</small>
+        </div>
+        <div class="btns">
+          <a class="btn" href="https://apps.apple.com/kr/app/id6795895589?ct=seo-guide-60" rel="noopener">App Store에서 받기</a>
+          <a class="btn btn-alt" href="https://play.google.com/store/apps/details?id=com.greego.openhangul&amp;referrer=utf8%3D1%26utm_source%3Dgiroklabs-guide%26utm_medium%3Dseo%26utm_campaign%3Dseo-guide-60" rel="noopener">Google Play에서 받기</a>
+        </div>
+      </div>
+
+      <section class="quick-steps" aria-label="AI 답변을 한글 문서로 만들기">
+        <h2>휴대폰에서 만들기: 4단계</h2>
+        <ol>
+          <li>AI 답변 아래의 <strong>복사</strong> 버튼을 누릅니다. 글자를 손으로 끌어 고르면 표가 풀릴 수 있으니 버튼을 쓰세요.</li>
+          <li>오픈한글 <strong>설정</strong>에서 <strong>붙여 넣은 글로 새 문서 만들기</strong>를 열고 <strong>붙여넣기</strong>를 누릅니다.</li>
+          <li>번호 방식과 파일 형식(HWP 또는 HWPX)을 고릅니다.</li>
+          <li><strong>한글 문서 만들기</strong>를 누르면 편집 화면이 열립니다. 고칠 곳을 고쳐 저장하거나 보냅니다.</li>
+        </ol>
+      </section>
+      <p>글을 붙여 넣는 것까지는 무료이고, <strong>파일로 만드는 것은 오픈한글 프로</strong>(한 번 결제, 구독 아님) 기능입니다. 메뉴가 안 보이면 스토어에서 앱을 업데이트해 주세요.</p>
+
+      <h2>기호가 이렇게 바뀝니다</h2>
+      <div class="table-wrap fit" role="region" aria-label="마크다운 기호와 한글 문서 비교" tabindex="0">
+        <table>
+          <thead><tr><th>AI 답변에 있는 기호</th><th>한글 문서에서</th></tr></thead>
+          <tbody>
+            <tr><td><code># 회의 결과</code></td><td>문서 제목(가운데, 굵게)</td></tr>
+            <tr><td><code>## 결정한 일</code></td><td>제목 줄. 공문서 번호를 고르면 1. 가. 순서로 번호가 붙음</td></tr>
+            <tr><td><code>- 예산 확정</code></td><td>목록</td></tr>
+            <tr><td><code>| 담당 | 기한 |</code></td><td>칸이 있는 표</td></tr>
+            <tr><td>그림, 링크 주소, 각주</td><td>빠짐</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>공문서 번호로 맞추려면</h2>
+      <p>번호에서 <strong>공문서 번호</strong>를 고르면 1. → 가. → 1) → 가) 순서로 다시 매깁니다. AI가 앞에 이미 붙여 둔 "1."이나 "가)"는 떼고 새로 붙이기 때문에 번호가 겹치지 않습니다. 보고서나 메모처럼 그대로 두고 싶으면 <strong>원래 기호 그대로</strong>를 고르세요.</p>
+
+      <h2>처음부터 잘 바뀌게 물어보는 법</h2>
+      <p>답변의 짜임새가 뚜렷할수록 한글 문서도 깔끔합니다. 질문 끝에 아래 문장을 붙여 보세요.</p>
+      <ul class="say">
+        <li><span>마크다운으로 써 줘. 문서 제목은 # 하나, 큰 항목은 ##, 세부 내용은 - 목록으로.</span><button type="button">복사</button></li>
+        <li><span>비교하는 내용은 마크다운 표로 만들어 줘. 표 안에서는 줄을 바꾸지 마.</span><button type="button">복사</button></li>
+        <li><span>그림문자(이모지)와 링크는 빼고, 문장은 "~함", "~임"으로 끝내 줘.</span><button type="button">복사</button></li>
+      </ul>
+
+      <h2>md 파일을 받았을 때</h2>
+      <p>끝이 <code>.md</code>인 파일은 마크다운으로 쓴 글자 파일입니다. 메모장 같은 앱으로 열면 글이 보입니다. 전체를 복사해서 위 2단계부터 똑같이 하면 한글 파일이 됩니다. 오픈한글이 md 파일을 바로 여는 것은 아니고, 글을 붙여 넣는 방식입니다.</p>
+
+      <h2>다른 방법과 비교하면</h2>
+      <div class="table-wrap fit" role="region" aria-label="AI 답변 한글 변환 방법 비교" tabindex="0">
+        <table>
+          <thead><tr><th>방법</th><th>좋은 점</th><th>아쉬운 점</th></tr></thead>
+          <tbody>
+            <tr><td>PC 한글에 바로 붙이기</td><td>따로 준비할 것이 없음</td><td>기호가 남거나 표가 풀리면 손으로 고쳐야 함</td></tr>
+            <tr><td>AI에게 워드 파일로 받기</td><td>표가 유지되기 쉬움</td><td>한글에서 열어 HWP로 다시 저장해야 함</td></tr>
+            <tr><td>웹 변환 사이트</td><td>설치가 필요 없음</td><td>글이 그 사이트 서버로 올라감</td></tr>
+            <tr><td><strong>오픈한글 (휴대폰)</strong></td><td>휴대폰만으로 HWP·HWPX가 나옴</td><td>만들기는 프로 기능</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>제출하기 전에 볼 것</h2>
+      <ul>
+        <li><strong>숫자와 이름.</strong> AI는 그럴듯하게 틀립니다. 금액·날짜·법 조항은 원문과 맞춰 보세요.</li>
+        <li><strong>쪽 나눔.</strong> 중요한 서류라면 PC 한글에서도 한 번 열어 표와 쪽이 맞는지 확인하세요. 프로그램마다 조금 다르게 보일 수 있습니다.</li>
+        <li><strong>기관 양식.</strong> 정해진 양식이 있으면 새 문서를 만들지 말고 그 양식을 열어 내용을 옮기세요.</li>
+      </ul>
+
+  <script>
+    document.querySelectorAll('.say button').forEach(function (b) {
+      function show(t) { b.textContent = t; setTimeout(function () { b.textContent = '복사'; }, 1600); }
+      function old(t) {
+        var a = document.createElement('textarea'); a.value = t; a.style.cssText = 'position:fixed;top:0;opacity:0';
+        document.body.appendChild(a); a.select(); var ok = false;
+        try { ok = document.execCommand('copy'); } catch (e) {}
+        a.remove(); show(ok ? '복사됨' : '길게 눌러 복사');
+      }
+      b.addEventListener('click', function () {
+        var t = b.parentNode.querySelector('span').textContent;
+        if (!navigator.clipboard) return old(t);
+        navigator.clipboard.writeText(t).then(function () { show('복사됨'); }, function () { old(t); });
+      });
+    });
+  </script>
+
+      <h2>자주 묻는 질문</h2>
+      <p><strong>Q. 챗GPT 답변을 한글 파일로 바로 받을 수 있나요?</strong><br>답변을 복사해 오픈한글에 붙여 넣으면 HWP나 HWPX 파일로 만들어 줍니다. 제목·목록·표를 알아봅니다.</p>
+      <p><strong>Q. 표도 한글 표로 바뀌나요?</strong><br>네. 마크다운 표(| 기호로 칸을 나눈 표)는 칸이 있는 한글 표로 들어갑니다.</p>
+      <p><strong>Q. 무료인가요?</strong><br>붙여 넣기까지는 무료이고, 한글 문서 만들기는 오픈한글 프로(한 번 결제, 구독 아님) 기능입니다.</p>
+      <p><strong>Q. 붙여 넣은 글이 서버로 올라가나요?</strong><br>아니요. 휴대폰 안에서 바꿉니다. 무료판은 광고를 보여 주려고 광고 SDK가 동작합니다.</p>
+
+      <div class="end-card">
+        <div>
+          <strong>오픈한글 — HWP·HWPX 뷰어 + 편집 + 변환기</strong><br>
+          <small>AI가 써 준 글을 제출할 수 있는 한글 파일로.</small>
+        </div>
+        <div class="btns">
+          <a class="btn" href="https://apps.apple.com/kr/app/id6795895589?ct=seo-guide-60-end" rel="noopener">App Store에서 받기</a>
+          <a class="btn btn-alt" href="https://play.google.com/store/apps/details?id=com.greego.openhangul&amp;referrer=utf8%3D1%26utm_source%3Dgiroklabs-guide%26utm_medium%3Dseo%26utm_campaign%3Dseo-guide-60-end" rel="noopener">Google Play에서 받기</a>
+        </div>
+      </div>
+
+      <section class="related" aria-label="관련 가이드">
+        <h2>관련 가이드</h2>
+        <ul>
+          <li><a href="./31-hwp-hwpx-convert.html">HWP를 HWPX로(HWPX를 HWP로) 바꾸는 법</a></li>
+          <li><a href="./18-hwp-table-to-excel.html">한글(HWP) 표를 엑셀로 옮기는 법</a></li>
+          <li><a href="./04-hwp-comparison-table.html">신구대조표 작성법</a></li>
+          <li><a href="./03-iphone-hwp-to-pdf.html">한글(HWP·HWPX) 파일을 PDF로 변환하는 법</a></li>
+        </ul>
+      </section>
+
+      <p class="small">ChatGPT는 OpenAI의 상표입니다. 오픈한글은 OpenAI와 관련이 없습니다.</p>
+    </article>
+  </main>
+
+  <footer>GIROK labs · 오픈한글은 한글과컴퓨터와 관련이 없는 독립 앱입니다.</footer>
+</body>
+</html>
