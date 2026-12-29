@@ -1,0 +1,13 @@
+{
+  "v": 1,
+  "apps": {
+    "dartpro": { "ios": false, "android": false },
+    "jajimasubway": { "ios": false, "android": false },
+    "macroview": { "ios": false, "android": false },
+    "dividend": { "ios": false },
+    "sendlimit": { "ios": false },
+    "firetoday": { "ios": false },
+    "housescale": { "ios": false, "android": false },
+    "reportdrop": { "ios": false, "android": false }
+  }
+}
