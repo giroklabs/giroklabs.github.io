@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>거래명세서 양식·견적서 양식 무료 — 채우면 합계 자동, A4 인쇄</title>
+  <meta name="description" content="거래명세서와 견적서를 화면에서 채워 A4로 인쇄하거나 PDF로 저장하세요. 부가세 별도·포함·면세와 합계, 일금 한글 금액이 저절로 계산됩니다. 가입도 설치도 없습니다.">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="거래명세서·견적서 양식, 채우고 바로 인쇄">
+  <meta property="og:description" content="거래명세서와 견적서를 화면에서 채워 A4로 인쇄하거나 PDF로 저장하세요. 부가세 별도·포함·면세와 합계, 일금 한글 금액이 저절로 계산됩니다. 가입도 설치도 없습니다.">
+  <meta property="og:url" content="https://giroklabs.github.io/guides/64-transaction-statement-quote-maker.html">
+  <meta property="og:image" content="https://giroklabs.github.io/guides/og/64-transaction-statement-quote-maker.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <link rel="stylesheet" href="./style.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "거래명세서를 PDF로 저장하려면 어떻게 하나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "인쇄하기를 누른 뒤 인쇄 화면에서 PDF로 저장을 고르세요. 파일 이름은 문서 종류, 거래처, 날짜로 만들어집니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "거래명세서 두 장을 한 번에 뽑을 수 있나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "네. \"A4 한 장에 2부\"를 켜면 보관용과 전달용이 위아래로 들어갑니다. 품목이 8개 이하일 때 됩니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "적은 내용이 저장되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "아니요. 서버로 보내지 않고 이 기기에도 남기지 않습니다. 화면을 닫기 전에 인쇄하거나 PDF로 저장하세요."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "직인도 넣을 수 있나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "이 페이지에서는 안 됩니다. 인쇄한 종이에 찍거나, 도장이 들어간 PDF가 필요하면 오픈견적 앱을 쓰세요."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "오픈견적 앱은 무료인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "문서를 몇 장 만들든 무료이고 아래에 배너 광고가 나옵니다. 광고 제거는 한 번 결제이며 구독이 아닙니다."
+      }
+    }
+  ]
+}
+  </script>
+  <style>
+    .fit table { min-width: 0; word-break: keep-all; overflow-wrap: anywhere; }
+    .fit th, .fit td { padding-left: 9px; padding-right: 9px; }
+    .fit td:first-child, .fit th:first-child { width: 34%; }
+  </style>
+  <link rel="canonical" href="https://giroklabs.github.io/guides/64-transaction-statement-quote-maker.html">
+  <script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "거래명세서·견적서 양식, 채우고 바로 인쇄",
+ "datePublished": "2026-12-30",
+ "dateModified": "2026-12-30",
+ "inLanguage": "ko",
+ "mainEntityOfPage": "https://giroklabs.github.io/guides/64-transaction-statement-quote-maker.html",
+ "image": "https://giroklabs.github.io/guides/og/64-transaction-statement-quote-maker.jpg",
+ "author": {
+  "@type": "Organization",
+  "name": "기록랩스 (GIROK labs)",
+  "url": "https://giroklabs.github.io/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "기록랩스 (GIROK labs)",
+  "url": "https://giroklabs.github.io/"
+ }
+}
+  </script>
+</head>
+<body>
+  <header>
+    <nav class="nav" aria-label="사이트 탐색">
+      <a class="brand" href="https://giroklabs.github.io/">GIROK labs</a>
+      <span class="badge">오픈견적 가이드 64</span>
+    </nav>
+  </header>
+
+  <main>
+    <article>
+      <h1>거래명세서·견적서 양식, 채우고 바로 인쇄</h1>
+      <p class="meta">기록랩스 · 2026-12-30 작성</p>
+      <p class="lead">엑셀 파일을 받지 않아도 됩니다. 아래에 품목과 단가를 적으면 <strong>공급가액, 부가세, 합계, 일금 한글 금액</strong>이 바로 나오고, 그대로 A4로 인쇄하거나 PDF로 저장할 수 있습니다.</p>
+
+      <style>
+        .qf { display: grid; gap: 14px; margin: 0 0 16px; }
+        .qf fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
+        .qf legend, .qf h3 { font-size: 16px; font-weight: 700; margin: 0 0 8px; padding: 0; }
+        .qf .g2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+        .qf .w { grid-column: 1 / -1; }
+        .qf label { display: grid; gap: 4px; font-size: 14px; min-width: 0; }
+        .qf input[type=text], .qf input[type=date] { width: 100%; box-sizing: border-box; min-height: 44px; padding: 0 12px; border: 1px solid rgba(128,128,128,.6); border-radius: 8px; background: none; color: inherit; font: inherit; font-size: 16px; min-width: 0; }
+        .pick { display: flex; flex-wrap: wrap; gap: 8px; }
+        .pick label { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 14px; border: 1px solid rgba(128,128,128,.6); border-radius: 8px; font-size: 15px; cursor: pointer; }
+        .pick label:has(:checked) { border-color: currentColor; box-shadow: inset 0 0 0 1px currentColor; font-weight: 700; }
+        .it { border: 1px solid rgba(128,128,128,.35); border-radius: 10px; padding: 12px; margin: 0 0 10px; }
+        .it .r { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px; }
+        .it .r label:nth-child(1) { grid-column: span 4; } .it .r label:nth-child(2) { grid-column: span 2; }
+        .it .r label:nth-child(3) { grid-column: span 2; } .it .r label:nth-child(4) { grid-column: span 4; }
+        .it .f { display: flex; justify-content: space-between; align-items: center; margin-top: 8px; min-height: 44px; }
+        .it .f b { font-variant-numeric: tabular-nums; }
+        .btn2 { min-height: 44px; padding: 0 18px; border: 1px solid currentColor; border-radius: 8px; background: none; color: inherit; font: inherit; cursor: pointer; }
+        .btn2.main { background: #111827; color: #fff; border-color: #111827; font-weight: 700; }
+        .lnk { min-height: 44px; border: 0; background: none; color: inherit; font: inherit; font-size: 14px; text-decoration: underline; cursor: pointer; }
+        .acts { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 12px; }
+        .sumline { font-size: 18px; margin: 0 0 12px; font-variant-numeric: tabular-nums; }
+        .paperwrap { overflow-x: auto; border: 1px solid rgba(128,128,128,.35); border-radius: 8px; background: #fff; }
+        .paper { min-width: 640px; padding: 18px; color: #000; background: #fff; box-sizing: border-box; }
+        .paper + .paper { border-top: 1px dashed #777; }
+        .paper .t { display: flex; justify-content: space-between; align-items: end; margin: 0 0 8px; }
+        .paper .t b { font-size: 22px; letter-spacing: .3em; }
+        .paper .t span { font-size: 12px; }
+        .paper table { width: 100%; min-width: 0; border-collapse: collapse; table-layout: fixed; margin: 0 0 -1px; color: #000; }
+        .paper th, .paper td { border: 1px solid #333; padding: 3px 6px !important; height: 24px; font-size: 12px; line-height: 1.35; color: #000; background: #fff; overflow-wrap: anywhere; vertical-align: middle !important; width: auto !important; }
+        .paper th { background: #f1f1ee; font-weight: 600; text-align: center; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+        .paper .n { text-align: right; font-variant-numeric: tabular-nums; }
+        .paper .c { text-align: center; }
+        .paper .big { font-size: 14px; font-weight: 700; }
+        .paper .foot { font-size: 10px; margin: 6px 0 0; color: #333; }
+        @media print {
+          @page { size: A4 portrait; margin: 8mm; }
+          header, footer, article > :not(.sheet), .sheet > :not(.paperwrap) { display: none !important; }
+          main, article, .sheet { margin: 0 !important; padding: 0 !important; max-width: none !important; }
+          .paperwrap { overflow: visible; border: 0; border-radius: 0; }
+          .paper { min-width: 0; padding: 2mm 4mm; page-break-inside: avoid; break-inside: avoid; }
+          .paper.half { min-height: 136mm; }
+          .paper.half + .paper.half { padding-top: 4mm; }
+          .paper:not(.half) td, .paper:not(.half) th { height: 8.5mm; }
+        }
+      </style>
+      <div class="sheet" id="sheet">
+        <h2>여기서 바로 만들기</h2>
+        <p>칸을 채우면 부가세와 합계가 바로 계산됩니다. 적은 내용은 어디로도 보내지 않으며, 화면을 닫으면 사라집니다.</p>
+        <form class="qf" id="qf" onsubmit="return false" autocomplete="off">
+          <fieldset><legend>문서</legend><div class="pick">
+            <label><input type="radio" name="kind" value="s" checked>거래명세서</label><label><input type="radio" name="kind" value="q">견적서</label></div></fieldset>
+          <fieldset><legend>부가세</legend><div class="pick">
+            <label><input type="radio" name="tax" value="sep" checked>별도</label><label><input type="radio" name="tax" value="inc">단가에 포함</label><label><input type="radio" name="tax" value="ex">면세</label></div></fieldset>
+          <fieldset><legend>받는 곳</legend><div class="g2">
+            <label>상호나 이름<input type="text" id="to" maxlength="40"></label><label>날짜<input type="date" id="date"></label></div></fieldset>
+          <fieldset><legend>보내는 곳 (우리 가게)</legend><div class="g2">
+            <label>상호<input type="text" id="co" maxlength="40"></label><label>대표자<input type="text" id="ceo" maxlength="20"></label>
+            <label>사업자번호<input type="text" id="biz" inputmode="numeric" maxlength="12"></label><label>전화<input type="text" id="tel" inputmode="tel" maxlength="20"></label>
+            <label class="w">주소<input type="text" id="addr" maxlength="70"></label></div></fieldset>
+          <div><h3>품목</h3><div id="items"></div><button type="button" class="btn2" id="add">품목 더하기</button></div>
+          <label>비고 (입금 계좌, 유효기간 등)<input type="text" id="memo" maxlength="90"></label>
+          <div class="pick" id="twowrap"><label><input type="checkbox" id="two">A4 한 장에 2부 (보관용·전달용, 품목 8개까지)</label></div>
+        </form>
+        <p class="sumline" aria-live="polite">합계 <strong id="sum">0원</strong></p>
+        <div class="acts"><button type="button" class="btn2 main" id="pr">인쇄하기 · PDF로 저장</button><button type="button" class="btn2" id="ex">예시 넣어 보기</button><button type="button" class="btn2" id="cl">모두 지우기</button></div>
+        <div class="paperwrap" id="papers" role="region" aria-label="인쇄될 모양" tabindex="0"></div>
+        <p>폰에서는 문서를 옆으로 밀어 볼 수 있습니다. PDF는 인쇄 화면에서 PDF로 저장을 고르면 됩니다.</p>
+      </div>
+      <script>
+        (function () {
+          var $ = function (i) { return document.getElementById(i); }, MAX = 15, items = [];
+          var blank = function () { return { n: '', s: '', q: '1', p: '' }; };
+          var won = function (v) { return v.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ','); };
+          var digits = function (t) { return (t || '').replace(/\D/g, '').slice(0, 12); };
+          // 오픈견적 앱과 같은 규칙: 줄 금액은 반올림, 부가세는 문서 전체 금액으로 한 번에 계산하고 원 미만은 버린다
+          function amount(it) {
+            var m = /^(\d{0,7})(?:\.(\d{0,3}))?$/.exec((it.q || '').replace(/,/g, '').trim()); if (!m || !it.p) return 0n;
+            var milli = BigInt((m[1] || '0') + ((m[2] || '') + '000').slice(0, 3));
+            return (BigInt(digits(it.p) || '0') * milli + 500n) / 1000n;
+          }
+          function totals(sum, tax) {
+            if (tax === 'sep') { var v = sum / 10n; return { supply: sum, vat: v, total: sum + v }; }
+            if (tax === 'inc') { var w = sum / 11n; return { supply: sum - w, vat: w, total: sum }; }
+            return { supply: sum, vat: 0n, total: sum };
+          }
+          function words(n) {
+            if (n === 0n) return '영';
+            var D = ['', '일', '이', '삼', '사', '오', '육', '칠', '팔', '구'], S = ['', '십', '백', '천'], B = ['', '만', '억', '조', '경'], r = '', b = 0;
+            while (n > 0n) { var c = Number(n % 10000n), s = ''; n /= 10000n; for (var i = 0; c > 0; i++) { var d = c % 10; if (d) s = D[d] + S[i] + s; c = (c - d) / 10; } if (s) r = s + B[b] + r; b++; }
+            return r;
+          }
+          window.quoteCalc = { amount: amount, totals: totals, words: words };
+          var val = function (n) { return document.querySelector('input[name=' + n + ']:checked').value; };
+          var el = function (t, c, x) { var e = document.createElement(t); if (c) e.className = c; if (x !== undefined) e.textContent = x; return e; };
+          function row(cells) { var tr = el('tr'); cells.forEach(function (c) { var e = el(c[0], c[1], c[2]); if (c[3]) e.colSpan = c[3]; tr.appendChild(e); }); return tr; }
+          function paper(half, tag) {
+            var k = val('kind'), tax = val('tax'), sum = items.reduce(function (a, i) { return a + amount(i); }, 0n), t = totals(sum, tax);
+            var p = el('div', 'paper' + (half ? ' half' : '')), h = el('div', 't');
+            h.appendChild(el('b', '', k === 'q' ? '견적서' : '거래명세서')); h.appendChild(el('span', '', tag || '')); p.appendChild(h);
+            var a = el('table'), d = $('date').value ? $('date').value.split('-') : null;
+            a.appendChild(row([['th', '', '날짜'], ['td', '', d ? d[0] + '년 ' + +d[1] + '월 ' + +d[2] + '일' : '', 2], ['th', '', '사업자번호'], ['td', '', $('biz').value, 3]]));
+            a.appendChild(row([['th', '', '받는 곳'], ['td', '', $('to').value ? $('to').value + ' 귀하' : '', 2], ['th', '', '상호'], ['td', '', $('co').value], ['th', '', '대표자'], ['td', '', $('ceo').value ? $('ceo').value + '  (인)' : '(인)']]));
+            a.appendChild(row([['th', '', '합계'], ['td', 'big', sum ? won(t.total) + '원' : '', 2], ['th', '', '주소'], ['td', '', $('addr').value, 3]]));
+            a.appendChild(row([['th', '', '금액'], ['td', '', sum ? '일금 ' + words(t.total) + '원정' : '', 2], ['th', '', '전화'], ['td', '', $('tel').value, 3]]));
+            p.appendChild(a);
+            var b = el('table'), g = document.createElement('colgroup'); [6, 34, 16, 10, 16, 18].forEach(function (w) { var c = el('col'); c.style.width = w + '%'; g.appendChild(c); }); b.appendChild(g);
+            b.appendChild(row([['th', '', ''], ['th', '', '품목'], ['th', '', '규격'], ['th', '', '수량'], ['th', '', '단가'], ['th', '', '금액']]));
+            var rows = Math.max(half ? 8 : 12, items.length);
+            for (var i = 0; i < rows; i++) { var it = items[i], on = it && (it.n || it.p); b.appendChild(row([['td', 'c', i + 1], ['td', '', on ? it.n : ''], ['td', '', on ? it.s : ''], ['td', 'n', on ? it.q : ''], ['td', 'n', on && it.p ? won(digits(it.p)) : ''], ['td', 'n', on && it.p ? won(amount(it)) : '']])); }
+            p.appendChild(b);
+            var c = el('table');
+            c.appendChild(row([['th', '', '공급가액'], ['td', 'n', sum ? won(t.supply) : ''], ['th', '', '부가세'], ['td', 'n', sum ? (tax === 'ex' ? '면세' : won(t.vat)) : ''], ['th', '', '합계'], ['td', 'n big', sum ? won(t.total) : '']]));
+            c.appendChild(row([['th', '', '비고'], ['td', '', $('memo').value, 5]]));
+            p.appendChild(c);
+            p.appendChild(el('p', 'foot', '이 문서는 세금계산서가 아닙니다.' + (tax === 'inc' ? ' 단가와 금액은 부가세가 포함된 값입니다.' : '')));
+            return { el: p, total: t.total };
+          }
+          function draw() {
+            var k = val('kind'), two = $('two'), box = $('papers'); $('twowrap').hidden = k === 'q'; two.disabled = items.length > 8; if (two.disabled) two.checked = false;
+            box.textContent = ''; var p;
+            if (k === 's' && two.checked) { p = paper(true, '공급자 보관용'); box.appendChild(p.el); box.appendChild(paper(true, '공급받는 분 보관용').el); }
+            else { p = paper(false); box.appendChild(p.el); }
+            $('sum').textContent = won(p.total) + '원';
+            [].forEach.call(document.querySelectorAll('.it .f b'), function (b, i) { b.textContent = won(amount(items[i])) + '원'; });
+          }
+          function list() {
+            var box = $('items'); box.textContent = '';
+            items.forEach(function (it, i) {
+              var d = el('div', 'it'), r = el('div', 'r');
+              [['품목', 'n', 40], ['규격', 's', 16], ['수량', 'q', 11], ['단가 (원)', 'p', 15]].forEach(function (f) {
+                var l = el('label', '', f[0]), x = el('input'); x.type = 'text'; x.maxLength = f[2]; x.value = f[1] === 'p' && it.p ? won(digits(it.p)) : it[f[1]]; if (f[1] === 'q') x.inputMode = 'decimal'; if (f[1] === 'p') x.inputMode = 'numeric';
+                x.addEventListener('input', function () { if (f[1] === 'p') { it.p = digits(x.value).replace(/^0+(?=\d)/, ''); x.value = it.p ? won(it.p) : ''; } else if (f[1] === 'q') { it.q = x.value = x.value.replace(/[^\d.]/g, ''); } else it[f[1]] = x.value; draw(); });
+                l.appendChild(x); r.appendChild(l);
+              });
+              var f = el('div', 'f'); f.appendChild(el('b')); var del = el('button', 'lnk', '이 품목 빼기'); del.type = 'button'; del.onclick = function () { items.splice(i, 1); if (!items.length) items = [blank()]; list(); }; f.appendChild(del);
+              d.appendChild(r); d.appendChild(f); box.appendChild(d);
+            });
+            $('add').disabled = items.length >= MAX; $('add').textContent = items.length >= MAX ? '한 장에 15개까지' : '품목 더하기'; draw();
+          }
+          $('add').onclick = function () { items.push(blank()); list(); var L = document.querySelectorAll('.it'); L[L.length - 1].querySelector('input').focus(); };
+          $('biz').addEventListener('input', function () { var v = digits(this.value).slice(0, 10); this.value = v.length > 5 ? v.slice(0, 3) + '-' + v.slice(3, 5) + '-' + v.slice(5) : v.length > 3 ? v.slice(0, 3) + '-' + v.slice(3) : v; });
+          $('qf').addEventListener('input', draw); $('qf').addEventListener('change', draw);
+          var today = function () { var d = new Date(); $('date').value = d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); };
+          var typed = function () { return ['to', 'co', 'ceo', 'biz', 'tel', 'addr', 'memo'].some(function (i) { return $(i).value; }) || items.some(function (i) { return i.n || i.p || i.s; }); };
+          $('ex').onclick = function () {
+            if (typed() && !confirm('적은 내용을 지우고 예시로 바꿀까요?')) return;
+            $('to').value = '한빛상사'; $('co').value = '우리설비'; $('ceo').value = '김하늘'; $('biz').value = '000-00-00000'; $('tel').value = '02-000-0000'; $('addr').value = '서울시 ○○구 ○○로 12'; $('memo').value = '부품 보증 6개월';
+            items = [{ n: '벽걸이 에어컨 청소', s: '6평형', q: '3', p: '80000' }, { n: '배관 교체', s: 'm', q: '12.5', p: '9000' }, { n: '출장비', s: '', q: '1', p: '30000' }]; list();
+          };
+          $('cl').onclick = function () { if (typed() && !confirm('적은 내용을 모두 지울까요?')) return; ['to', 'co', 'ceo', 'biz', 'tel', 'addr', 'memo'].forEach(function (i) { $(i).value = ''; }); items = [blank()]; $('two').checked = false; today(); list(); };
+          $('pr').onclick = function () { window.print(); };
+          var title = document.title;
+          addEventListener('beforeprint', function () { document.title = [val('kind') === 'q' ? '견적서' : '거래명세서', $('to').value, $('date').value].filter(Boolean).join('_'); });
+          addEventListener('afterprint', function () { document.title = title; });
+          items = [blank()]; today(); list();
+        })();
+      </script>
+
+      <div class="top-cta">
+        <div>
+          <strong>다음에도 또 쓰신다면: 오픈견적</strong><br>
+          <small>단가표·거래처 저장 · 직인 찍힌 PDF를 카톡·문자로 · 만드는 개수 제한 없음</small>
+        </div>
+        <div class="btns">
+          <a class="btn" href="https://apps.apple.com/kr/app/id6836805933?ct=seo-guide-64" rel="noopener">App Store에서 받기</a>
+          <a class="btn btn-alt" href="https://play.google.com/store/apps/details?id=com.greego.openquote&amp;referrer=utf8%3D1%26utm_source%3Dgiroklabs-guide%26utm_medium%3Dseo%26utm_campaign%3Dseo-guide-64" rel="noopener">Google Play에서 받기</a>
+        </div>
+      </div>
+
+
+      <h2>칸마다 무엇을 쓰나</h2>
+      <div class="table-wrap fit" role="region" aria-label="거래명세서와 견적서 칸 설명" tabindex="0">
+        <table>
+          <thead><tr><th>칸</th><th>쓰는 내용</th></tr></thead>
+          <tbody>
+            <tr><td>날짜</td><td>거래명세서는 물건을 넘기거나 일을 마친 날, 견적서는 견적을 낸 날</td></tr>
+            <tr><td>받는 곳</td><td>거래처 상호나 손님 이름. "귀하"는 저절로 붙습니다</td></tr>
+            <tr><td>사업자번호·대표자</td><td>우리 가게 것을 씁니다. 도장은 인쇄한 뒤 (인) 자리에 찍으세요</td></tr>
+            <tr><td>규격</td><td>크기, 용량, 단위. 없으면 비워 둡니다</td></tr>
+            <tr><td>비고</td><td>입금 계좌, 견적 유효기간, 보증 기간처럼 꼭 알릴 것 하나</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>부가세 별도와 포함, 무엇을 고를까</h2>
+      <div class="table-wrap fit" role="region" aria-label="부가세 별도 포함 면세 비교" tabindex="0">
+        <table>
+          <thead><tr><th>고르는 때</th><th>100,000원을 적으면</th></tr></thead>
+          <tbody>
+            <tr><td><strong>별도</strong><br>단가에 부가세를 안 넣었을 때</td><td>공급가액 100,000 + 부가세 10,000 = <strong>110,000원</strong></td></tr>
+            <tr><td><strong>단가에 포함</strong><br>받을 총액을 이미 말했을 때</td><td>공급가액 90,910 + 부가세 9,090 = <strong>100,000원</strong></td></tr>
+            <tr><td><strong>면세</strong><br>부가세가 없는 거래</td><td><strong>100,000원</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>부가세는 품목마다 따로 셈하지 않고 문서 합계로 한 번에 계산하며, 원 미만은 버립니다. 거래처 프로그램과 1원 차이가 난다면 이 방식이 달라서일 수 있으니 미리 맞춰 보세요.</p>
+
+      <h2>거래명세서와 견적서의 차이</h2>
+      <p>견적서는 일하기 <strong>전에</strong> "이 금액에 하겠습니다"라고 보내는 문서이고, 거래명세서는 물건을 넘기거나 일을 마친 <strong>뒤에</strong> 무엇을 얼마에 거래했는지 적는 문서입니다. 위에서 문서 종류만 바꾸면 적은 품목은 그대로 남습니다.</p>
+      <div class="note-box">
+        <strong>세금계산서가 아닙니다.</strong> 거래명세서와 견적서는 거래 내용을 확인하는 문서입니다. 세금계산서는 국세청 홈택스에서 따로 발급하세요.
+      </div>
+
+
+
+      <h2>자주 묻는 질문</h2>
+      <p><strong>Q. 거래명세서를 PDF로 저장하려면 어떻게 하나요?</strong><br>인쇄하기를 누른 뒤 인쇄 화면에서 PDF로 저장을 고르세요. 파일 이름은 문서 종류, 거래처, 날짜로 만들어집니다.</p>
+      <p><strong>Q. 거래명세서 두 장을 한 번에 뽑을 수 있나요?</strong><br>네. "A4 한 장에 2부"를 켜면 보관용과 전달용이 위아래로 들어갑니다. 품목이 8개 이하일 때 됩니다.</p>
+      <p><strong>Q. 적은 내용이 저장되나요?</strong><br>아니요. 서버로 보내지 않고 이 기기에도 남기지 않습니다. 화면을 닫기 전에 인쇄하거나 PDF로 저장하세요.</p>
+      <p><strong>Q. 직인도 넣을 수 있나요?</strong><br>이 페이지에서는 안 됩니다. 인쇄한 종이에 찍거나, 도장이 들어간 PDF가 필요하면 오픈견적 앱을 쓰세요.</p>
+      <p><strong>Q. 오픈견적 앱은 무료인가요?</strong><br>문서를 몇 장 만들든 무료이고 아래에 배너 광고가 나옵니다. 광고 제거는 한 번 결제이며 구독이 아닙니다.</p>
+
+      <div class="end-card">
+        <div>
+          <strong>같은 거래처에 또 보낼 때는 눌러서 담으세요</strong><br>
+          <small>오픈견적 · 저장한 단가표에서 골라 담고 직인까지 찍어 보냅니다.</small>
+        </div>
+        <div class="btns">
+          <a class="btn" href="https://apps.apple.com/kr/app/id6836805933?ct=seo-guide-64-end" rel="noopener">App Store에서 받기</a>
+          <a class="btn btn-alt" href="https://play.google.com/store/apps/details?id=com.greego.openquote&amp;referrer=utf8%3D1%26utm_source%3Dgiroklabs-guide%26utm_medium%3Dseo%26utm_campaign%3Dseo-guide-64-end" rel="noopener">Google Play에서 받기</a>
+        </div>
+      </div>
+
+      <section class="related" aria-label="관련 가이드">
+        <h2>관련 가이드</h2>
+        <ul>
+          <li><a href="./07-vat-separate-included-quote.html">견적서 부가세 별도·포함 계산과 거래명세서 전환</a></li>
+          <li><a href="./19-simple-receipt-how-to.html">간이영수증 양식·작성법</a></li>
+          <li><a href="./06-iphone-quote-invoice-pdf.html">아이폰 거래명세서·견적서 만들기</a></li>
+        </ul>
+      </section>
+
+    </article>
+  </main>
+
+  <footer>GIROK labs · 오픈견적은 기록랩스가 만든 앱입니다.</footer>
+</body>
+</html>
