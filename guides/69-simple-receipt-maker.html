@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>간이영수증 양식 무료 — 채우면 합계 자동, A4 2부·빈 양식 인쇄</title>
+  <meta name="description" content="간이영수증을 화면에서 채우면 합계와 일금 한글 금액이 바로 계산됩니다. A4 한 장에 2부(공급자용·받는 분용)로 뽑거나 빈 양식만 출력할 수 있습니다. 가입도 설치도 없습니다.">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="간이영수증 양식, 채우고 바로 인쇄">
+  <meta property="og:description" content="간이영수증을 화면에서 채우면 합계와 일금 한글 금액이 바로 계산됩니다. A4 한 장에 2부(공급자용·받는 분용)로 뽑거나 빈 양식만 출력할 수 있습니다. 가입도 설치도 없습니다.">
+  <meta property="og:url" content="https://giroklabs.github.io/guides/69-simple-receipt-maker.html">
+  <meta property="og:image" content="https://giroklabs.github.io/guides/og/69-simple-receipt-maker.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <link rel="stylesheet" href="./style.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "A4 한 장에 2부가 나란히 뽑히나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "네. \"A4 한 장에 2부\"를 켜면 공급자 보관용과 받는 분 보관용이 나란히 나옵니다. 인쇄한 뒤 반으로 잘라 쓰면 됩니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "빈 양식만 출력할 수 있나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "네. \"빈 양식 인쇄\"를 누르면 상호·사업자번호·연락처·주소만 찍힌 빈 영수증이 나옵니다. 적고 있던 내용은 지워지지 않습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "적은 내용이 저장되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "아니요. 서버로 보내지 않고 이 기기에도 남기지 않습니다. 화면을 닫기 전에 인쇄하거나 PDF로 저장하세요."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "도장(직인)도 넣을 수 있나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "이 페이지에서는 인쇄한 뒤 (인) 자리에 직접 찍으시면 됩니다. 도장이 찍힌 PDF를 카톡·문자로 바로 보내려면 오픈견적 앱을 쓰세요."
+      }
+    }
+  ]
+}
+  </script>
+  <style>
+    .fit table { min-width: 0; word-break: keep-all; overflow-wrap: anywhere; }
+    .fit th, .fit td { padding-left: 9px; padding-right: 9px; }
+    .fit td:first-child, .fit th:first-child { width: 26%; }
+  </style>
+  <link rel="canonical" href="https://giroklabs.github.io/guides/69-simple-receipt-maker.html">
+  <script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "간이영수증 양식, 채우고 바로 인쇄",
+ "datePublished": "2027-01-02",
+ "dateModified": "2027-01-02",
+ "inLanguage": "ko",
+ "mainEntityOfPage": "https://giroklabs.github.io/guides/69-simple-receipt-maker.html",
+ "image": "https://giroklabs.github.io/guides/og/69-simple-receipt-maker.jpg",
+ "author": {
+  "@type": "Organization",
+  "name": "기록랩스 (GIROK labs)",
+  "url": "https://giroklabs.github.io/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "기록랩스 (GIROK labs)",
+  "url": "https://giroklabs.github.io/"
+ }
+}
+  </script>
+</head>
+<body>
+  <header>
+    <nav class="nav" aria-label="사이트 탐색">
+      <a class="brand" href="https://giroklabs.github.io/">GIROK labs</a>
+      <span class="badge">오픈견적 가이드 69</span>
+    </nav>
+  </header>
+
+  <main>
+    <article>
+      <h1>간이영수증 양식, 채우고 바로 인쇄</h1>
+      <p class="meta">기록랩스 · 2027-01-02 작성</p>
+      <p class="lead">종이 영수증 수첩을 찾지 않아도 됩니다. 품목과 단가만 적으면 <strong>합계와 일금 한글 금액</strong>이 바로 계산되고, A4 한 장에 2부로 나란히 인쇄됩니다.</p>
+
+      <style>
+        .qf { display: grid; gap: 14px; margin: 0 0 16px; }
+        .qf fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
+        .qf legend, .qf h3 { font-size: 16px; font-weight: 700; margin: 0 0 8px; padding: 0; }
+        .qf .g2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+        .qf .w { grid-column: 1 / -1; }
+        .qf label { display: grid; gap: 4px; font-size: 14px; min-width: 0; }
+        .qf input[type=text], .qf input[type=date] { width: 100%; box-sizing: border-box; min-height: 44px; padding: 0 12px; border: 1px solid rgba(128,128,128,.6); border-radius: 8px; background: none; color: inherit; font: inherit; font-size: 16px; min-width: 0; }
+        .pick { display: flex; flex-wrap: wrap; gap: 8px; }
+        .pick label { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 14px; border: 1px solid rgba(128,128,128,.6); border-radius: 8px; font-size: 15px; cursor: pointer; }
+        .pick label:has(:checked) { border-color: currentColor; box-shadow: inset 0 0 0 1px currentColor; font-weight: 700; }
+        .it { border: 1px solid rgba(128,128,128,.35); border-radius: 10px; padding: 12px; margin: 0 0 10px; }
+        .it .r { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px; }
+        .it .r label:nth-child(1) { grid-column: span 4; } .it .r label:nth-child(2) { grid-column: span 2; }
+        .it .r label:nth-child(3) { grid-column: span 2; } .it .r label:nth-child(4) { grid-column: span 4; }
+        .it .f { display: flex; justify-content: space-between; align-items: center; margin-top: 8px; min-height: 44px; }
+        .it .f b { font-variant-numeric: tabular-nums; }
+        .btn2 { min-height: 44px; padding: 0 18px; border: 1px solid currentColor; border-radius: 8px; background: none; color: inherit; font: inherit; cursor: pointer; }
+        .btn2.main { background: #111827; color: #fff; border-color: #111827; font-weight: 700; }
+        .lnk { min-height: 44px; border: 0; background: none; color: inherit; font: inherit; font-size: 14px; text-decoration: underline; cursor: pointer; }
+        .acts { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 12px; }
+        .sumline { font-size: 18px; margin: 0 0 12px; font-variant-numeric: tabular-nums; }
+        .paperwrap { overflow-x: auto; border: 1px solid rgba(128,128,128,.35); border-radius: 8px; background: #fff; }
+        .paper { min-width: 640px; padding: 18px; color: #000; background: #fff; box-sizing: border-box; }
+        .paper + .paper { border-top: 1px dashed #777; }
+        .paper .t { display: flex; justify-content: space-between; align-items: end; margin: 0 0 8px; }
+        .paper .t b { font-size: 22px; letter-spacing: .3em; }
+        .paper .t span { font-size: 12px; }
+        .paper table { width: 100%; min-width: 0; border-collapse: collapse; table-layout: fixed; margin: 0 0 -1px; color: #000; }
+        .paper th, .paper td { border: 1px solid #333; padding: 3px 6px !important; height: 24px; font-size: 12px; line-height: 1.35; color: #000; background: #fff; overflow-wrap: anywhere; vertical-align: middle !important; width: auto !important; }
+        .paper th { background: #f1f1ee; font-weight: 600; text-align: center; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+        .paper .n { text-align: right; font-variant-numeric: tabular-nums; }
+        .paper .c { text-align: center; }
+        .paper .big { font-size: 14px; font-weight: 700; }
+        .paper .foot { font-size: 10px; margin: 6px 0 0; color: #333; }
+        @media print {
+          @page { size: A4 portrait; margin: 8mm; }
+          header, footer, article > :not(.sheet), .sheet > :not(.paperwrap) { display: none !important; }
+          main, article, .sheet { margin: 0 !important; padding: 0 !important; max-width: none !important; }
+          .paperwrap { overflow: visible; border: 0; border-radius: 0; }
+          .paper { min-width: 0; padding: 2mm 4mm; page-break-inside: avoid; break-inside: avoid; }
+          .paper.half { min-height: 136mm; }
+          .paper.half + .paper.half { padding-top: 4mm; }
+          .paper:not(.half) td, .paper:not(.half) th { height: 8.5mm; }
+        }
+        .sr-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+        .paper.sr-card { min-width: 0; padding: 14px; border: 1px solid #333; }
+        .paper.sr-card + .paper.sr-card { border-top: 1px solid #333; }
+        .sr-pair-print { display: grid; grid-template-columns: 1fr; gap: 10px; }
+        .sr-pair-print.side { grid-template-columns: 1fr 1fr; gap: 8mm; }
+        @media print {
+          .sr-pair-print.side { grid-template-columns: 1fr 1fr; gap: 6mm; }
+          .paper.sr-card { padding: 3mm; page-break-inside: avoid; break-inside: avoid; }
+          .paper.sr-card td, .paper.sr-card th { height: 7.5mm; font-size: 11px; }
+        }
+      </style>
+      <div class="sheet" id="sheet">
+        <h2>여기서 바로 만들기</h2>
+        <p>품목과 금액을 적으면 <strong>합계와 일금 한글 금액</strong>이 바로 계산됩니다. 적은 내용은 어디로도 보내지 않으며, 화면을 닫으면 사라집니다.</p>
+        <form class="qf" id="qf" onsubmit="return false" autocomplete="off">
+          <fieldset><legend>기본 정보</legend><div class="g2">
+            <label>작성 날짜<input type="date" id="date"></label>
+            <label>받는 곳 (귀하)<input type="text" id="to" maxlength="30"></label>
+            <label>공급자 상호<input type="text" id="co" maxlength="30"></label>
+            <label>대표자 성명<input type="text" id="ceo" maxlength="20"></label>
+            <label>사업자번호<input type="text" id="biz" inputmode="numeric" maxlength="12"></label>
+            <label>전화<input type="text" id="tel" inputmode="tel" maxlength="20"></label>
+            <label class="w">사업장 주소<input type="text" id="addr" maxlength="60"></label></div></fieldset>
+          <div><h3>품목 (최대 10개)</h3><div id="items"></div><button type="button" class="btn2" id="add">품목 더하기</button></div>
+          <label>비고 (현금·카드, 영수 목적 등)<input type="text" id="memo" maxlength="60"></label>
+          <div class="pick"><label><input type="checkbox" id="two" checked>A4 한 장에 2부 (공급자용·받는 분용 나란히)</label></div>
+        </form>
+        <p class="sumline" aria-live="polite">합계 <strong id="sum">0원</strong></p>
+        <div class="acts">
+          <button type="button" class="btn2 main" id="pr">인쇄하기 · PDF로 저장</button>
+          <button type="button" class="btn2" id="blankPr">빈 양식 인쇄</button>
+          <button type="button" class="btn2" id="ex">예시 넣어 보기</button>
+          <button type="button" class="btn2" id="cl">모두 지우기</button>
+        </div>
+        <div class="paperwrap" id="papers" role="region" aria-label="인쇄될 모양" tabindex="0"></div>
+        <p>폰에서는 문서를 옆으로 밀어 볼 수 있습니다. "빈 양식 인쇄"는 우리 가게 정보만 찍힌 빈 영수증을 뽑습니다.</p>
+      </div>
+      <script>
+        (function () {
+          var $ = function (i) { return document.getElementById(i); }, MAX = 10, items = [], blankMode = false;
+          var blank = function () { return { n: '', q: '1', p: '' }; };
+          var digits = function (t) { return (t || '').replace(/\D/g, '').slice(0, 12); };
+          var won = function (v) { return v.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ','); };
+          var el = function (t, c, x) { var e = document.createElement(t); if (c) e.className = c; if (x !== undefined) e.textContent = x; return e; };
+          function amount(it) {
+            var q = Number((it.q || '').replace(/[^\d.]/g, '')) || 0;
+            var p = Number(digits(it.p) || 0);
+            return Math.round(q * p);
+          }
+          function words(n) {
+            if (n === 0) return '영';
+            var D = ['', '일', '이', '삼', '사', '오', '육', '칠', '팔', '구'], S = ['', '십', '백', '천'], B = ['', '만', '억', '조'], r = '', b = 0;
+            while (n > 0) { var c = n % 10000, s = ''; n = Math.floor(n / 10000); for (var i = 0; c > 0; i++) { var d = c % 10; if (d) s = D[d] + S[i] + s; c = Math.floor(c / 10); } if (s) r = s + B[b] + r; b++; }
+            return r;
+          }
+          function row(cells) { var tr = el('tr'); cells.forEach(function (c) { var e = el(c[0], c[1], c[2]); if (c[3]) e.colSpan = c[3]; tr.appendChild(e); }); return tr; }
+          function buildCard(tag, isBlank) {
+            var sum = isBlank ? 0 : items.reduce(function (a, i) { return a + amount(i); }, 0);
+            var p = el('div', 'paper sr-card');
+            var h = el('div', 't');
+            h.appendChild(el('b', '', '영 수 증'));
+            h.appendChild(el('span', '', tag || ''));
+            p.appendChild(h);
+            var a = el('table');
+            a.appendChild(row([['th', '', '귀하'], ['td', '', isBlank ? '              귀하' : ($('to').value ? $('to').value + ' 귀하' : ''), 3]]));
+            a.appendChild(row([['th', '', '사업자번호'], ['td', '', $('biz').value, 3]]));
+            a.appendChild(row([['th', '', '상호'], ['td', '', $('co').value], ['th', '', '성명'], ['td', '', $('ceo').value ? $('ceo').value + ' (인)' : '(인)']]));
+            a.appendChild(row([['th', '', '주소'], ['td', '', $('addr').value, 3]]));
+            a.appendChild(row([['th', '', '전화'], ['td', '', $('tel').value, 3]]));
+            var d = $('date').value ? $('date').value.split('-') : null;
+            a.appendChild(row([['th', '', '작성일'], ['td', 'c', isBlank ? '20   .   .   .' : (d ? d[0] + '.' + d[1] + '.' + d[2] : '')], ['th', '', '금액'], ['td', 'n big', sum ? won(sum) + '원' : '']]));
+            a.appendChild(row([['th', '', '합계(한글)'], ['td', '', sum ? '일금 ' + words(sum) + '원정' : '', 3]]));
+            p.appendChild(a);
+
+            var b = el('table'), g = document.createElement('colgroup');
+            [42, 14, 20, 24].forEach(function (w) { var c = el('col'); c.style.width = w + '%'; g.appendChild(c); });
+            b.appendChild(g);
+            b.appendChild(row([['th', '', '품목'], ['th', '', '수량'], ['th', '', '단가'], ['th', '', '금액']]));
+            var rows = Math.max(8, isBlank ? 0 : items.length);
+            for (var i = 0; i < rows; i++) {
+              var it = isBlank ? null : items[i], on = it && (it.n || it.p);
+              b.appendChild(row([
+                ['td', '', on ? it.n : ''],
+                ['td', 'n', on ? it.q : ''],
+                ['td', 'n', on && it.p ? won(digits(it.p)) : ''],
+                ['td', 'n', on && it.p ? won(amount(it)) : ''],
+              ]));
+            }
+            p.appendChild(b);
+
+            var c = el('table');
+            c.appendChild(row([['th', '', '비고'], ['td', '', isBlank ? '' : $('memo').value, 3]]));
+            p.appendChild(c);
+            p.appendChild(el('p', 'foot', '위 금액을 정히 영수함. ※ 세금계산서·적격증빙이 아닙니다.'));
+            return { el: p, sum: sum };
+          }
+          function draw() {
+            var two = $('two').checked, wrap = el('div', 'sr-pair-print' + (two ? ' side' : ''));
+            var box = $('papers'); box.textContent = '';
+            var first;
+            if (two) {
+              first = buildCard('공급자 보관용', blankMode);
+              wrap.appendChild(first.el);
+              wrap.appendChild(buildCard('공급받는 분 보관용', blankMode).el);
+            } else {
+              first = buildCard('영수증', blankMode);
+              wrap.appendChild(first.el);
+            }
+            box.appendChild(wrap);
+            $('sum').textContent = won(first.sum) + '원';
+            [].forEach.call(document.querySelectorAll('.it .f b'), function (b, i) { b.textContent = won(amount(items[i])) + '원'; });
+          }
+          function list() {
+            var box = $('items'); box.textContent = '';
+            items.forEach(function (it, i) {
+              var d = el('div', 'it'), r = el('div', 'r');
+              [['품목', 'n', 30], ['수량', 'q', 8], ['단가 (원)', 'p', 12]].forEach(function (f) {
+                var l = el('label', '', f[0]), x = el('input'); x.type = 'text'; x.maxLength = f[2];
+                x.value = f[1] === 'p' && it.p ? won(digits(it.p)) : it[f[1]];
+                if (f[1] === 'q') x.inputMode = 'decimal';
+                if (f[1] === 'p') x.inputMode = 'numeric';
+                x.addEventListener('input', function () {
+                  if (f[1] === 'p') { it.p = digits(x.value).replace(/^0+(?=\d)/, ''); x.value = it.p ? won(it.p) : ''; }
+                  else if (f[1] === 'q') { it.q = x.value = x.value.replace(/[^\d.]/g, ''); }
+                  else it[f[1]] = x.value;
+                  draw();
+                });
+                l.appendChild(x); r.appendChild(l);
+              });
+              var f = el('div', 'f'); f.appendChild(el('b'));
+              var del = el('button', 'lnk', '빼기'); del.type = 'button';
+              del.onclick = function () { items.splice(i, 1); if (!items.length) items = [blank()]; list(); };
+              f.appendChild(del); d.appendChild(r); d.appendChild(f); box.appendChild(d);
+            });
+            $('add').disabled = items.length >= MAX;
+            $('add').textContent = items.length >= MAX ? '한 장에 10개까지' : '품목 더하기';
+            draw();
+          }
+          window.simpleReceipt = { draw: draw };
+          $('add').onclick = function () { items.push(blank()); list(); };
+          $('biz').addEventListener('input', function () { var v = digits(this.value).slice(0, 10); this.value = v.length > 5 ? v.slice(0, 3) + '-' + v.slice(3, 5) + '-' + v.slice(5) : v.length > 3 ? v.slice(0, 3) + '-' + v.slice(3) : v; });
+          $('qf').addEventListener('input', draw); $('qf').addEventListener('change', draw);
+          var today = function () { var d = new Date(); $('date').value = d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); };
+          var typed = function () { return ['to', 'co', 'ceo', 'biz', 'tel', 'addr', 'memo'].some(function (i) { return $(i).value; }) || items.some(function (i) { return i.n || i.p; }); };
+          $('ex').onclick = function () {
+            if (typed() && !confirm('적은 내용을 지우고 예시로 바꿀까요?')) return;
+            $('to').value = '한빛사무소'; $('co').value = '우리문구'; $('ceo').value = '김하늘'; $('biz').value = '000-00-00000'; $('tel').value = '02-000-0000'; $('addr').value = '서울시 ○○구 ○○로 12'; $('memo').value = '현금 결제';
+            items = [{ n: '복사용지 A4 (1박스)', q: '1', p: '22000' }, { n: '볼펜 세트', q: '2', p: '3500' }];
+            list();
+          };
+          $('cl').onclick = function () {
+            if (typed() && !confirm('적은 내용을 모두 지울까요?')) return;
+            ['to', 'co', 'ceo', 'biz', 'tel', 'addr', 'memo'].forEach(function (i) { $(i).value = ''; });
+            items = [blank()]; $('two').checked = true; today(); list();
+          };
+          var title = document.title;
+          function doPrint(isBlank) {
+            blankMode = isBlank; draw();
+            document.title = ['간이영수증', isBlank ? '빈양식' : $('to').value, $('date').value].filter(Boolean).join('_');
+            window.print();
+          }
+          addEventListener('afterprint', function () { document.title = title; if (blankMode) { blankMode = false; draw(); } });
+          $('pr').onclick = function () { doPrint(false); };
+          $('blankPr').onclick = function () { doPrint(true); };
+          items = [blank()]; today(); list();
+        })();
+      </script>
+
+      <div class="top-cta">
+        <div>
+          <strong>영수증·거래명세서·직인 PDF를 폰에서 보내려면: 오픈견적</strong><br>
+          <small>견적서→거래명세서→영수증 한 번에 전환 · 직인 찍힌 PDF 공유 · 개수 제한 없음</small>
+        </div>
+        <div class="btns">
+          <a class="btn" href="https://apps.apple.com/kr/app/id6836805933?ct=seo-guide-69" rel="noopener">App Store에서 받기</a>
+          <a class="btn btn-alt" href="https://play.google.com/store/apps/details?id=com.greego.openquote&amp;referrer=utf8%3D1%26utm_source%3Dgiroklabs-guide%26utm_medium%3Dseo%26utm_campaign%3Dseo-guide-69" rel="noopener">Google Play에서 받기</a>
+        </div>
+      </div>
+
+
+      <h2>간이영수증, 언제까지 비용으로 인정되나</h2>
+      <div class="table-wrap fit" role="region" aria-label="간이영수증 인정 기준 요약" tabindex="0">
+        <table>
+          <thead><tr><th>구분</th><th>금액 기준</th></tr></thead>
+          <tbody>
+            <tr><td>일반 경비</td><td><strong>건당 3만 원 이하</strong>만 경비 인정 (초과 시 가산세 대상)</td></tr>
+            <tr><td>경조사비</td><td><strong>건당 20만 원 이하</strong> (청첩장·부고장 등 증빙 필요)</td></tr>
+            <tr><td>3만 원 초과 시</td><td>세금계산서·현금영수증·신용카드 매출전표 같은 <strong>적격증빙</strong>을 받아야 함</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>작성할 때 헷갈리는 부분은 <a href="./19-simple-receipt-how-to.html">간이영수증 양식·작성법 정리</a>에서 더 확인할 수 있습니다.</p>
+      <div class="note-box">
+        <strong>세금계산서·적격증빙이 아닙니다.</strong> 간이영수증은 거래 사실을 간단히 확인하는 종이입니다. 전자세금계산서는 국세청 홈택스에서 발급하세요.
+      </div>
+
+
+
+      <h2>자주 묻는 질문</h2>
+      <p><strong>Q. A4 한 장에 2부가 나란히 뽑히나요?</strong><br>네. "A4 한 장에 2부"를 켜면 공급자 보관용과 받는 분 보관용이 나란히 나옵니다. 인쇄한 뒤 반으로 잘라 쓰면 됩니다.</p>
+      <p><strong>Q. 빈 양식만 출력할 수 있나요?</strong><br>네. "빈 양식 인쇄"를 누르면 상호·사업자번호·연락처·주소만 찍힌 빈 영수증이 나옵니다. 적고 있던 내용은 지워지지 않습니다.</p>
+      <p><strong>Q. 적은 내용이 저장되나요?</strong><br>아니요. 서버로 보내지 않고 이 기기에도 남기지 않습니다. 화면을 닫기 전에 인쇄하거나 PDF로 저장하세요.</p>
+      <p><strong>Q. 도장(직인)도 넣을 수 있나요?</strong><br>이 페이지에서는 인쇄한 뒤 (인) 자리에 직접 찍으시면 됩니다. 도장이 찍힌 PDF를 카톡·문자로 바로 보내려면 오픈견적 앱을 쓰세요.</p>
+
+      <div class="end-card">
+        <div>
+          <strong>매번 같은 품목이면 저장해 두고 쓰세요</strong><br>
+          <small>오픈견적 · 단가표에서 눌러 담아 영수증과 거래명세서를 바로 만듭니다.</small>
+        </div>
+        <div class="btns">
+          <a class="btn" href="https://apps.apple.com/kr/app/id6836805933?ct=seo-guide-69-end" rel="noopener">App Store에서 받기</a>
+          <a class="btn btn-alt" href="https://play.google.com/store/apps/details?id=com.greego.openquote&amp;referrer=utf8%3D1%26utm_source%3Dgiroklabs-guide%26utm_medium%3Dseo%26utm_campaign%3Dseo-guide-69-end" rel="noopener">Google Play에서 받기</a>
+        </div>
+      </div>
+
+      <section class="related" aria-label="관련 가이드">
+        <h2>관련 가이드</h2>
+        <ul>
+          <li><a href="./19-simple-receipt-how-to.html">간이영수증 양식·작성법 정리</a></li>
+          <li><a href="./64-transaction-statement-quote-maker.html">거래명세서·견적서 양식, 채우고 바로 인쇄</a></li>
+          <li><a href="./07-vat-separate-included-quote.html">견적서 부가세 별도·포함 계산</a></li>
+        </ul>
+      </section>
+
+    </article>
+  </main>
+
+  <footer>GIROK labs · 오픈견적은 기록랩스가 만든 앱입니다.</footer>
+</body>
+</html>

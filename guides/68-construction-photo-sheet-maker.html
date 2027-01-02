@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>공사사진대지 양식 무료 — 사진 넣고 A4 인쇄·PDF 저장 (2컷·4컷)</title>
+  <meta name="description" content="현장 사진과 위치·공정·촬영일을 넣으면 A4 2컷 또는 4컷 공사사진대지로 자동 배치됩니다. 사진은 서버로 보내지 않고 이 기기 안에서만 처리됩니다. 빈 양식도 뽑을 수 있습니다.">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="공사사진대지 양식, 사진 넣고 바로 PDF">
+  <meta property="og:description" content="현장 사진과 위치·공정·촬영일을 넣으면 A4 2컷 또는 4컷 공사사진대지로 자동 배치됩니다. 사진은 서버로 보내지 않고 이 기기 안에서만 처리됩니다. 빈 양식도 뽑을 수 있습니다.">
+  <meta property="og:url" content="https://giroklabs.github.io/guides/68-construction-photo-sheet-maker.html">
+  <meta property="og:image" content="https://giroklabs.github.io/guides/og/68-construction-photo-sheet-maker.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <link rel="stylesheet" href="./style.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "넣은 현장 사진이 서버로 올라가나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "아니요. 브라우저 안에서만 읽어 미리 보기와 인쇄를 만듭니다. 화면을 닫으면 모두 지워집니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "PDF로 저장하려면 어떻게 하나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "인쇄하기를 누른 뒤 인쇄 화면에서 \"PDF로 저장\"을 고르면 됩니다. 파일 이름은 공사명과 촬영일로 자동 지정됩니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "사진이 12장보다 많으면 어떻게 하나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "12장씩 나눠 PDF로 저장한 뒤 오픈PDF로 하나로 합치면 편합니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "안드로이드에서도 되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "이 웹 도구는 아이폰·안드로이드·PC 브라우저에서 모두 됩니다. 오픈공사 앱은 현재 App Store에 있습니다."
+      }
+    }
+  ]
+}
+  </script>
+  <style>
+    .fit table { min-width: 0; word-break: keep-all; overflow-wrap: anywhere; }
+    .fit th, .fit td { padding-left: 9px; padding-right: 9px; }
+    .fit td:first-child, .fit th:first-child { width: 26%; }
+  </style>
+  <link rel="canonical" href="https://giroklabs.github.io/guides/68-construction-photo-sheet-maker.html">
+  <script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "공사사진대지 양식, 사진 넣고 바로 PDF",
+ "datePublished": "2027-01-02",
+ "dateModified": "2027-01-02",
+ "inLanguage": "ko",
+ "mainEntityOfPage": "https://giroklabs.github.io/guides/68-construction-photo-sheet-maker.html",
+ "image": "https://giroklabs.github.io/guides/og/68-construction-photo-sheet-maker.jpg",
+ "author": {
+  "@type": "Organization",
+  "name": "기록랩스 (GIROK labs)",
+  "url": "https://giroklabs.github.io/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "기록랩스 (GIROK labs)",
+  "url": "https://giroklabs.github.io/"
+ }
+}
+  </script>
+</head>
+<body>
+  <header>
+    <nav class="nav" aria-label="사이트 탐색">
+      <a class="brand" href="https://giroklabs.github.io/">GIROK labs</a>
+      <span class="badge">오픈공사 가이드 68</span>
+    </nav>
+  </header>
+
+  <main>
+    <article>
+      <h1>공사사진대지 양식, 사진 넣고 바로 PDF</h1>
+      <p class="meta">기록랩스 · 2027-01-02 작성</p>
+      <p class="lead">현장 끝나고 엑셀 칸에 사진을 하나씩 맞추지 않아도 됩니다. 아래에 사진을 올리고 <strong>위치·공정(전/중/후)·내용</strong>만 적으면 A4 제출용 PDF로 바로 뽑힙니다.</p>
+
+      <style>
+        .qf { display: grid; gap: 14px; margin: 0 0 16px; }
+        .qf fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
+        .qf legend, .qf h3 { font-size: 16px; font-weight: 700; margin: 0 0 8px; padding: 0; }
+        .qf .g2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+        .qf .w { grid-column: 1 / -1; }
+        .qf label { display: grid; gap: 4px; font-size: 14px; min-width: 0; }
+        .qf input[type=text], .qf input[type=date] { width: 100%; box-sizing: border-box; min-height: 44px; padding: 0 12px; border: 1px solid rgba(128,128,128,.6); border-radius: 8px; background: none; color: inherit; font: inherit; font-size: 16px; min-width: 0; }
+        .pick { display: flex; flex-wrap: wrap; gap: 8px; }
+        .pick label { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 14px; border: 1px solid rgba(128,128,128,.6); border-radius: 8px; font-size: 15px; cursor: pointer; }
+        .pick label:has(:checked) { border-color: currentColor; box-shadow: inset 0 0 0 1px currentColor; font-weight: 700; }
+        .it { border: 1px solid rgba(128,128,128,.35); border-radius: 10px; padding: 12px; margin: 0 0 10px; }
+        .it .r { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px; }
+        .it .r label:nth-child(1) { grid-column: span 4; } .it .r label:nth-child(2) { grid-column: span 2; }
+        .it .r label:nth-child(3) { grid-column: span 2; } .it .r label:nth-child(4) { grid-column: span 4; }
+        .it .f { display: flex; justify-content: space-between; align-items: center; margin-top: 8px; min-height: 44px; }
+        .it .f b { font-variant-numeric: tabular-nums; }
+        .btn2 { min-height: 44px; padding: 0 18px; border: 1px solid currentColor; border-radius: 8px; background: none; color: inherit; font: inherit; cursor: pointer; }
+        .btn2.main { background: #111827; color: #fff; border-color: #111827; font-weight: 700; }
+        .lnk { min-height: 44px; border: 0; background: none; color: inherit; font: inherit; font-size: 14px; text-decoration: underline; cursor: pointer; }
+        .acts { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 12px; }
+        .sumline { font-size: 18px; margin: 0 0 12px; font-variant-numeric: tabular-nums; }
+        .paperwrap { overflow-x: auto; border: 1px solid rgba(128,128,128,.35); border-radius: 8px; background: #fff; }
+        .paper { min-width: 640px; padding: 18px; color: #000; background: #fff; box-sizing: border-box; }
+        .paper + .paper { border-top: 1px dashed #777; }
+        .paper .t { display: flex; justify-content: space-between; align-items: end; margin: 0 0 8px; }
+        .paper .t b { font-size: 22px; letter-spacing: .3em; }
+        .paper .t span { font-size: 12px; }
+        .paper table { width: 100%; min-width: 0; border-collapse: collapse; table-layout: fixed; margin: 0 0 -1px; color: #000; }
+        .paper th, .paper td { border: 1px solid #333; padding: 3px 6px !important; height: 24px; font-size: 12px; line-height: 1.35; color: #000; background: #fff; overflow-wrap: anywhere; vertical-align: middle !important; width: auto !important; }
+        .paper th { background: #f1f1ee; font-weight: 600; text-align: center; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+        .paper .n { text-align: right; font-variant-numeric: tabular-nums; }
+        .paper .c { text-align: center; }
+        .paper .big { font-size: 14px; font-weight: 700; }
+        .paper .foot { font-size: 10px; margin: 6px 0 0; color: #333; }
+        @media print {
+          @page { size: A4 portrait; margin: 8mm; }
+          header, footer, article > :not(.sheet), .sheet > :not(.paperwrap) { display: none !important; }
+          main, article, .sheet { margin: 0 !important; padding: 0 !important; max-width: none !important; }
+          .paperwrap { overflow: visible; border: 0; border-radius: 0; }
+          .paper { min-width: 0; padding: 2mm 4mm; page-break-inside: avoid; break-inside: avoid; }
+          .paper.half { min-height: 136mm; }
+          .paper.half + .paper.half { padding-top: 4mm; }
+          .paper:not(.half) td, .paper:not(.half) th { height: 8.5mm; }
+        }
+        .ps-card { border: 1px solid rgba(128,128,128,.35); border-radius: 10px; padding: 12px; margin: 0 0 10px; display: grid; gap: 8px; }
+        .ps-card-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+        .ps-card-btns { display: flex; gap: 6px; align-items: center; }
+        .ps-card .g2 select { min-height: 44px; padding: 0 10px; border: 1px solid rgba(128,128,128,.6); border-radius: 8px; background: none; color: inherit; font: inherit; font-size: 15px; width: 100%; }
+        .ps-pick { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+        .ps-thumb { width: 72px; height: 54px; object-fit: cover; border-radius: 6px; border: 1px solid rgba(128,128,128,.4); background: #f3f4f6; }
+        .ps-page { min-width: 640px; padding: 18px; color: #000; background: #fff; box-sizing: border-box; }
+        .ps-page + .ps-page { border-top: 2px dashed #777; }
+        .ps-page .pt { display: flex; justify-content: space-between; align-items: end; margin: 0 0 8px; }
+        .ps-page .pt b { font-size: 20px; letter-spacing: .25em; }
+        .ps-page .pt span { font-size: 12px; color: #333; }
+        .ps-slot { border: 1px solid #333; margin: 0 0 10px; break-inside: avoid; page-break-inside: avoid; }
+        .ps-slot .imgbox { height: 240px; background: #fff; display: flex; align-items: center; justify-content: center; overflow: hidden; border-bottom: 1px solid #333; }
+        .ps-slot.cut4 .imgbox { height: 155px; }
+        .ps-slot .imgbox img { max-width: 100%; max-height: 100%; object-fit: contain; display: block; }
+        .ps-slot .imgbox .ph { color: #999; font-size: 12px; }
+        .ps-slot table { width: 100%; min-width: 0; border-collapse: collapse; table-layout: fixed; color: #000; margin: 0; }
+        .ps-slot th, .ps-slot td { border: 1px solid #333; border-left: 0; border-bottom: 0; padding: 4px 7px !important; font-size: 12px; height: 24px; color: #000; background: #fff; vertical-align: middle !important; }
+        .ps-slot tr th:first-child { border-left: 0; }
+        .ps-slot th { background: #f1f1ee; font-weight: 600; text-align: center; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+        .ps-grid4 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+        .ps-grid4 .ps-slot { margin: 0; }
+        @media print {
+          @page { size: A4 portrait; margin: 10mm; }
+          .ps-page { min-width: 0; padding: 0; page-break-after: always; break-after: page; }
+          .ps-page:last-child { page-break-after: auto; break-after: auto; }
+          .ps-page + .ps-page { border-top: 0; }
+          .ps-slot .imgbox { height: 102mm; }
+          .ps-slot.cut4 .imgbox { height: 82mm; }
+        }
+      </style>
+      <div class="sheet" id="sheet">
+        <h2>여기서 바로 만들기</h2>
+        <p>공사명과 사진을 넣으면 A4 공사사진대지로 자동 배치됩니다. <strong>모든 사진은 이 기기 브라우저 안에서만 처리</strong>되며 서버로 보내지 않습니다.</p>
+        <form class="qf" id="qf" onsubmit="return false" autocomplete="off">
+          <fieldset><legend>한 장당 사진 수</legend><div class="pick">
+            <label><input type="radio" name="layout" value="2" checked>A4 한 장에 2컷 (크게 보기)</label>
+            <label><input type="radio" name="layout" value="4">A4 한 장에 4컷 (많이 넣기)</label></div></fieldset>
+          <fieldset><legend>공사 정보</legend><div class="g2">
+            <label class="w">공사명<input type="text" id="proj" maxlength="60" placeholder="예: ○○아파트 102동 누수 보수공사"></label>
+            <label>시공업체·담당자<input type="text" id="co" maxlength="40"></label>
+            <label>기본 촬영일<input type="date" id="date"></label></div></fieldset>
+          <div>
+            <h3>사진 항목 (최대 12장)</h3>
+            <div id="cards"></div>
+            <button type="button" class="btn2" id="add">사진 칸 더하기</button>
+          </div>
+        </form>
+        <div class="acts">
+          <button type="button" class="btn2 main" id="pr">인쇄하기 · PDF로 저장</button>
+          <button type="button" class="btn2" id="blankPr">빈 양식 인쇄</button>
+          <button type="button" class="btn2" id="cl">모두 지우기</button>
+        </div>
+        <div class="paperwrap" id="papers" role="region" aria-label="인쇄될 모양" tabindex="0"></div>
+        <p>인쇄 화면에서 "PDF로 저장"을 고르면 바로 제출용 PDF가 됩니다. 여러 장을 넣어도 자동으로 쪽이 나뉩니다.</p>
+      </div>
+      <script>
+        (function () {
+          var $ = function (i) { return document.getElementById(i); }, MAX = 12, slots = [], blankMode = false;
+          var PHASES = ['시공 전', '시공 중', '시공 후', '자재·검수', '기타'];
+          var val = function (n) { return document.querySelector('input[name=' + n + ']:checked').value; };
+          var el = function (t, c, x) { var e = document.createElement(t); if (c) e.className = c; if (x !== undefined) e.textContent = x; return e; };
+          function todayStr() { var d = new Date(); return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }
+          function fmtDate(v) { if (!v) return ''; var p = v.split('-'); return p[0] + '-' + p[1] + '-' + p[2]; }
+          function newSlot(phase) { return { img: '', loc: '', phase: phase || '시공 전', date: $('date').value || todayStr(), note: '' }; }
+
+          function slotView(s, cut, isBlank) {
+            var box = el('div', 'ps-slot' + (cut === 4 ? ' cut4' : ''));
+            var ib = el('div', 'imgbox');
+            if (!isBlank && s.img) {
+              var im = document.createElement('img'); im.src = s.img; im.alt = s.loc || '현장 사진'; ib.appendChild(im);
+            } else {
+              ib.appendChild(el('span', 'ph', '사진 자리'));
+            }
+            box.appendChild(ib);
+            var tb = el('table'), g = document.createElement('colgroup');
+            [18, 32, 18, 32].forEach(function (w) { var c = el('col'); c.style.width = w + '%'; g.appendChild(c); });
+            tb.appendChild(g);
+            function addTr(cells) {
+              var tr = el('tr');
+              cells.forEach(function (c) { var e = el(c[0], c[1], c[2]); if (c[3]) e.colSpan = c[3]; tr.appendChild(e); });
+              tb.appendChild(tr);
+            }
+            addTr([['th', '', '위치'], ['td', '', isBlank ? '' : s.loc], ['th', '', '공정'], ['td', '', isBlank ? '' : s.phase]]);
+            addTr([['th', '', '촬영일'], ['td', '', isBlank ? '' : fmtDate(s.date)], ['th', '', '내용'], ['td', '', isBlank ? '' : s.note]]);
+            box.appendChild(tb);
+            return box;
+          }
+
+          function draw() {
+            var cut = parseInt(val('layout'), 10);
+            var box = $('papers'); box.textContent = '';
+            var list = blankMode ? new Array(cut).fill(null).map(function () { return newSlot(''); }) : slots;
+            var totalPages = Math.max(1, Math.ceil(list.length / cut));
+            for (var pIdx = 0; pIdx < totalPages; pIdx++) {
+              var page = el('div', 'ps-page');
+              var pt = el('div', 'pt');
+              pt.appendChild(el('b', '', '공사사진대지'));
+              pt.appendChild(el('span', '', (blankMode ? '공사명: __________________' : ($('proj').value || '공사명 미입력')) + ($('co').value ? ' · ' + $('co').value : '') + ' (' + (pIdx + 1) + '/' + totalPages + ')'));
+              page.appendChild(pt);
+              var chunk = list.slice(pIdx * cut, pIdx * cut + cut);
+              if (cut === 4) {
+                var gr = el('div', 'ps-grid4');
+                for (var j = 0; j < 4; j++) gr.appendChild(slotView(chunk[j] || { img: '', loc: '', phase: '', date: '', note: '' }, 4, blankMode || !chunk[j]));
+                page.appendChild(gr);
+              } else {
+                for (var k = 0; k < 2; k++) page.appendChild(slotView(chunk[k] || { img: '', loc: '', phase: '', date: '', note: '' }, 2, blankMode || !chunk[k]));
+              }
+              box.appendChild(page);
+            }
+          }
+
+          function renderCards() {
+            var wrap = $('cards'); wrap.textContent = '';
+            slots.forEach(function (s, i) {
+              var card = el('div', 'ps-card');
+              var top = el('div', 'ps-card-top');
+              top.appendChild(el('strong', '', '사진 ' + (i + 1)));
+              var btns = el('div', 'ps-card-btns');
+              if (i > 0) { var up = el('button', 'lnk', '위로'); up.type = 'button'; up.onclick = function () { var t = slots[i - 1]; slots[i - 1] = s; slots[i] = t; renderCards(); }; btns.appendChild(up); }
+              if (slots.length > 1) { var del = el('button', 'lnk', '빼기'); del.type = 'button'; del.onclick = function () { slots.splice(i, 1); renderCards(); }; btns.appendChild(del); }
+              top.appendChild(btns); card.appendChild(top);
+
+              var pk = el('div', 'ps-pick');
+              if (s.img) { var th = document.createElement('img'); th.src = s.img; th.className = 'ps-thumb'; pk.appendChild(th); }
+              var fi = document.createElement('input'); fi.type = 'file'; fi.accept = 'image/*';
+              fi.onchange = function () {
+                var f = fi.files && fi.files[0]; if (!f) return;
+                var reader = new FileReader();
+                reader.onload = function (ev) { s.img = ev.target.result; renderCards(); };
+                reader.readAsDataURL(f);
+              };
+              pk.appendChild(fi); card.appendChild(pk);
+
+              var g2 = el('div', 'g2');
+              var l1 = el('label', '', '위치 (동·호수·부위)'); var i1 = el('input'); i1.type = 'text'; i1.maxLength = 30; i1.value = s.loc; i1.oninput = function () { s.loc = i1.value; draw(); }; l1.appendChild(i1);
+              var l2 = el('label', '', '공정'); var sel = el('select');
+              PHASES.forEach(function (ph) { var o = el('option', '', ph); o.value = ph; if (ph === s.phase) o.selected = true; sel.appendChild(o); });
+              sel.onchange = function () { s.phase = sel.value; draw(); }; l2.appendChild(sel);
+              var l3 = el('label', '', '촬영일'); var i3 = el('input'); i3.type = 'date'; i3.value = s.date; i3.oninput = function () { s.date = i3.value; draw(); }; l3.appendChild(i3);
+              var l4 = el('label', '', '작업 내용 (한 줄)'); var i4 = el('input'); i4.type = 'text'; i4.maxLength = 40; i4.value = s.note; i4.oninput = function () { s.note = i4.value; draw(); }; l4.appendChild(i4);
+              g2.appendChild(l1); g2.appendChild(l2); g2.appendChild(l3); g2.appendChild(l4);
+              card.appendChild(g2); wrap.appendChild(card);
+            });
+            $('add').disabled = slots.length >= MAX;
+            $('add').textContent = slots.length >= MAX ? '한 번에 12장까지' : '사진 칸 더하기';
+            draw();
+          }
+
+          window.photoSheetTool = { draw: draw };
+          $('add').onclick = function () {
+            var nextPhase = slots.length === 1 ? '시공 후' : '시공 중';
+            slots.push(newSlot(nextPhase)); renderCards();
+          };
+          $('qf').addEventListener('input', draw);
+          $('qf').addEventListener('change', draw);
+          $('date').value = todayStr();
+          slots = [newSlot('시공 전'), newSlot('시공 후')];
+          $('cl').onclick = function () {
+            if (!confirm('넣은 사진과 내용을 모두 지울까요?')) return;
+            $('proj').value = ''; $('co').value = ''; $('date').value = todayStr();
+            slots = [newSlot('시공 전'), newSlot('시공 후')]; renderCards();
+          };
+          var title = document.title;
+          function doPrint(isBlank) {
+            blankMode = isBlank; draw();
+            document.title = ['공사사진대지', isBlank ? '빈양식' : $('proj').value, $('date').value].filter(Boolean).join('_');
+            window.print();
+          }
+          addEventListener('afterprint', function () { document.title = title; if (blankMode) { blankMode = false; draw(); } });
+          $('pr').onclick = function () { doPrint(false); };
+          $('blankPr').onclick = function () { doPrint(true); };
+          renderCards();
+        })();
+      </script>
+
+      <div class="top-cta">
+        <div>
+          <strong>현장에서 찍고 바로 묶으려면: 오픈공사</strong><br>
+          <small>휴대폰에서 현장 사진 정리 · 공사사진대지 PDF 제작</small>
+        </div>
+        <div class="btns">
+          <a class="btn" href="https://apps.apple.com/kr/app/id6839032149?ct=seo-guide-68" rel="noopener">App Store에서 받기</a>
+        </div>
+      </div>
+
+
+      <h2>2컷과 4컷, 언제 고를까</h2>
+      <div class="table-wrap fit" role="region" aria-label="공사사진대지 컷 수 비교" tabindex="0">
+        <table>
+          <thead><tr><th>배치</th><th>어울리는 현장</th></tr></thead>
+          <tbody>
+            <tr><td><strong>A4 1장 2컷</strong></td><td>배관·누수·방수처럼 작업 부위를 크게 보여 줘야 하는 보수·감리 제출용</td></tr>
+            <tr><td><strong>A4 1장 4컷</strong></td><td>세대가 많거나 사진이 20장 이상 넘어가는 준공·전체 공정 보고용</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>발주처 반려를 줄이는 촬영 요령은 <a href="./54-construction-photo-sheet-pdf.html">공사사진대지 양식 작성법, 휴대폰으로 PDF 바로 만드는 법</a>을 함께 보세요.</p>
+      <div class="note-box">
+        <strong>참고:</strong> 공공기관·발주처마다 표지나 양식 규격이 다를 수 있습니다. 제출 전에 요구 컷 수와 항목을 먼저 확인하세요.
+      </div>
+
+
+
+      <h2>자주 묻는 질문</h2>
+      <p><strong>Q. 넣은 현장 사진이 서버로 올라가나요?</strong><br>아니요. 브라우저 안에서만 읽어 미리 보기와 인쇄를 만듭니다. 화면을 닫으면 모두 지워집니다.</p>
+      <p><strong>Q. PDF로 저장하려면 어떻게 하나요?</strong><br>인쇄하기를 누른 뒤 인쇄 화면에서 "PDF로 저장"을 고르면 됩니다. 파일 이름은 공사명과 촬영일로 자동 지정됩니다.</p>
+      <p><strong>Q. 사진이 12장보다 많으면 어떻게 하나요?</strong><br>12장씩 나눠 PDF로 저장한 뒤 오픈PDF로 하나로 합치면 편합니다.</p>
+      <p><strong>Q. 안드로이드에서도 되나요?</strong><br>이 웹 도구는 아이폰·안드로이드·PC 브라우저에서 모두 됩니다. 오픈공사 앱은 현재 App Store에 있습니다.</p>
+
+      <div class="end-card">
+        <div>
+          <strong>현장에서 찍는 순간 정리하면 야근이 줄어듭니다</strong><br>
+          <small>오픈공사 · 아이폰에서 공사사진대지를 바로 만들어 PDF로 내보냅니다.</small>
+        </div>
+        <div class="btns">
+          <a class="btn" href="https://apps.apple.com/kr/app/id6839032149?ct=seo-guide-68-end" rel="noopener">App Store에서 받기</a>
+        </div>
+      </div>
+
+      <section class="related" aria-label="관련 가이드">
+        <h2>관련 가이드</h2>
+        <ul>
+          <li><a href="./54-construction-photo-sheet-pdf.html">공사사진대지 양식 작성법, 휴대폰으로 PDF 바로 만드는 법</a></li>
+          <li><a href="./64-transaction-statement-quote-maker.html">거래명세서·견적서 양식, 채우고 바로 인쇄</a></li>
+          <li><a href="./29-iphone-pdf-merge.html">PDF 합치기 무료 방법</a></li>
+        </ul>
+      </section>
+
+    </article>
+  </main>
+
+  <footer>GIROK labs · 오픈공사는 기록랩스가 만든 앱입니다.</footer>
+</body>
+</html>

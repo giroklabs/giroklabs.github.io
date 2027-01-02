@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>원고지 양식 무료 — 200자·400자 채우고 A4 인쇄 (빈 원고지 포함)</title>
+  <meta name="description" content="200자·400자 원고지에 글이나 필사 문장을 붙여 넣어 A4로 인쇄하거나 PDF로 저장하세요. 빈 원고지 인쇄와 초록·빨강·회색 줄 색 선택도 됩니다.">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="원고지 양식, 글 채우고 바로 인쇄">
+  <meta property="og:description" content="200자·400자 원고지에 글이나 필사 문장을 붙여 넣어 A4로 인쇄하거나 PDF로 저장하세요. 빈 원고지 인쇄와 초록·빨강·회색 줄 색 선택도 됩니다.">
+  <meta property="og:url" content="https://giroklabs.github.io/guides/71-manuscript-paper-maker.html">
+  <meta property="og:image" content="https://giroklabs.github.io/guides/og/71-manuscript-paper-maker.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <link rel="stylesheet" href="./style.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "빈 원고지만 출력할 수 있나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "네. \"빈 원고지 인쇄\"를 누르면 제목과 글 없이 깨끗한 200자·400자 칸만 인쇄됩니다. 적고 있던 글은 지워지지 않습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "A4 가로·세로 중 무엇으로 뽑히나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A4 가로(landscape)로 맞춰 두어 칸이 넉넉하고 쓰기 편합니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "적은 글이 서버에 저장되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "아니요. 모든 글은 이 기기 화면 안에서만 처리되며 닫으면 사라집니다."
+      }
+    }
+  ]
+}
+  </script>
+  <style>
+    .fit table { min-width: 0; word-break: keep-all; overflow-wrap: anywhere; }
+    .fit th, .fit td { padding-left: 9px; padding-right: 9px; }
+    .fit td:first-child, .fit th:first-child { width: 26%; }
+  </style>
+  <link rel="canonical" href="https://giroklabs.github.io/guides/71-manuscript-paper-maker.html">
+  <script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "원고지 양식, 글 채우고 바로 인쇄",
+ "datePublished": "2027-01-02",
+ "dateModified": "2027-01-02",
+ "inLanguage": "ko",
+ "mainEntityOfPage": "https://giroklabs.github.io/guides/71-manuscript-paper-maker.html",
+ "image": "https://giroklabs.github.io/guides/og/71-manuscript-paper-maker.jpg",
+ "author": {
+  "@type": "Organization",
+  "name": "기록랩스 (GIROK labs)",
+  "url": "https://giroklabs.github.io/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "기록랩스 (GIROK labs)",
+  "url": "https://giroklabs.github.io/"
+ }
+}
+  </script>
+</head>
+<body>
+  <header>
+    <nav class="nav" aria-label="사이트 탐색">
+      <a class="brand" href="https://giroklabs.github.io/">GIROK labs</a>
+      <span class="badge">삶의기록 가이드 71</span>
+    </nav>
+  </header>
+
+  <main>
+    <article>
+      <h1>원고지 양식, 글 채우고 바로 인쇄</h1>
+      <p class="meta">기록랩스 · 2027-01-02 작성</p>
+      <p class="lead">한글 파일이나 PDF를 따로 받지 않아도 됩니다. 아래에 글을 넣으면 <strong>200자·400자 원고지</strong> 칸에 한 글자씩 들어가고, 비워 두면 깔끔한 빈 원고지로 인쇄됩니다.</p>
+
+      <style>
+        .qf { display: grid; gap: 14px; margin: 0 0 16px; }
+        .qf fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
+        .qf legend, .qf h3 { font-size: 16px; font-weight: 700; margin: 0 0 8px; padding: 0; }
+        .qf .g2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+        .qf .w { grid-column: 1 / -1; }
+        .qf label { display: grid; gap: 4px; font-size: 14px; min-width: 0; }
+        .qf input[type=text], .qf input[type=date] { width: 100%; box-sizing: border-box; min-height: 44px; padding: 0 12px; border: 1px solid rgba(128,128,128,.6); border-radius: 8px; background: none; color: inherit; font: inherit; font-size: 16px; min-width: 0; }
+        .pick { display: flex; flex-wrap: wrap; gap: 8px; }
+        .pick label { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 14px; border: 1px solid rgba(128,128,128,.6); border-radius: 8px; font-size: 15px; cursor: pointer; }
+        .pick label:has(:checked) { border-color: currentColor; box-shadow: inset 0 0 0 1px currentColor; font-weight: 700; }
+        .it { border: 1px solid rgba(128,128,128,.35); border-radius: 10px; padding: 12px; margin: 0 0 10px; }
+        .it .r { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px; }
+        .it .r label:nth-child(1) { grid-column: span 4; } .it .r label:nth-child(2) { grid-column: span 2; }
+        .it .r label:nth-child(3) { grid-column: span 2; } .it .r label:nth-child(4) { grid-column: span 4; }
+        .it .f { display: flex; justify-content: space-between; align-items: center; margin-top: 8px; min-height: 44px; }
+        .it .f b { font-variant-numeric: tabular-nums; }
+        .btn2 { min-height: 44px; padding: 0 18px; border: 1px solid currentColor; border-radius: 8px; background: none; color: inherit; font: inherit; cursor: pointer; }
+        .btn2.main { background: #111827; color: #fff; border-color: #111827; font-weight: 700; }
+        .lnk { min-height: 44px; border: 0; background: none; color: inherit; font: inherit; font-size: 14px; text-decoration: underline; cursor: pointer; }
+        .acts { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 12px; }
+        .sumline { font-size: 18px; margin: 0 0 12px; font-variant-numeric: tabular-nums; }
+        .paperwrap { overflow-x: auto; border: 1px solid rgba(128,128,128,.35); border-radius: 8px; background: #fff; }
+        .paper { min-width: 640px; padding: 18px; color: #000; background: #fff; box-sizing: border-box; }
+        .paper + .paper { border-top: 1px dashed #777; }
+        .paper .t { display: flex; justify-content: space-between; align-items: end; margin: 0 0 8px; }
+        .paper .t b { font-size: 22px; letter-spacing: .3em; }
+        .paper .t span { font-size: 12px; }
+        .paper table { width: 100%; min-width: 0; border-collapse: collapse; table-layout: fixed; margin: 0 0 -1px; color: #000; }
+        .paper th, .paper td { border: 1px solid #333; padding: 3px 6px !important; height: 24px; font-size: 12px; line-height: 1.35; color: #000; background: #fff; overflow-wrap: anywhere; vertical-align: middle !important; width: auto !important; }
+        .paper th { background: #f1f1ee; font-weight: 600; text-align: center; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+        .paper .n { text-align: right; font-variant-numeric: tabular-nums; }
+        .paper .c { text-align: center; }
+        .paper .big { font-size: 14px; font-weight: 700; }
+        .paper .foot { font-size: 10px; margin: 6px 0 0; color: #333; }
+        @media print {
+          @page { size: A4 portrait; margin: 8mm; }
+          header, footer, article > :not(.sheet), .sheet > :not(.paperwrap) { display: none !important; }
+          main, article, .sheet { margin: 0 !important; padding: 0 !important; max-width: none !important; }
+          .paperwrap { overflow: visible; border: 0; border-radius: 0; }
+          .paper { min-width: 0; padding: 2mm 4mm; page-break-inside: avoid; break-inside: avoid; }
+          .paper.half { min-height: 136mm; }
+          .paper.half + .paper.half { padding-top: 4mm; }
+          .paper:not(.half) td, .paper:not(.half) th { height: 8.5mm; }
+        }
+        .qf textarea { width: 100%; box-sizing: border-box; min-height: 150px; padding: 12px; border: 1px solid rgba(128,128,128,.6); border-radius: 8px; background: none; color: inherit; font: inherit; font-size: 16px; line-height: 1.6; resize: vertical; }
+        .ms-page { min-width: 640px; padding: 20px; background: #fff; color: #111; box-sizing: border-box; }
+        .ms-page + .ms-page { border-top: 2px dashed #777; }
+        .ms-head { display: flex; justify-content: space-between; align-items: end; margin: 0 0 10px; font-size: 12px; color: #333; }
+        .ms-head b { font-size: 17px; color: #111; }
+        .ms-grid { display: grid; grid-template-columns: repeat(20, 1fr); border-top: 2px solid var(--grid-c, #2f7d32); border-left: 1px solid var(--grid-c, #2f7d32); background: #fff; }
+        .ms-cell { aspect-ratio: 1 / 1.08; border-right: 1px solid var(--grid-c, #2f7d32); border-bottom: 1px solid var(--grid-c, #2f7d32); display: flex; align-items: center; justify-content: center; font-size: 15px; line-height: 1; font-family: "NanumMyeongjo", "Batang", "AppleMyungjo", serif; color: #111; }
+        .ms-cell.row-end { border-right: 2px solid var(--grid-c, #2f7d32); }
+        .ms-gap { grid-column: 1 / -1; height: 6px; border-top: 1px solid var(--grid-c, #2f7d32); border-bottom: 1px solid var(--grid-c, #2f7d32); background: #fff; }
+        .ms-foot { display: flex; justify-content: space-between; margin: 6px 0 0; font-size: 11px; color: #555; }
+        @media print {
+          @page { size: A4 landscape; margin: 10mm; }
+          .ms-page { min-width: 0; padding: 0; page-break-after: always; break-after: page; }
+          .ms-page:last-child { page-break-after: auto; break-after: auto; }
+          .ms-page + .ms-page { border-top: 0; }
+          .ms-grid { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+          .ms-cell { font-size: 14px; }
+        }
+      </style>
+      <div class="sheet" id="sheet">
+        <h2>여기서 바로 만들기</h2>
+        <p><strong>200자·400자 원고지</strong>에 글을 채워 A4로 인쇄하거나 PDF로 저장하세요. 글을 비우고 <strong>빈 원고지</strong>만 뽑을 수도 있습니다.</p>
+        <form class="qf" id="qf" onsubmit="return false" autocomplete="off">
+          <fieldset><legend>원고지 규격</legend><div class="pick">
+            <label><input type="radio" name="size" value="200" checked>200자 (20칸 × 10줄)</label>
+            <label><input type="radio" name="size" value="400">400자 (20칸 × 20줄)</label></div></fieldset>
+          <fieldset><legend>줄 색</legend><div class="pick">
+            <label><input type="radio" name="color" value="#2f7d32" checked>초록</label>
+            <label><input type="radio" name="color" value="#b91c1c">빨강</label>
+            <label><input type="radio" name="color" value="#555555">회색</label></div></fieldset>
+          <fieldset><legend>제목 · 작성자 (선택)</legend><div class="g2">
+            <label>제목<input type="text" id="title" maxlength="40"></label>
+            <label>이름 · 날짜<input type="text" id="author" maxlength="30"></label></div></fieldset>
+          <label>본문 (비워 두면 빈 원고지가 됩니다)<textarea id="body" placeholder="여기에 글이나 필사 문장을 붙여 넣으면 한 글자씩 칸에 들어갑니다."></textarea></label>
+        </form>
+        <p class="sumline" aria-live="polite">글자 수 <strong id="cnt">0자</strong> (공백 포함) · 총 <strong id="pgs">1장</strong></p>
+        <div class="acts">
+          <button type="button" class="btn2 main" id="pr">인쇄하기 · PDF로 저장</button>
+          <button type="button" class="btn2" id="blankPr">빈 원고지 인쇄</button>
+          <button type="button" class="btn2" id="ex">예시 넣어 보기</button>
+          <button type="button" class="btn2" id="cl">모두 지우기</button>
+        </div>
+        <div class="paperwrap" id="papers" role="region" aria-label="인쇄될 모양" tabindex="0"></div>
+        <p>인쇄 방향은 자동으로 가로(A4)로 잡힙니다. 폰에서는 옆으로 밀어 칸을 확인할 수 있습니다.</p>
+      </div>
+      <script>
+        (function () {
+          var $ = function (i) { return document.getElementById(i); }, COLS = 20, blankMode = false;
+          var val = function (n) { return document.querySelector('input[name=' + n + ']:checked').value; };
+          var el = function (t, c, x) { var e = document.createElement(t); if (c) e.className = c; if (x !== undefined) e.textContent = x; return e; };
+
+          function toCells(text) {
+            var cells = [];
+            if (!text) return cells;
+            var lines = text.replace(/\r\n/g, '\n').split('\n');
+            lines.forEach(function (line, li) {
+              for (var i = 0; i < line.length; i++) cells.push(line[i]);
+              if (li < lines.length - 1) {
+                var rem = cells.length % COLS;
+                if (rem !== 0) { for (var j = 0; j < COLS - rem; j++) cells.push(''); }
+                else cells.push('');
+              }
+            });
+            return cells;
+          }
+
+          function draw() {
+            var size = parseInt(val('size'), 10);
+            var rows = size / COLS;
+            var color = val('color');
+            var raw = blankMode ? '' : $('body').value;
+            var cells = toCells(raw);
+            var totalPages = Math.max(1, Math.ceil(cells.length / size));
+            var box = $('papers'); box.textContent = '';
+
+            for (var p = 0; p < totalPages; p++) {
+              var pg = el('div', 'ms-page');
+              pg.style.setProperty('--grid-c', color);
+              var hd = el('div', 'ms-head');
+              hd.appendChild(el('b', '', blankMode ? '' : ($('title').value || '원고지')));
+              hd.appendChild(el('span', '', (blankMode ? '' : $('author').value) + '  (' + (p + 1) + ' / ' + totalPages + ')'));
+              pg.appendChild(hd);
+
+              var grid = el('div', 'ms-grid');
+              for (var r = 0; r < rows; r++) {
+                for (var c = 0; c < COLS; c++) {
+                  var idx = p * size + r * COLS + c;
+                  var ch = cells[idx] || '';
+                  grid.appendChild(el('div', 'ms-cell' + (c === COLS - 1 ? ' row-end' : ''), ch));
+                }
+                if (r < rows - 1) grid.appendChild(el('div', 'ms-gap'));
+              }
+              pg.appendChild(grid);
+              var ft = el('div', 'ms-foot');
+              ft.appendChild(el('span', '', size + '자 원고지 (20×' + rows + ')'));
+              ft.appendChild(el('span', '', ''));
+              pg.appendChild(ft);
+              box.appendChild(pg);
+            }
+            $('cnt').textContent = $('body').value.replace(/\n/g, '').length + '자';
+            $('pgs').textContent = totalPages + '장';
+          }
+
+          window.manuscriptTool = { draw: draw };
+          $('qf').addEventListener('input', draw);
+          $('qf').addEventListener('change', draw);
+          $('ex').onclick = function () {
+            if ($('body').value && !confirm('적은 글을 예시로 바꿀까요?')) return;
+            $('title').value = '오늘의 짧은 기록';
+            $('author').value = '2027-01-02';
+            $('body').value = ' 새해 첫날 아침, 창밖으로 차가운 공기가 들어왔다. 따뜻한 차를 한 잔 내려놓고 올해 쓰고 싶은 문장을 원고지 첫 줄에 천천히 옮겨 적는다.';
+            draw();
+          };
+          $('cl').onclick = function () {
+            if (($('body').value || $('title').value || $('author').value) && !confirm('적은 내용을 모두 지울까요?')) return;
+            $('title').value = ''; $('author').value = ''; $('body').value = '';
+            draw();
+          };
+          var origTitle = document.title;
+          function doPrint(isBlank) {
+            blankMode = isBlank; draw();
+            document.title = ['원고지_' + val('size') + '자', isBlank ? '빈양식' : $('title').value].filter(Boolean).join('_');
+            window.print();
+          }
+          addEventListener('afterprint', function () { document.title = origTitle; if (blankMode) { blankMode = false; draw(); } });
+          $('pr').onclick = function () { doPrint(false); };
+          $('blankPr').onclick = function () { doPrint(true); };
+          draw();
+        })();
+      </script>
+
+      <div class="top-cta">
+        <div>
+          <strong>매일 쓴 일기를 사진·원고지로 묶어 책처럼 남기려면: 삶의기록</strong><br>
+          <small>원고지 스타일 일기·필사 · PDF 출력 · 매일 기록</small>
+        </div>
+        <div class="btns">
+          <a class="btn" href="https://apps.apple.com/kr/app/id6752233274?ct=seo-guide-71" rel="noopener">App Store에서 받기</a>
+        </div>
+      </div>
+
+
+      <h2>200자와 400자, 언제 쓸까</h2>
+      <div class="table-wrap fit" role="region" aria-label="원고지 규격 비교" tabindex="0">
+        <table>
+          <thead><tr><th>규격</th><th>어울리는 용도</th></tr></thead>
+          <tbody>
+            <tr><td><strong>200자 (20×10)</strong></td><td>초등학생 글쓰기, 짧은 필사, 아이와 함께 쓰는 일기</td></tr>
+            <tr><td><strong>400자 (20×20)</strong></td><td>독후감, 수필, 논술 연습, 긴 문장 필사</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>스마트폰으로 쓴 원고지 일기를 PDF로 묶는 법은 <a href="./49-manuscript-diary-pdf-print.html">원고지 일기·필사 PDF 인쇄 가이드</a>에 정리해 두었습니다.</p>
+
+
+
+      <h2>자주 묻는 질문</h2>
+      <p><strong>Q. 빈 원고지만 출력할 수 있나요?</strong><br>네. "빈 원고지 인쇄"를 누르면 제목과 글 없이 깨끗한 200자·400자 칸만 인쇄됩니다. 적고 있던 글은 지워지지 않습니다.</p>
+      <p><strong>Q. A4 가로·세로 중 무엇으로 뽑히나요?</strong><br>A4 가로(landscape)로 맞춰 두어 칸이 넉넉하고 쓰기 편합니다.</p>
+      <p><strong>Q. 적은 글이 서버에 저장되나요?</strong><br>아니요. 모든 글은 이 기기 화면 안에서만 처리되며 닫으면 사라집니다.</p>
+
+      <div class="end-card">
+        <div>
+          <strong>짧은 문장도 원고지에 담으면 남다릅니다</strong><br>
+          <small>삶의기록 · 사진과 글을 원고지 틀에 담아 간직하고 PDF로 뽑습니다.</small>
+        </div>
+        <div class="btns">
+          <a class="btn" href="https://apps.apple.com/kr/app/id6752233274?ct=seo-guide-71-end" rel="noopener">App Store에서 받기</a>
+        </div>
+      </div>
+
+      <section class="related" aria-label="관련 가이드">
+        <h2>관련 가이드</h2>
+        <ul>
+          <li><a href="./49-manuscript-diary-pdf-print.html">원고지 일기·필사 PDF 인쇄 가이드</a></li>
+          <li><a href="./62-mandalart-template.html">만다라트 양식, 채우고 바로 인쇄</a></li>
+          <li><a href="./51-bucket-list-2027.html">2027 버킷리스트 예시와 쓰는 법</a></li>
+        </ul>
+      </section>
+
+    </article>
+  </main>
+
+  <footer>GIROK labs · 삶의기록은 기록랩스가 만든 앱입니다.</footer>
+</body>
+</html>
